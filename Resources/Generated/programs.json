@@ -171690,10 +171690,10 @@
     {
      "number": 1,
      "label": "Week 1",
-     "phase": "Shoulder block",
+     "phase": "Baseline and build",
      "isDeload": false,
      "lowFatigueOptional": false,
-     "phaseNote": "Same session four times a week for three weeks. Move slowly and with control; add load or band tension only when every set feels easy. Stop any exercise that causes pain.",
+     "phaseNote": "Establish technique and baseline loads, about 3 reps in reserve.",
      "workouts": [
       {
        "rawName": "Session 1",
@@ -171719,8 +171719,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -171728,7 +171728,7 @@
           "minSec": 60,
           "maxSec": 120
          },
-         "notes": "Same session four times a week for three weeks. Move slowly and with control; add load or band tension only when every set feels easy. Stop any exercise that causes pain. Each side here means each direction: forwards, then backwards.",
+         "notes": "Establish technique and baseline loads, about 3 reps in reserve. Each side here means each direction: forwards, then backwards.",
          "source": {
           "sheet": "Owner-supplied right-shoulder plan",
           "row": 1
@@ -171756,8 +171756,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -171793,8 +171793,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -171830,8 +171830,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -171867,8 +171867,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -171904,8 +171904,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -171941,8 +171941,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -171978,8 +171978,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172015,8 +172015,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172052,8 +172052,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172089,8 +172089,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172127,8 +172127,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172165,8 +172165,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172203,8 +172203,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172241,8 +172241,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172289,8 +172289,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172326,8 +172326,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172363,8 +172363,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172400,8 +172400,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172437,8 +172437,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172474,8 +172474,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172511,8 +172511,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172548,8 +172548,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172585,8 +172585,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172622,8 +172622,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172659,8 +172659,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172697,8 +172697,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172735,8 +172735,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172773,8 +172773,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172811,8 +172811,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172859,8 +172859,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172896,8 +172896,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172933,8 +172933,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -172970,8 +172970,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173007,8 +173007,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173044,8 +173044,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173081,8 +173081,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173118,8 +173118,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173155,8 +173155,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173192,8 +173192,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173229,8 +173229,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173267,8 +173267,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173305,8 +173305,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173343,8 +173343,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173381,8 +173381,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173429,8 +173429,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173466,8 +173466,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173503,8 +173503,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173540,8 +173540,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173577,8 +173577,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173614,8 +173614,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173651,8 +173651,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173688,8 +173688,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173725,8 +173725,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173762,8 +173762,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173799,8 +173799,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173837,8 +173837,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173875,8 +173875,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173913,8 +173913,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173951,8 +173951,8 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
+          "raw": "3",
+          "min": 3,
           "max": 3
          },
          "rest": {
@@ -173980,10 +173980,10 @@
     {
      "number": 2,
      "label": "Week 2",
-     "phase": "Shoulder block",
+     "phase": "Baseline and build",
      "isDeload": false,
      "lowFatigueOptional": false,
-     "phaseNote": "Same session four times a week for three weeks. Move slowly and with control; add load or band tension only when every set feels easy. Stop any exercise that causes pain.",
+     "phaseNote": "Add reps or load while working towards about 1-2 reps in reserve.",
      "workouts": [
       {
        "rawName": "Session 1",
@@ -174009,16 +174009,16 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
           "minSec": 60,
           "maxSec": 120
          },
-         "notes": "Same session four times a week for three weeks. Move slowly and with control; add load or band tension only when every set feels easy. Stop any exercise that causes pain. Each side here means each direction: forwards, then backwards.",
+         "notes": "Add reps or load while working towards about 1-2 reps in reserve. Each side here means each direction: forwards, then backwards.",
          "source": {
           "sheet": "Owner-supplied right-shoulder plan",
           "row": 1
@@ -174046,9 +174046,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174083,9 +174083,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174120,9 +174120,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174157,9 +174157,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174194,9 +174194,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "2-3min",
@@ -174231,9 +174231,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174268,9 +174268,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174305,9 +174305,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174342,9 +174342,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174379,9 +174379,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174417,9 +174417,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174455,9 +174455,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174493,9 +174493,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174531,9 +174531,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174579,9 +174579,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174616,9 +174616,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174653,9 +174653,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174690,9 +174690,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174727,9 +174727,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174764,9 +174764,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "2-3min",
@@ -174801,9 +174801,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174838,9 +174838,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174875,9 +174875,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174912,9 +174912,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174949,9 +174949,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -174987,9 +174987,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175025,9 +175025,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175063,9 +175063,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175101,9 +175101,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175149,9 +175149,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175186,9 +175186,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175223,9 +175223,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175260,9 +175260,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175297,9 +175297,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175334,9 +175334,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "2-3min",
@@ -175371,9 +175371,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175408,9 +175408,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175445,9 +175445,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175482,9 +175482,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175519,9 +175519,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175557,9 +175557,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175595,9 +175595,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175633,9 +175633,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175671,9 +175671,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175719,9 +175719,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175756,9 +175756,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175793,9 +175793,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175830,9 +175830,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175867,9 +175867,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175904,9 +175904,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "2-3min",
@@ -175941,9 +175941,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -175978,9 +175978,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176015,9 +176015,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176052,9 +176052,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176089,9 +176089,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176127,9 +176127,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176165,9 +176165,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176203,9 +176203,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176241,9 +176241,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176270,10 +176270,10 @@
     {
      "number": 3,
      "label": "Week 3",
-     "phase": "Shoulder block",
+     "phase": "Baseline and build",
      "isDeload": false,
      "lowFatigueOptional": false,
-     "phaseNote": "Same session four times a week for three weeks. Move slowly and with control; add load or band tension only when every set feels easy. Stop any exercise that causes pain.",
+     "phaseNote": "Add reps or load while working towards about 1-2 reps in reserve.",
      "workouts": [
       {
        "rawName": "Session 1",
@@ -176299,16 +176299,16 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
           "minSec": 60,
           "maxSec": 120
          },
-         "notes": "Same session four times a week for three weeks. Move slowly and with control; add load or band tension only when every set feels easy. Stop any exercise that causes pain. Each side here means each direction: forwards, then backwards.",
+         "notes": "Add reps or load while working towards about 1-2 reps in reserve. Each side here means each direction: forwards, then backwards.",
          "source": {
           "sheet": "Owner-supplied right-shoulder plan",
           "row": 1
@@ -176336,9 +176336,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176373,9 +176373,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176410,9 +176410,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176447,9 +176447,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176484,9 +176484,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "2-3min",
@@ -176521,9 +176521,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176558,9 +176558,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176595,9 +176595,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176632,9 +176632,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176669,9 +176669,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176707,9 +176707,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176745,9 +176745,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176783,9 +176783,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176821,9 +176821,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176869,9 +176869,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176906,9 +176906,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176943,9 +176943,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -176980,9 +176980,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177017,9 +177017,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177054,9 +177054,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "2-3min",
@@ -177091,9 +177091,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177128,9 +177128,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177165,9 +177165,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177202,9 +177202,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177239,9 +177239,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177277,9 +177277,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177315,9 +177315,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177353,9 +177353,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177391,9 +177391,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177439,9 +177439,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177476,9 +177476,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177513,9 +177513,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177550,9 +177550,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177587,9 +177587,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177624,9 +177624,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "2-3min",
@@ -177661,9 +177661,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177698,9 +177698,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177735,9 +177735,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177772,9 +177772,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177809,9 +177809,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177847,9 +177847,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177885,9 +177885,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177923,9 +177923,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -177961,9 +177961,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -178009,9 +178009,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -178046,9 +178046,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -178083,9 +178083,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -178120,9 +178120,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -178157,9 +178157,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -178194,9 +178194,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "2-3min",
@@ -178231,9 +178231,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -178268,9 +178268,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -178305,9 +178305,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -178342,9 +178342,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -178379,9 +178379,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -178417,9 +178417,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -178455,9 +178455,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -178493,9 +178493,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -178531,9 +178531,9 @@
          },
          "effort": {
           "type": "rir",
-          "raw": "2-3",
-          "min": 2,
-          "max": 3
+          "raw": "1-2",
+          "min": 1,
+          "max": 2
          },
          "rest": {
           "raw": "1-2min",
@@ -178567,10 +178567,10 @@
     "correction",
     "mobility"
    ],
-   "description": "Three weeks of shoulder-blade control, rotator cuff work and right-shoulder stretches, four times a week. Use it in place of your main program, then switch back.",
+   "description": "Three weeks of shoulder-blade control, rotator cuff work and right-shoulder stretches, four times a week. Use it in place of your main program, then switch back. Move slowly and with control, and stop any exercise that causes pain.",
    "durationWeeks": 3,
    "maxSwapDifficulty": 3,
-   "progression": "same sets and reps every week: add load or band tension only when every set feels easy",
+   "progression": "double progression: reach the top of the rep range on every set at the target RIR, then add the smallest practical load",
    "source": {
     "file": "Owner-supplied right-shoulder plan",
     "sheet": "chat"

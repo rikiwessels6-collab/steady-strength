@@ -227,6 +227,15 @@ class GuidePrograms(unittest.TestCase):
             ("sleeper_stretch", 3, "30 sec"), ("doorway_stretch", 3, "30 sec"), ("lat_stretch", 3, "30 sec each side")])
         self.assertIn("right arm only", slots[4]["notes"])
         self.assertEqual([s["notes"] for s in slots[11:13]], ["Right side only.", "Right side only."])
+        # Same weekly plan and progression rule as the other Steady Strength programmes (weeks 1-3 of the guide).
+        grow = self.programs["ss-build-and-grow"]
+        self.assertEqual(p["progression"], grow["progression"])
+        for w, g in zip(p["weeks"], grow["weeks"]):
+            self.assertEqual((w["phase"], w["phaseNote"], w["lowFatigueOptional"]),
+                             (g["phase"], g["phaseNote"], g["lowFatigueOptional"]))
+            self.assertEqual({s["effort"]["raw"] for wo in w["workouts"] for s in wo["slots"]},
+                             {g["workouts"][0]["slots"][0]["effort"]["raw"]})
+        self.assertEqual([w["workouts"][0]["slots"][0]["effort"]["raw"] for w in p["weeks"]], ["3", "1-2", "1-2"])
         # Every session is the same, every week.
         for w in p["weeks"]:
             for wo in w["workouts"]:

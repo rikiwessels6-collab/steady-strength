@@ -7,7 +7,9 @@ enum ProgramBuilderSync {
     @MainActor
     static func refresh(_ stored: [CustomProgram], store: ContentStore) {
         let main = Set((store.content?.library.values.filter(\.isMainLift).map(\.id)) ?? [])
-        store.setCustomPrograms(stored.compactMap { try? $0.draft?.makeProgram(mainLiftIds: main) })
+        // The same weekly plan as the built-in programs; weights come from the shared progression engine.
+        let rules = ProgramRules.weekRules(in: store.content?.programs ?? [])
+        store.setCustomPrograms(stored.compactMap { try? $0.draft?.makeProgram(mainLiftIds: main, weekRules: rules) })
     }
 
     @MainActor
@@ -43,13 +45,17 @@ struct ProgramBuilderView: View {
                         LabeledContent("Length", value: "\(draft.weeks) week\(draft.weeks == 1 ? "" : "s")")
                     }
                     TextField("Notes (optional)", text: $draft.notes, axis: .vertical).lineLimit(1...4)
+                    Toggle("Steady Strength progression", isOn: $draft.usesProgramRules)
+                        .accessibilityIdentifier("usesProgramRules")
                 } footer: {
-                    Text("Every week repeats these sessions. Weights go up from what you log: reach the top of the rep range on every set and the app suggests more.")
+                    Text(draft.usesProgramRules
+                         ? "Every week repeats these sessions, with the same weekly plan as the built-in programs: each week sets the effort (reps in reserve) and offers the easier weeks. Weights go up from what you log: reach the top of the rep range on every set and the app suggests more."
+                         : "Every week repeats these sessions, with the effort you set on each exercise. Weights go up from what you log: reach the top of the rep range on every set and the app suggests more.")
                 }
                 Section {
                     ForEach($draft.workouts) { $w in
                         NavigationLink {
-                            WorkoutBuilderView(workout: $w)
+                            WorkoutBuilderView(workout: $w, effortFromRules: draft.usesProgramRules)
                         } label: {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(w.name)
@@ -98,6 +104,8 @@ struct ProgramBuilderView: View {
 /// One session: its exercises in order.
 struct WorkoutBuilderView: View {
     @Binding var workout: WorkoutDraft
+    /// Effort comes from the program's weekly plan, not from each exercise.
+    var effortFromRules: Bool = false
     @Environment(ContentStore.self) private var store
     @State private var picking = false
     @State private var editingSlot: SlotDraft.ID?
@@ -112,7 +120,7 @@ struct WorkoutBuilderView: View {
                     Button { editingSlot = slot.id } label: {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(slot.exerciseName).foregroundStyle(Color.ink)
-                            Text(slot.summary).font(.caption).foregroundStyle(.secondary)
+                            Text(slot.summary(includeEffort: !effortFromRules)).font(.caption).foregroundStyle(.secondary)
                         }
                     }
                 }
@@ -139,7 +147,7 @@ struct WorkoutBuilderView: View {
         }
         .sheet(item: Binding(get: { editingSlot.flatMap { id in workout.slots.firstIndex { $0.id == id } }.map { SlotIndex(index: $0) } },
                              set: { editingSlot = $0.map { workout.slots[$0.index].id } })) { s in
-            SlotEditor(slot: $workout.slots[s.index])
+            SlotEditor(slot: $workout.slots[s.index], effortFromRules: effortFromRules)
         }
     }
 
@@ -149,6 +157,7 @@ struct WorkoutBuilderView: View {
 /// Sets, reps, effort and rest for one exercise.
 struct SlotEditor: View {
     @Binding var slot: SlotDraft
+    var effortFromRules: Bool = false
     @Environment(\.dismiss) private var dismiss
 
     private var usesEffort: Binding<Bool> {
@@ -173,20 +182,28 @@ struct SlotEditor: View {
                 } header: { Text(slot.exerciseName) } footer: {
                     Text("Use the same number twice for a fixed target, for example 5 and 5.")
                 }
-                Section {
-                    Toggle("Set an effort target", isOn: usesEffort)
-                    if slot.rirMin != nil {
-                        Stepper(value: Binding(get: { slot.rirMin ?? 2 }, set: { slot.rirMin = $0; if (slot.rirMax ?? $0) < $0 { slot.rirMax = $0 } }),
-                                in: 0...5, step: 1) {
-                            LabeledContent("Reps in reserve, from", value: NumberText.format(slot.rirMin ?? 2))
-                        }
-                        Stepper(value: Binding(get: { slot.rirMax ?? 3 }, set: { slot.rirMax = max($0, slot.rirMin ?? 0) }),
-                                in: 0...5, step: 1) {
-                            LabeledContent("to", value: NumberText.format(slot.rirMax ?? 3))
-                        }
+                if effortFromRules {
+                    Section {
+                        LabeledContent("Effort", value: "Set each week")
+                    } footer: {
+                        Text("This program uses Steady Strength progression, so each week sets the reps in reserve, as in the built-in programs. Turn it off on the program screen to set your own.")
                     }
-                } footer: {
-                    Text("Reps in reserve: how many more you could have done. 2-3 is a common working range.")
+                } else {
+                    Section {
+                        Toggle("Set an effort target", isOn: usesEffort)
+                        if slot.rirMin != nil {
+                            Stepper(value: Binding(get: { slot.rirMin ?? 2 }, set: { slot.rirMin = $0; if (slot.rirMax ?? $0) < $0 { slot.rirMax = $0 } }),
+                                    in: 0...5, step: 1) {
+                                LabeledContent("Reps in reserve, from", value: NumberText.format(slot.rirMin ?? 2))
+                            }
+                            Stepper(value: Binding(get: { slot.rirMax ?? 3 }, set: { slot.rirMax = max($0, slot.rirMin ?? 0) }),
+                                    in: 0...5, step: 1) {
+                                LabeledContent("to", value: NumberText.format(slot.rirMax ?? 3))
+                            }
+                        }
+                    } footer: {
+                        Text("Reps in reserve: how many more you could have done. 2-3 is a common working range.")
+                    }
                 }
                 Section {
                     Stepper(value: $slot.restSeconds, in: 0...600, step: 15) {

@@ -423,7 +423,7 @@ final class FeatureTests: XCTestCase {
         ctx.insert(profile())
         let draft = ProgramDraft(id: "mine-abc", name: "My Split", weeks: 4, workouts: [
             WorkoutDraft(name: "Upper", slots: [SlotDraft(exerciseId: "bench_press", exerciseName: "Bench press")]),
-        ])
+        ], usesProgramRules: false)
         ctx.insert(CustomProgram(draft: draft))
         try ctx.save()
         let url = try DataExport.write(ctx)

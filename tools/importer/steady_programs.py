@@ -133,7 +133,9 @@ PROGRAMS = [
 ]
 
 # The owner's three-week right-shoulder plan (supplied in chat, December 2026): one session done four
-# times a week, the same every week. Rows may carry a fourth item, a note shown on that exercise.
+# times a week. Rows may carry a fourth item, a note shown on that exercise. Like every Steady Strength
+# programme it follows the guide's weekly plan (PHASES, weeks 1-3) and double progression from what is
+# logged; the owner asked for it to use the same rules as the others rather than its own.
 RIGHT_SHOULDER_SESSION = [
     ("Arm circles", 2, "30 sec each side", "Each side here means each direction: forwards, then backwards."),
     ("Open book", 2, "8 each side"),
@@ -151,15 +153,13 @@ RIGHT_SHOULDER_SESSION = [
     ("Doorway stretch", 3, "30 sec"),
     ("Lat stretch", 3, "30 sec each side"),
 ]
-SHOULDER_NOTE = ("Same session four times a week for three weeks. Move slowly and with control; add load or band "
-                 "tension only when every set feels easy. Stop any exercise that causes pain.")
 PROGRAMS.append({
     "id": "ss-right-shoulder-3wk", "name": "Right Shoulder", "level": "all levels",
     "days": 4, "split": "Shoulder", "goals": ["shoulders", "correction", "mobility"],
     "description": "Three weeks of shoulder-blade control, rotator cuff work and right-shoulder stretches, four times a "
-                   "week. Use it in place of your main program, then switch back.",
-    "weeks": 3, "phases": [(range(1, 4), "Shoulder block", "2-3", SHOULDER_NOTE)], "lowFatigueWeeks": set(),
-    "progression": "same sets and reps every week: add load or band tension only when every set feels easy",
+                   "week. Use it in place of your main program, then switch back. Move slowly and with control, and "
+                   "stop any exercise that causes pain.",
+    "weeks": 3,
     "source": "Owner-supplied right-shoulder plan",
     "workouts": [(f"Session {n}", False, RIGHT_SHOULDER_SESSION) for n in range(1, 5)],
 })

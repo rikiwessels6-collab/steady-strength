@@ -79,6 +79,36 @@ final class ContentTests: XCTestCase {
         XCTAssertEqual(volume["rear_delts"]?.direct, 3)
     }
 
+    func testRightShoulderAndYourOwnProgramsFollowTheBuiltInWeeklyPlan() throws {
+        let rules = ProgramRules.weekRules(in: content.programs)
+        XCTAssertEqual(rules.count, 12)
+        XCTAssertEqual(Array(rules.map(\.rirMin).prefix(2)), [3, 1])
+        XCTAssertEqual(rules.indices.filter { rules[$0].lowFatigueOptional }.map { $0 + 1 }, [4, 8])
+        // Every built-in Steady Strength program uses the same plan.
+        let grow = try XCTUnwrap(content.program("ss-build-and-grow"))
+        XCTAssertEqual(ProgramRules.weekRules(from: grow), rules)
+        // Right Shoulder is weeks 1-3 of it, on every exercise.
+        let shoulder = try XCTUnwrap(content.program("ss-right-shoulder-3wk"))
+        XCTAssertEqual(ProgramRules.weekRules(from: shoulder), Array(rules.prefix(3)))
+        for week in shoulder.weeks {
+            let efforts = Set(week.workouts.flatMap(\.slots).map { $0.effort?.raw ?? "none" })
+            XCTAssertEqual(efforts.count, 1, "week \(week.number)")
+        }
+        // A program you build gets the same weeks, and its weights from the same engine.
+        let draft = ProgramDraft(id: "mine-rules", name: "Shoulders", weeks: 4, workouts: [
+            WorkoutDraft(name: "Day 1", slots: [SlotDraft(exerciseId: "face_pull", exerciseName: "Face pull", sets: 3, repMin: 12, repMax: 15)]),
+        ])
+        let mine = try draft.makeProgram(weekRules: rules)
+        XCTAssertEqual(ProgramRules.weekRules(from: mine), Array(rules.prefix(4)))
+        let slot = try XCTUnwrap(mine.weeks[0].workouts[0].slots.first)
+        let planned = PlannedExercise(slot: slot)
+        let history = [ExerciseHistory(date: .now, sets: Array(repeating: LoggedSet(weight: 10, reps: 15), count: 3),
+                                       targetSets: 3, targetTop: [15, 15, 15], targetMin: [12, 12, 12], maxRPE: nil)]
+        let next = Progression.suggest(for: planned, exercise: content.library["face_pull"], history: history, oneRepMaxes: [:])
+        XCTAssertEqual(next.kind, .increase)
+        XCTAssertEqual(next.weight, 12.5)
+    }
+
     func testResumeIndexPicksUpAfterFurthestFinishedSession() throws {
         let p = try XCTUnwrap(content.program("ss-right-shoulder-3wk"))
         XCTAssertNil(p.resumeIndex(finished: []))

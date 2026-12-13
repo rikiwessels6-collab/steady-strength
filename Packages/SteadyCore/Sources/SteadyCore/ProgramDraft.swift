@@ -1,17 +1,34 @@
 import Foundation
 
 /// A program you build in the app: the same sessions every week for a number of weeks, with your own
-/// exercises, sets, reps, reps in reserve and rest. Weights progress from what you log, like every program.
+/// exercises, sets, reps and rest. Weights progress from what you log, like every program, and by default
+/// each week's effort follows the same weekly plan as the built-in programs (`ProgramRules`).
 public struct ProgramDraft: Codable, Equatable, Sendable {
     public var id: String
     public var name: String
     public var weeks: Int
     public var notes: String
     public var workouts: [WorkoutDraft]
+    /// Follow the built-in programs' weekly plan (effort per week, lower-fatigue weeks) instead of the
+    /// reps in reserve set on each exercise. Drafts saved before this existed decode as true.
+    public var usesProgramRules: Bool
 
     public init(id: String = "mine-" + UUID().uuidString.prefix(8).lowercased(), name: String = "", weeks: Int = 8,
-                notes: String = "", workouts: [WorkoutDraft] = []) {
+                notes: String = "", workouts: [WorkoutDraft] = [], usesProgramRules: Bool = true) {
         self.id = id; self.name = name; self.weeks = weeks; self.notes = notes; self.workouts = workouts
+        self.usesProgramRules = usesProgramRules
+    }
+
+    enum CodingKeys: String, CodingKey { case id, name, weeks, notes, workouts, usesProgramRules }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        name = try c.decode(String.self, forKey: .name)
+        weeks = try c.decode(Int.self, forKey: .weeks)
+        notes = try c.decode(String.self, forKey: .notes)
+        workouts = try c.decode([WorkoutDraft].self, forKey: .workouts)
+        usesProgramRules = try c.decodeIfPresent(Bool.self, forKey: .usesProgramRules) ?? true
     }
 
     /// Ready to save: a name, and at least one session with at least one exercise.
@@ -56,10 +73,13 @@ public struct SlotDraft: Codable, Equatable, Sendable, Identifiable {
     }
 
     /// "3 × 8-12 · 2-3 RIR · 90 s rest"
-    public var summary: String {
+    public var summary: String { summary(includeEffort: true) }
+
+    /// The summary without the reps in reserve, for programs whose effort comes from the weekly plan.
+    public func summary(includeEffort: Bool) -> String {
         let reps = repMin == repMax ? "\(repMin)" : "\(repMin)-\(repMax)"
         var parts = ["\(sets) × \(reps)\(perSide ? " each side" : "")"]
-        if let lo = rirMin, let hi = rirMax {
+        if includeEffort, let lo = rirMin, let hi = rirMax {
             parts.append(lo == hi ? "\(NumberText.format(lo)) RIR" : "\(NumberText.format(lo))-\(NumberText.format(hi)) RIR")
         }
         parts.append(restSeconds >= 60 && restSeconds % 30 == 0 ? "\(NumberText.format(Double(restSeconds) / 60)) min rest" : "\(restSeconds) s rest")
@@ -70,39 +90,70 @@ public struct SlotDraft: Codable, Equatable, Sendable, Identifiable {
 extension ProgramDraft {
     /// Builds the program the rest of the app runs, in exactly the shape of a bundled one.
     /// - mainLiftIds: exercises to treat as main lifts (warm-up sets, larger weight steps).
-    public func makeProgram(mainLiftIds: Set<String> = []) throws -> Program {
+    /// - weekRules: the built-in programs' weekly plan (`ProgramRules.weekRules(in:)`). When the draft uses
+    ///   program rules, each week takes its phase, note, lower-fatigue option and reps in reserve from it.
+    public func makeProgram(mainLiftIds: Set<String> = [], weekRules: [WeekRule] = []) throws -> Program {
         let cleanName = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        let sessions: [[String: Any]] = workouts.enumerated().map { pos, w in
-            let slots: [[String: Any]] = w.slots.enumerated().map { order, s in
-                let lo = max(1, min(s.repMin, s.repMax)), hi = max(s.repMin, s.repMax, 1)
-                let reps: [String: Any] = lo == hi
-                    ? ["raw": "\(lo)", "perSide": s.perSide, "kind": "fixed", "reps": lo]
-                    : ["raw": "\(lo)-\(hi)", "perSide": s.perSide, "kind": "range", "min": lo, "max": hi]
-                var slot: [String: Any] = [
-                    "exercise": s.exerciseName, "exerciseId": s.exerciseId, "order": order + 1,
-                    "sets": ["count": max(1, s.sets), "perSide": false], "reps": reps,
-                    "rest": ["raw": "\(s.restSeconds)sec", "minSec": s.restSeconds, "maxSec": s.restSeconds],
-                    "isMainLift": mainLiftIds.contains(s.exerciseId), "alternativeIds": [String](),
-                ]
-                if let a = s.rirMin, let b = s.rirMax {
-                    let lo = min(a, b), hi = max(a, b)
-                    slot["effort"] = ["type": "rir", "raw": lo == hi ? NumberText.format(lo) : "\(NumberText.format(lo))-\(NumberText.format(hi))",
-                                      "min": lo, "max": hi]
-                }
-                return slot
-            }
-            return ["name": w.name, "rawName": w.name, "position": pos + 1, "estimatedMinutes": w.estimatedMinutes,
-                    "optional": false, "displayName": "\(cleanName) · \(w.name)", "slots": slots]
+        let followsRules = usesProgramRules && !weekRules.isEmpty
+
+        func effort(_ a: Double, _ b: Double) -> [String: Any] {
+            let lo = min(a, b), hi = max(a, b)
+            return ["type": "rir", "raw": lo == hi ? NumberText.format(lo) : "\(NumberText.format(lo))-\(NumberText.format(hi))",
+                    "min": lo, "max": hi]
         }
+
+        func sessions(for rule: WeekRule?) -> [[String: Any]] {
+            workouts.enumerated().map { pos, w in
+                let slots: [[String: Any]] = w.slots.enumerated().map { order, s in
+                    let lo = max(1, min(s.repMin, s.repMax)), hi = max(s.repMin, s.repMax, 1)
+                    let reps: [String: Any] = lo == hi
+                        ? ["raw": "\(lo)", "perSide": s.perSide, "kind": "fixed", "reps": lo]
+                        : ["raw": "\(lo)-\(hi)", "perSide": s.perSide, "kind": "range", "min": lo, "max": hi]
+                    var slot: [String: Any] = [
+                        "exercise": s.exerciseName, "exerciseId": s.exerciseId, "order": order + 1,
+                        "sets": ["count": max(1, s.sets), "perSide": false], "reps": reps,
+                        "rest": ["raw": "\(s.restSeconds)sec", "minSec": s.restSeconds, "maxSec": s.restSeconds],
+                        "isMainLift": mainLiftIds.contains(s.exerciseId), "alternativeIds": [String](),
+                    ]
+                    if let rule, let a = rule.rirMin, let b = rule.rirMax {
+                        slot["effort"] = effort(a, b)
+                    } else if rule == nil, let a = s.rirMin, let b = s.rirMax {
+                        slot["effort"] = effort(a, b)
+                    }
+                    // The week's note goes on its first exercise, as in the built-in programs.
+                    if let note = rule?.note, pos == 0, order == 0 { slot["notes"] = note }
+                    return slot
+                }
+                return ["name": w.name, "rawName": w.name, "position": pos + 1, "estimatedMinutes": w.estimatedMinutes,
+                        "optional": false, "displayName": "\(cleanName) · \(w.name)", "slots": slots]
+            }
+        }
+
         let weekCount = max(1, weeks)
+        let plainSessions = sessions(for: nil)
+        let weekList: [[String: Any]] = (1...weekCount).map { n in
+            var week: [String: Any] = ["number": n, "label": "Week \(n)"]
+            if followsRules, let rule = ProgramRules.rule(forWeek: n, in: weekRules) {
+                week["workouts"] = sessions(for: rule)
+                week["isDeload"] = false
+                week["lowFatigueOptional"] = rule.lowFatigueOptional
+                if let phase = rule.phase { week["phase"] = phase }
+                if let note = rule.note { week["phaseNote"] = note }
+            } else {
+                week["workouts"] = plainSessions
+            }
+            return week
+        }
+        var programNotes = notes.isEmpty ? [String]() : [notes]
+        if followsRules { programNotes.append(ProgramRules.progressionSummary) }
         let program: [String: Any] = [
             "id": id, "name": cleanName, "masterName": cleanName, "author": "You",
             "intensityType": "rir", "unit": "kg", "status": "complete", "family": "mine",
             "catalogue": "mine", "contentStatus": "owner-built",
             "description": "Your own program: \(weekCount) week\(weekCount == 1 ? "" : "s"), \(workouts.count) session\(workouts.count == 1 ? "" : "s") a week.",
-            "programNotes": notes.isEmpty ? [String]() : [notes], "maxSwapDifficulty": 3,
+            "programNotes": programNotes, "maxSwapDifficulty": 3,
             "equipmentNeeded": [String](), "equipmentCoverage": [String: Any](),
-            "weeks": (1...weekCount).map { n in ["number": n, "label": "Week \(n)", "workouts": sessions] as [String: Any] },
+            "weeks": weekList,
         ]
         let data = try JSONSerialization.data(withJSONObject: program)
         return try JSONDecoder().decode(Program.self, from: data)

@@ -41,6 +41,8 @@ struct RootView: View {
         .tint(Color.gold)
         .task {
             await content.load()
+            // Programs you built need the loaded library and the built-in weekly plan.
+            ProgramBuilderSync.refresh(customPrograms, store: content)
             if current == nil {
                 context.insert(AppSettings())
                 try? context.save()
