@@ -20,7 +20,7 @@ final class ContentTests: XCTestCase {
     func testAllProgramsDecode() {
         XCTAssertEqual(content.programs.count, 17)
         let slots = content.programs.flatMap { $0.weeks.flatMap { $0.workouts.flatMap(\.slots) } }
-        XCTAssertEqual(slots.count, 4408)
+        XCTAssertEqual(slots.count, 4588)
         XCTAssertFalse(slots.contains { if case .unknown = $0.reps.scheme { return true } else { return false } })
     }
 
