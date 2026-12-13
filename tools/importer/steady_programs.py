@@ -132,6 +132,38 @@ PROGRAMS = [
     },
 ]
 
+# The owner's three-week right-shoulder plan (supplied in chat, December 2026): one session done four
+# times a week, the same every week. Rows may carry a fourth item, a note shown on that exercise.
+RIGHT_SHOULDER_SESSION = [
+    ("Arm circles", 2, "30 sec each side", "Each side here means each direction: forwards, then backwards."),
+    ("Open book", 2, "8 each side"),
+    ("Band pull-apart", 2, "15"),
+    ("Wall slide", 3, "10", "Add a shrug at the top of each rep."),
+    ("Overhead shrug", 3, "12", "Then one extra set of 12 with the right arm only."),
+    ("One-arm dumbbell row", 3, "10 each side"),
+    ("Prone Y raise", 3, "10"),
+    ("Side-lying external rotation", 3, "12 each side"),
+    ("Face pull", 3, "15"),
+    ("Push-up plus", 3, "10"),
+    ("Dead bug", 3, "8 each side"),
+    ("Cross-body stretch", 3, "30 sec", "Right side only."),
+    ("Sleeper stretch", 3, "30 sec", "Right side only."),
+    ("Doorway stretch", 3, "30 sec"),
+    ("Lat stretch", 3, "30 sec each side"),
+]
+SHOULDER_NOTE = ("Same session four times a week for three weeks. Move slowly and with control; add load or band "
+                 "tension only when every set feels easy. Stop any exercise that causes pain.")
+PROGRAMS.append({
+    "id": "ss-right-shoulder-3wk", "name": "Right Shoulder", "level": "all levels",
+    "days": 4, "split": "Shoulder", "goals": ["shoulders", "correction", "mobility"],
+    "description": "Three weeks of shoulder-blade control, rotator cuff work and right-shoulder stretches, four times a "
+                   "week. Use it in place of your main program, then switch back.",
+    "weeks": 3, "phases": [(range(1, 4), "Shoulder block", "2-3", SHOULDER_NOTE)], "lowFatigueWeeks": set(),
+    "progression": "same sets and reps every week: add load or band tension only when every set feels easy",
+    "source": "Owner-supplied right-shoulder plan",
+    "workouts": [(f"Session {n}", False, RIGHT_SHOULDER_SESSION) for n in range(1, 5)],
+})
+
 # Guide name -> catalogue id, where the name isn't already a catalogue alias.
 NAME_TO_ID = {
     "squat": "back_squat", "bench press": "bench_press", "overhead press": "ohp",
@@ -176,8 +208,8 @@ PHASES = [
 LOW_FATIGUE_WEEKS = {4, 8}
 
 
-def phase_for(week):
-    for weeks, name, rir, note in PHASES:
+def phase_for(week, phases=PHASES):
+    for weeks, name, rir, note in phases:
         if week in weeks:
             return name, rir, note
     raise ValueError(week)
@@ -191,16 +223,18 @@ def rest_for(tier, pattern):
 
 
 def build(index, by_id):
-    """Expand the five templates into 12-week programs in the importer's JSON shape."""
+    """Expand the templates into programs in the importer's JSON shape (12 weeks unless a spec says otherwise)."""
     programs = []
     for spec in PROGRAMS:
         weeks = []
-        for w in range(1, 13):
-            phase, rir, note = phase_for(w)
+        n_weeks = spec.get("weeks", 12)
+        low_fatigue = spec.get("lowFatigueWeeks", LOW_FATIGUE_WEEKS)
+        for w in range(1, n_weeks + 1):
+            phase, rir, note = phase_for(w, spec.get("phases", PHASES))
             workouts = []
             for pos, (name, optional, rows) in enumerate(spec["workouts"], start=1):
                 slots = []
-                for order, (ex_name, sets, reps) in enumerate(rows, start=1):
+                for order, (ex_name, sets, reps, *extra) in enumerate(rows, start=1):
                     key = exercise_key(ex_name)
                     eid = SLOT_OVERRIDES.get((spec["id"], name, key)) or NAME_TO_ID.get(key) or index.get(key)
                     if eid is None or eid not in by_id:
@@ -211,24 +245,25 @@ def build(index, by_id):
                         "exercise": ex["name"], "exerciseKey": exercise_key(ex["name"]), "label": ex_name,
                         "sets": parse_sets(sets), "reps": parse_reps(reps),
                         "effort": parse_effort(rir, "rir"), "rest": parse_rest(rest),
-                        "notes": note if (order == 1 and pos == 1) else None,
-                        "source": {"sheet": GUIDE, "row": order},
+                        "notes": " ".join(x for x in [note if (order == 1 and pos == 1) else None,
+                                                      extra[0] if extra else None] if x) or None,
+                        "source": {"sheet": spec.get("source", GUIDE), "row": order},
                         "exerciseId": eid, "alternativeIds": SLOT_ALTERNATIVES.get(key, []),
                         "order": order,
                         **({"needsCoachConfirmation": True} if key in AMBIGUOUS_NAMES else {}),
                     })
                 workouts.append({"rawName": name, "name": name, "position": pos, "optional": optional, "slots": slots})
             weeks.append({"number": w, "label": f"Week {w}", "phase": phase, "isDeload": False,
-                          "lowFatigueOptional": w in LOW_FATIGUE_WEEKS, "phaseNote": note, "workouts": workouts})
+                          "lowFatigueOptional": w in low_fatigue, "phaseNote": note, "workouts": workouts})
         programs.append({
             "id": spec["id"], "name": spec["name"], "masterName": spec["master"] if "master" in spec else spec["name"],
             "author": "Steady Strength", "family": "steady-strength",
             "intensityType": "rir", "unit": "kg", "weeks": weeks, "status": "complete",
             "experienceLevel": spec["level"], "defaultDaysPerWeek": spec["days"], "split": spec["split"],
-            "goalTags": spec["goals"], "description": spec["description"], "durationWeeks": 12,
+            "goalTags": spec["goals"], "description": spec["description"], "durationWeeks": n_weeks,
             "maxSwapDifficulty": 2 if spec["level"].startswith("beginner") else 3,
-            "progression": "double progression: reach the top of the rep range on every set at the target RIR, "
-                           "then add the smallest practical load",
-            "source": {"file": GUIDE, "sheet": "section 3"},
+            "progression": spec.get("progression", "double progression: reach the top of the rep range on every set at the "
+                                                   "target RIR, then add the smallest practical load"),
+            "source": {"file": spec.get("source", GUIDE), "sheet": "section 3" if "source" not in spec else "chat"},
         })
     return programs

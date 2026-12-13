@@ -2,18 +2,28 @@ import SwiftUI
 import SwiftData
 import SteadyCore
 
-/// Switching programs. Your history is kept; the new program starts at week 1.
+/// Switching programs. Your history is kept; the new program starts at week 1, or where you left it if you choose.
 enum ProgramSwitch {
     /// Points the plan at a new program from week 1. 1RMs entered here are merged in (blank ones are kept as they were).
-    static func apply(_ plan: TrainingPlan, to program: Program, oneRepMaxes: [String: Double] = [:], today: Date = .now) {
+    static func apply(_ plan: TrainingPlan, to program: Program, oneRepMaxes: [String: Double] = [:], today: Date = .now,
+                      resumeAt: Int? = nil) {
         plan.programId = program.id
-        plan.nextSessionIndex = 0
+        plan.nextSessionIndex = resumeAt ?? 0
         plan.startDate = Calendar.current.startOfDay(for: today)
         for (lift, kg) in oneRepMaxes where kg > 0 { plan.oneRepMaxes[lift] = kg }
     }
 }
 
 extension ProgramSwitch {
+    /// Where you left a program you used before (from finished sessions in your history), or nil.
+    @MainActor
+    static func resumePoint(for program: Program, plan: TrainingPlan, in context: ModelContext) -> Int? {
+        let id = program.id
+        let logs = (try? context.fetch(FetchDescriptor<WorkoutLog>(predicate: #Predicate { $0.programId == id }))) ?? []
+        let done = logs.filter { $0.finishedAt != nil && !$0.isFreestyle }.map { (week: $0.weekNumber, position: $0.workoutPosition) }
+        return program.resumeIndex(finished: done, includeOptional: plan.daysPerWeek >= 3)
+    }
+
     /// Closes sessions left open from a program you have since left. Sets you logged are kept in your history;
     /// a session with nothing logged is removed. Open (no-program) workouts are left alone.
     @MainActor
@@ -121,9 +131,13 @@ struct ChangeProgramView: View {
                 Button("OK") { blocked = nil }
             } message: { Text(blocked ?? "") }
             .sheet(item: $chosen) { program in
-                SwitchConfirmSheet(program: program, oneRepMaxes: $oneRepMaxes) {
+                let resume = plans.first.flatMap { plan in
+                    ProgramSwitch.resumePoint(for: program, plan: plan, in: context)
+                        .flatMap { i in program.session(at: i, includeOptional: plan.daysPerWeek >= 3).map { (index: i, week: $0.week.number) } }
+                }
+                SwitchConfirmSheet(program: program, oneRepMaxes: $oneRepMaxes, resumeWeek: resume?.week) { pickUp in
                     if let plan = plans.first {
-                        ProgramSwitch.apply(plan, to: program, oneRepMaxes: oneRepMaxes)
+                        ProgramSwitch.apply(plan, to: program, oneRepMaxes: oneRepMaxes, resumeAt: pickUp ? resume?.index : nil)
                         ProgramSwitch.closeStaleSessions(in: context, currentProgramId: program.id)
                         try? context.save()
                     }
@@ -168,16 +182,32 @@ extension Program: @retroactive Hashable {
 private struct SwitchConfirmSheet: View {
     let program: Program
     @Binding var oneRepMaxes: [String: Double]
-    let onConfirm: () -> Void
+    /// The week you'd pick up at, when you've used this program before.
+    var resumeWeek: Int? = nil
+    /// true = pick up where you left off, false = start at week 1.
+    let onConfirm: (Bool) -> Void
     @Environment(\.dismiss) private var dismiss
+    @State private var pickUp = true
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
                     Text(program.name).font(.title3.weight(.semibold))
-                    Text("You'll start at week 1. Everything you've logged so far is kept.")
-                        .font(.footnote).foregroundStyle(.secondary)
+                    if let week = resumeWeek {
+                        Picker("Where to start", selection: $pickUp) {
+                            Text("Pick up at week \(week)").tag(true)
+                            Text("Start again at week 1").tag(false)
+                        }
+                        .pickerStyle(.inline)
+                        .labelsHidden()
+                        .accessibilityIdentifier("resumeChoice")
+                        Text("You've used this program before. Everything you've logged so far is kept either way.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    } else {
+                        Text("You'll start at week 1. Everything you've logged so far is kept.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
                 }
                 if program.requiresOneRepMax {
                     Section {
@@ -194,7 +224,7 @@ private struct SwitchConfirmSheet: View {
                     }
                 }
                 Section {
-                    Button { onConfirm() } label: {
+                    Button { onConfirm(resumeWeek != nil && pickUp) } label: {
                         Text("Switch to \(program.name)").font(.headline).frame(maxWidth: .infinity, minHeight: 44)
                     }
                     .buttonStyle(.borderedProminent)

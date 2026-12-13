@@ -70,6 +70,25 @@ public struct Program: Decodable, Identifiable, Sendable {
         return nil
     }
 
+    /// The rotation index of a week's workout, counted the same way as `session(at:)`.
+    public func sessionIndex(week: Int, position: Int, includeOptional: Bool = true) -> Int? {
+        var i = 0
+        for w in weeks {
+            let list = w.workouts.filter { includeOptional || $0.optional != true }
+            if w.number == week, let k = list.firstIndex(where: { $0.position == position }) { return i + k }
+            i += list.count
+        }
+        return nil
+    }
+
+    /// Where to pick this program back up after time on another one: the session after the furthest one
+    /// finished. nil when nothing was finished, or when the furthest one was the last session.
+    public func resumeIndex(finished: [(week: Int, position: Int)], includeOptional: Bool = true) -> Int? {
+        guard let furthest = finished.compactMap({ sessionIndex(week: $0.week, position: $0.position, includeOptional: includeOptional) }).max()
+        else { return nil }
+        return session(at: furthest + 1, includeOptional: includeOptional) == nil ? nil : furthest + 1
+    }
+
     /// "3", or "2-3" when a week includes an optional session.
     public var sessionsPerWeekText: String {
         let required = weeks.map { $0.workouts.filter { $0.optional != true }.count }.min() ?? 0

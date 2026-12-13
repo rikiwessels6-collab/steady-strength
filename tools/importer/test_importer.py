@@ -214,6 +214,25 @@ class GuidePrograms(unittest.TestCase):
             self.assertEqual(len(p["weeks"]), 12)
             self.assertEqual({len(w["workouts"]) for w in p["weeks"]}, {d})
 
+    def test_right_shoulder_plan(self):
+        p = self.programs["ss-right-shoulder-3wk"]
+        self.assertEqual((p["durationWeeks"], len(p["weeks"]), p["defaultDaysPerWeek"]), (3, 3, 4))
+        self.assertEqual({len(w["workouts"]) for w in p["weeks"]}, {4})
+        slots = p["weeks"][0]["workouts"][0]["slots"]
+        self.assertEqual([(s["exerciseId"], s["sets"]["count"], s["reps"]["raw"]) for s in slots], [
+            ("arm_circles", 2, "30 sec each side"), ("open_book", 2, "8 each side"), ("band_pull_apart", 2, "15"),
+            ("wall_slide", 3, "10"), ("overhead_shrug", 3, "12"), ("db_row", 3, "10 each side"),
+            ("prone_y_raise", 3, "10"), ("side_lying_external_rotation", 3, "12 each side"), ("face_pull", 3, "15"),
+            ("push_up_plus", 3, "10"), ("dead_bug", 3, "8 each side"), ("cross_body_stretch", 3, "30 sec"),
+            ("sleeper_stretch", 3, "30 sec"), ("doorway_stretch", 3, "30 sec"), ("lat_stretch", 3, "30 sec each side")])
+        self.assertIn("right arm only", slots[4]["notes"])
+        self.assertEqual([s["notes"] for s in slots[11:13]], ["Right side only.", "Right side only."])
+        # Every session is the same, every week.
+        for w in p["weeks"]:
+            for wo in w["workouts"]:
+                self.assertEqual([(s["exerciseId"], s["sets"]["count"], s["reps"]["raw"]) for s in wo["slots"]],
+                                 [(s["exerciseId"], s["sets"]["count"], s["reps"]["raw"]) for s in slots])
+
     def test_week_modifiers_change_effort_not_exercises(self):
         p = self.programs["ss-build-and-grow"]
         first = [s["exerciseId"] for s in p["weeks"][0]["workouts"][0]["slots"]]
@@ -270,7 +289,7 @@ class ChangeRequestV5(unittest.TestCase):
     def test_catalogues_and_review_flags(self):
         cats = {pid: p["catalogue"] for pid, p in self.programs.items()}
         self.assertEqual(sorted(k for k, v in cats.items() if v == "core"),
-                         ["ss-build-and-grow", "ss-full-body-hypertrophy-2day", "ss-lower-body-focus", "ss-muscle-builder-pro", "ss-strength-foundations", "ss-strong-for-life"])
+                         ["ss-build-and-grow", "ss-full-body-hypertrophy-2day", "ss-lower-body-focus", "ss-muscle-builder-pro", "ss-right-shoulder-3wk", "ss-strength-foundations", "ss-strong-for-life"])
         self.assertEqual(len([v for v in cats.values() if v == "legacy"]), 4)
         for pid, p in self.programs.items():
             if cats[pid] == "core":

@@ -166,7 +166,7 @@ public enum WeeklyVolume {
     /// Approximate weekly hard sets by muscle, from the week's working sets (warm-ups are not counted).
     /// The prime mover (first listed primary muscle) gets full credit as DIRECT volume. Other primary and
     /// secondary muscles get partial credit as INDIRECT volume, kept separate and never added to direct.
-    /// Timed holds and carries are shown elsewhere but don't count towards hypertrophy volume.
+    /// Timed holds, carries and mobility work are shown elsewhere but don't count towards hypertrophy volume.
     public static func compute(_ sessions: [[PlannedExercise]], library: [String: Exercise],
                                rules: RuleSet = RuleSet()) -> [String: MuscleVolume] {
         var counts: [String: Int] = [:]
@@ -179,7 +179,7 @@ public enum WeeklyVolume {
                                rules: RuleSet = RuleSet()) -> [String: MuscleVolume] {
         var out: [String: MuscleVolume] = [:]
         for (id, count) in setCounts {
-            guard let ex = library[id], !ex.timed, ex.pattern != "carry", count > 0 else { continue }
+            guard let ex = library[id], !ex.timed, ex.pattern != "carry", ex.pattern != "mobility", count > 0 else { continue }
             let sets = Double(count)
             if let mover = ex.primaryMuscles.first { out[mover, default: MuscleVolume()].direct += sets * rules.primaryCredit }
             for m in ex.primaryMuscles.dropFirst() + ex.secondaryMuscles {

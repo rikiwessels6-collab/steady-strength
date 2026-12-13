@@ -18,7 +18,7 @@ final class ContentTests: XCTestCase {
     var content: BundledContent { Self.content }
 
     func testAllProgramsDecode() {
-        XCTAssertEqual(content.programs.count, 16)
+        XCTAssertEqual(content.programs.count, 17)
         let slots = content.programs.flatMap { $0.weeks.flatMap { $0.workouts.flatMap(\.slots) } }
         XCTAssertEqual(slots.count, 4408)
         XCTAssertFalse(slots.contains { if case .unknown = $0.reps.scheme { return true } else { return false } })
@@ -64,9 +64,38 @@ final class ContentTests: XCTestCase {
         XCTAssertEqual(grow.weeks[0].workouts[0].slots.first?.isMainLift, true)
     }
 
+    func testRightShoulderProgram() throws {
+        let p = try XCTUnwrap(content.program("ss-right-shoulder-3wk"))
+        XCTAssertEqual(p.weeks.count, 3)
+        XCTAssertEqual(p.sessionsPerWeek, 4...4)
+        XCTAssertEqual(p.weeks[0].workouts[0].slots.count, 15)
+        // After the twelfth session the plan is finished, not back at week 1.
+        XCTAssertEqual(p.session(at: 11, includeOptional: false)?.week.number, 3)
+        XCTAssertNil(p.session(at: 12, includeOptional: false))
+        // Stretches and mobility drills don't count as weekly hypertrophy volume.
+        let volume = WeeklyVolume.compute(setCounts: ["doorway_stretch": 3, "open_book": 2, "face_pull": 3], library: content.library)
+        XCTAssertNil(volume["chest"])
+        XCTAssertEqual(volume["upper_back"]?.direct ?? 0, 0)
+        XCTAssertEqual(volume["rear_delts"]?.direct, 3)
+    }
+
+    func testResumeIndexPicksUpAfterFurthestFinishedSession() throws {
+        let p = try XCTUnwrap(content.program("ss-right-shoulder-3wk"))
+        XCTAssertNil(p.resumeIndex(finished: []))
+        let w2 = p.weeks[1].workouts
+        // Finished week 1 and the first two sessions of week 2, in any order: carry on at week 2, session 3.
+        let done = p.weeks[0].workouts.map { (week: 1, position: $0.position) } + w2.prefix(2).map { (week: 2, position: $0.position) }
+        let idx = try XCTUnwrap(p.resumeIndex(finished: done.reversed()))
+        XCTAssertEqual(p.session(at: idx)?.week.number, 2)
+        XCTAssertEqual(p.session(at: idx)?.workout.position, w2[2].position)
+        // Finished the very last session: nothing to resume.
+        let last = try XCTUnwrap(p.weeks.last?.workouts.last)
+        XCTAssertNil(p.resumeIndex(finished: [(week: 3, position: last.position)]))
+    }
+
     func testPublicCatalogueContainsOnlyReviewedCorePrograms() {
         let ids = Set(content.catalogue(showDraft: false).map(\.id))
-        XCTAssertEqual(ids, ["ss-strength-foundations", "ss-build-and-grow", "ss-lower-body-focus", "ss-muscle-builder-pro", "ss-strong-for-life", "ss-full-body-hypertrophy-2day"])
+        XCTAssertEqual(ids, ["ss-strength-foundations", "ss-build-and-grow", "ss-lower-body-focus", "ss-muscle-builder-pro", "ss-strong-for-life", "ss-full-body-hypertrophy-2day", "ss-right-shoulder-3wk"])
         // The older source programmes remain available to resolve an existing plan.
         XCTAssertNotNil(content.program("rw-12-week"))
     }

@@ -28,7 +28,8 @@
   "core_anti_rotation": "Core: anti-rotation",
   "core_rotation": "Core: rotation",
   "carry": "Loaded carry / hold",
-  "plyometric": "Jump / plyometric"
+  "plyometric": "Jump / plyometric",
+  "mobility": "Mobility / stretch"
  },
  "muscles": [
   "chest",
@@ -10955,7 +10956,8 @@
     "rw-12-week",
     "rw-body-part-split-5day-8wk",
     "rw-intermediate-18wk",
-    "rw-upper-lower-4day-8wk"
+    "rw-upper-lower-4day-8wk",
+    "ss-right-shoulder-3wk"
    ],
    "video": {
     "status": "none_approved"
@@ -15918,6 +15920,12 @@
      "samePattern": true
     },
     {
+     "id": "side_lying_external_rotation",
+     "score": 67.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
      "id": "prone_y_raise",
      "score": 36.7,
      "curated": false,
@@ -15926,6 +15934,12 @@
     {
      "id": "wall_slide",
      "score": 36.7,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "push_up_plus",
+     "score": 30.0,
      "curated": false,
      "samePattern": false
     }
@@ -15939,7 +15953,8 @@
     "rw-body-part-split-5day-8wk",
     "rw-full-body-3day-8wk",
     "rw-intermediate-18wk",
-    "rw-upper-lower-4day-8wk"
+    "rw-upper-lower-4day-8wk",
+    "ss-right-shoulder-3wk"
    ],
    "video": {
     "status": "none_approved"
@@ -15989,6 +16004,12 @@
      "samePattern": true
     },
     {
+     "id": "side_lying_external_rotation",
+     "score": 77.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
      "id": "face_pull",
      "score": 73.0,
      "curated": false,
@@ -16009,6 +16030,12 @@
     {
      "id": "wall_slide",
      "score": 40.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "push_up_plus",
+     "score": 30.0,
      "curated": false,
      "samePattern": false
     }
@@ -16068,6 +16095,12 @@
      "samePattern": true
     },
     {
+     "id": "side_lying_external_rotation",
+     "score": 77.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
      "id": "face_pull",
      "score": 73.0,
      "curated": false,
@@ -16088,6 +16121,12 @@
     {
      "id": "wall_slide",
      "score": 40.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "push_up_plus",
+     "score": 30.0,
      "curated": false,
      "samePattern": false
     }
@@ -16142,6 +16181,12 @@
      "samePattern": true
     },
     {
+     "id": "side_lying_external_rotation",
+     "score": 77.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
      "id": "face_pull",
      "score": 73.0,
      "curated": false,
@@ -16162,6 +16207,12 @@
     {
      "id": "wall_slide",
      "score": 40.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "push_up_plus",
+     "score": 30.0,
      "curated": false,
      "samePattern": false
     }
@@ -16225,6 +16276,12 @@
      "samePattern": true
     },
     {
+     "id": "side_lying_external_rotation",
+     "score": 64.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
      "id": "prone_y_raise",
      "score": 39.7,
      "curated": false,
@@ -16235,10 +16292,17 @@
      "score": 39.7,
      "curated": false,
      "samePattern": false
+    },
+    {
+     "id": "push_up_plus",
+     "score": 33.0,
+     "curated": false,
+     "samePattern": false
     }
    ],
    "usedIn": [
-    "rw-12-week"
+    "rw-12-week",
+    "ss-right-shoulder-3wk"
    ],
    "video": {
     "status": "none_approved"
@@ -16279,6 +16343,12 @@
      "samePattern": true
     },
     {
+     "id": "push_up_plus",
+     "score": 63.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
      "id": "cable_reverse_fly",
      "score": 40.0,
      "curated": false,
@@ -16307,10 +16377,17 @@
      "score": 36.7,
      "curated": false,
      "samePattern": false
+    },
+    {
+     "id": "side_lying_external_rotation",
+     "score": 34.0,
+     "curated": false,
+     "samePattern": false
     }
    ],
    "usedIn": [
-    "rw-12-week"
+    "rw-12-week",
+    "ss-right-shoulder-3wk"
    ],
    "video": {
     "status": "none_approved"
@@ -16346,6 +16423,12 @@
      "samePattern": true
     },
     {
+     "id": "push_up_plus",
+     "score": 63.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
      "id": "cable_reverse_fly",
      "score": 40.0,
      "curated": false,
@@ -16374,10 +16457,17 @@
      "score": 36.7,
      "curated": false,
      "samePattern": false
+    },
+    {
+     "id": "side_lying_external_rotation",
+     "score": 34.0,
+     "curated": false,
+     "samePattern": false
     }
    ],
    "usedIn": [
-    "rw-12-week"
+    "rw-12-week",
+    "ss-right-shoulder-3wk"
    ],
    "video": {
     "status": "none_approved"
@@ -16420,6 +16510,12 @@
     },
     {
      "id": "incline_db_shrug",
+     "score": 83.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "overhead_shrug",
      "score": 83.0,
      "curated": false,
      "samePattern": true
@@ -16492,6 +16588,12 @@
    "substitutes": [
     {
      "id": "cable_shrug_in",
+     "score": 83.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "overhead_shrug",
      "score": 83.0,
      "curated": false,
      "samePattern": true
@@ -16577,6 +16679,12 @@
      "samePattern": true
     },
     {
+     "id": "overhead_shrug",
+     "score": 80.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
      "id": "shrug",
      "score": 80.0,
      "curated": false,
@@ -16613,6 +16721,743 @@
    }
   },
   {
+   "id": "overhead_shrug",
+   "name": "Overhead shrug",
+   "pattern": "shrug",
+   "tier": "accessory",
+   "equipment": [
+    "dumbbells/barbell/bands"
+   ],
+   "primaryMuscles": [
+    "traps"
+   ],
+   "secondaryMuscles": [
+    "side_delts"
+   ],
+   "unilateral": false,
+   "loadable": true,
+   "timed": false,
+   "difficulty": 1,
+   "oneRepMaxLift": null,
+   "cues": "Arms locked straight overhead, shrug your shoulders up towards your ears, pause, lower slowly.",
+   "aliases": [
+    "overhead shrugs"
+   ],
+   "cueSource": "drafted - coach to review",
+   "seed": false,
+   "videoSources": [],
+   "demoSearchQuery": "overhead shrug Jeff Nippard technique",
+   "advancedTip": "Optional on the last set: once you can't do another full rep, add a few partial reps in the stretched half of the movement.",
+   "substitutes": [
+    {
+     "id": "cable_shrug_in",
+     "score": 83.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "incline_db_shrug",
+     "score": 83.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "shrug",
+     "score": 83.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "band_shrug",
+     "score": 80.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "farmers_carry",
+     "score": 43.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "goblet_hold",
+     "score": 33.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "grip_hold",
+     "score": 33.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "suitcase_carry",
+     "score": 27.0,
+     "curated": false,
+     "samePattern": false
+    }
+   ],
+   "usedIn": [
+    "ss-right-shoulder-3wk"
+   ],
+   "video": {
+    "status": "none_approved"
+   }
+  },
+  {
+   "id": "side_lying_external_rotation",
+   "name": "Side-lying external rotation",
+   "pattern": "rear_delt",
+   "tier": "accessory",
+   "equipment": [
+    "dumbbells"
+   ],
+   "primaryMuscles": [
+    "rear_delts"
+   ],
+   "secondaryMuscles": [],
+   "unilateral": true,
+   "loadable": true,
+   "timed": false,
+   "difficulty": 1,
+   "oneRepMaxLift": null,
+   "cues": "Lie on your side, top elbow bent to 90 degrees and tucked to your side, rotate the forearm up slowly and lower under control.",
+   "aliases": [
+    "side lying external rotation",
+    "side-lying er"
+   ],
+   "cueSource": "drafted - coach to review",
+   "seed": false,
+   "videoSources": [],
+   "demoSearchQuery": "side-lying external rotation Jeff Nippard technique",
+   "advancedTip": "Optional on the last set: once you can't do another full rep, add a few partial reps in the stretched half of the movement.",
+   "substitutes": [
+    {
+     "id": "cable_reverse_fly",
+     "score": 77.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "reverse_db_fly",
+     "score": 77.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "reverse_pec_deck",
+     "score": 77.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "face_pull",
+     "score": 67.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "band_pull_apart",
+     "score": 64.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "prone_y_raise",
+     "score": 34.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "wall_slide",
+     "score": 34.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "push_up_plus",
+     "score": 24.0,
+     "curated": false,
+     "samePattern": false
+    }
+   ],
+   "usedIn": [
+    "ss-right-shoulder-3wk"
+   ],
+   "video": {
+    "status": "none_approved"
+   }
+  },
+  {
+   "id": "push_up_plus",
+   "name": "Push-up plus",
+   "pattern": "scapular",
+   "tier": "accessory",
+   "equipment": [],
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "front_delts"
+   ],
+   "unilateral": false,
+   "loadable": false,
+   "timed": false,
+   "difficulty": 1,
+   "oneRepMaxLift": null,
+   "cues": "At the top of a push-up with arms straight, push the floor away to spread the shoulder blades, then let them sink back slowly.",
+   "aliases": [
+    "push up plus",
+    "push-up+"
+   ],
+   "cueSource": "drafted - coach to review",
+   "seed": false,
+   "videoSources": [],
+   "demoSearchQuery": "push-up plus Jeff Nippard technique",
+   "substitutes": [
+    {
+     "id": "prone_y_raise",
+     "score": 63.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "wall_slide",
+     "score": 63.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "band_pull_apart",
+     "score": 33.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "cable_reverse_fly",
+     "score": 30.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "face_pull",
+     "score": 30.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "reverse_db_fly",
+     "score": 30.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "reverse_pec_deck",
+     "score": 30.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "side_lying_external_rotation",
+     "score": 24.0,
+     "curated": false,
+     "samePattern": false
+    }
+   ],
+   "usedIn": [
+    "ss-right-shoulder-3wk"
+   ],
+   "video": {
+    "status": "none_approved"
+   }
+  },
+  {
+   "id": "arm_circles",
+   "name": "Arm circles",
+   "pattern": "mobility",
+   "tier": "accessory",
+   "equipment": [],
+   "primaryMuscles": [
+    "side_delts"
+   ],
+   "secondaryMuscles": [
+    "front_delts",
+    "rear_delts"
+   ],
+   "unilateral": false,
+   "loadable": false,
+   "timed": true,
+   "difficulty": 1,
+   "oneRepMaxLift": null,
+   "cues": "Arms out at shoulder height, slow controlled circles, then reverse direction.",
+   "aliases": [
+    "arm circle"
+   ],
+   "cueSource": "drafted - coach to review",
+   "seed": false,
+   "videoSources": [],
+   "demoSearchQuery": "arm circles Jeff Nippard technique",
+   "substitutes": [
+    {
+     "id": "doorway_stretch",
+     "score": 65.5,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "cross_body_stretch",
+     "score": 57.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "lat_stretch",
+     "score": 57.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "open_book",
+     "score": 57.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "sleeper_stretch",
+     "score": 57.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "push_up_plus",
+     "score": 35.5,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "prone_y_raise",
+     "score": 33.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "wall_slide",
+     "score": 33.0,
+     "curated": false,
+     "samePattern": false
+    }
+   ],
+   "usedIn": [
+    "ss-right-shoulder-3wk"
+   ],
+   "video": {
+    "status": "none_approved"
+   }
+  },
+  {
+   "id": "open_book",
+   "name": "Open book",
+   "pattern": "mobility",
+   "tier": "accessory",
+   "equipment": [],
+   "primaryMuscles": [
+    "upper_back"
+   ],
+   "secondaryMuscles": [
+    "chest"
+   ],
+   "unilateral": true,
+   "loadable": false,
+   "timed": false,
+   "difficulty": 1,
+   "oneRepMaxLift": null,
+   "cues": "Lying on your side, knees bent, open the top arm across and follow it with your eyes.",
+   "aliases": [
+    "open books",
+    "open book rotation"
+   ],
+   "cueSource": "drafted - coach to review",
+   "seed": false,
+   "videoSources": [],
+   "demoSearchQuery": "open book Jeff Nippard technique",
+   "substitutes": [
+    {
+     "id": "cross_body_stretch",
+     "score": 63.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "lat_stretch",
+     "score": 63.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "sleeper_stretch",
+     "score": 63.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "arm_circles",
+     "score": 57.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "doorway_stretch",
+     "score": 57.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "prone_y_raise",
+     "score": 27.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "push_up_plus",
+     "score": 27.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "wall_slide",
+     "score": 27.0,
+     "curated": false,
+     "samePattern": false
+    }
+   ],
+   "usedIn": [
+    "ss-right-shoulder-3wk"
+   ],
+   "video": {
+    "status": "none_approved"
+   }
+  },
+  {
+   "id": "cross_body_stretch",
+   "name": "Cross-body shoulder stretch",
+   "pattern": "mobility",
+   "tier": "accessory",
+   "equipment": [],
+   "primaryMuscles": [
+    "rear_delts"
+   ],
+   "secondaryMuscles": [],
+   "unilateral": true,
+   "loadable": false,
+   "timed": true,
+   "difficulty": 1,
+   "oneRepMaxLift": null,
+   "cues": "Bring one arm across your chest and ease it in gently with the other arm, shoulders relaxed.",
+   "aliases": [
+    "cross-body stretch",
+    "cross body stretch"
+   ],
+   "cueSource": "drafted - coach to review",
+   "seed": false,
+   "videoSources": [],
+   "demoSearchQuery": "cross-body shoulder stretch Jeff Nippard technique",
+   "substitutes": [
+    {
+     "id": "sleeper_stretch",
+     "score": 83.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "lat_stretch",
+     "score": 63.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "open_book",
+     "score": 63.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "arm_circles",
+     "score": 57.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "doorway_stretch",
+     "score": 57.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "prone_y_raise",
+     "score": 37.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "wall_slide",
+     "score": 37.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "push_up_plus",
+     "score": 27.0,
+     "curated": false,
+     "samePattern": false
+    }
+   ],
+   "usedIn": [
+    "ss-right-shoulder-3wk"
+   ],
+   "video": {
+    "status": "none_approved"
+   }
+  },
+  {
+   "id": "sleeper_stretch",
+   "name": "Sleeper stretch",
+   "pattern": "mobility",
+   "tier": "accessory",
+   "equipment": [],
+   "primaryMuscles": [
+    "rear_delts"
+   ],
+   "secondaryMuscles": [],
+   "unilateral": true,
+   "loadable": false,
+   "timed": true,
+   "difficulty": 1,
+   "oneRepMaxLift": null,
+   "cues": "Lie on the side being stretched, elbow in line with the shoulder and bent to 90 degrees, then ease the forearm towards the floor with the other hand.",
+   "aliases": [],
+   "cueSource": "drafted - coach to review",
+   "seed": false,
+   "videoSources": [],
+   "demoSearchQuery": "sleeper stretch Jeff Nippard technique",
+   "substitutes": [
+    {
+     "id": "cross_body_stretch",
+     "score": 83.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "lat_stretch",
+     "score": 63.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "open_book",
+     "score": 63.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "arm_circles",
+     "score": 57.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "doorway_stretch",
+     "score": 57.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "prone_y_raise",
+     "score": 37.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "wall_slide",
+     "score": 37.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "push_up_plus",
+     "score": 27.0,
+     "curated": false,
+     "samePattern": false
+    }
+   ],
+   "usedIn": [
+    "ss-right-shoulder-3wk"
+   ],
+   "video": {
+    "status": "none_approved"
+   }
+  },
+  {
+   "id": "doorway_stretch",
+   "name": "Doorway chest stretch",
+   "pattern": "mobility",
+   "tier": "accessory",
+   "equipment": [],
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "front_delts"
+   ],
+   "unilateral": false,
+   "loadable": false,
+   "timed": true,
+   "difficulty": 1,
+   "oneRepMaxLift": null,
+   "cues": "Forearms on a door frame at shoulder height, step through gently until you feel the front of the chest.",
+   "aliases": [
+    "doorway stretch"
+   ],
+   "cueSource": "drafted - coach to review",
+   "seed": false,
+   "videoSources": [],
+   "demoSearchQuery": "doorway chest stretch Jeff Nippard technique",
+   "substitutes": [
+    {
+     "id": "arm_circles",
+     "score": 65.5,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "push_up_plus",
+     "score": 58.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "cross_body_stretch",
+     "score": 57.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "lat_stretch",
+     "score": 57.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "open_book",
+     "score": 57.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "sleeper_stretch",
+     "score": 57.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "prone_y_raise",
+     "score": 33.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "wall_slide",
+     "score": 33.0,
+     "curated": false,
+     "samePattern": false
+    }
+   ],
+   "usedIn": [
+    "ss-right-shoulder-3wk"
+   ],
+   "video": {
+    "status": "none_approved"
+   }
+  },
+  {
+   "id": "lat_stretch",
+   "name": "Lat stretch",
+   "pattern": "mobility",
+   "tier": "accessory",
+   "equipment": [],
+   "primaryMuscles": [
+    "lats"
+   ],
+   "secondaryMuscles": [],
+   "unilateral": true,
+   "loadable": false,
+   "timed": true,
+   "difficulty": 1,
+   "oneRepMaxLift": null,
+   "cues": "Hold a support at head height with one hand, sit the hips back and away until you feel the side of your back.",
+   "aliases": [],
+   "cueSource": "drafted - coach to review",
+   "seed": false,
+   "videoSources": [],
+   "demoSearchQuery": "lat stretch Jeff Nippard technique",
+   "substitutes": [
+    {
+     "id": "cross_body_stretch",
+     "score": 63.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "open_book",
+     "score": 63.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "sleeper_stretch",
+     "score": 63.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "arm_circles",
+     "score": 57.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "doorway_stretch",
+     "score": 57.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "prone_y_raise",
+     "score": 27.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "push_up_plus",
+     "score": 27.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "wall_slide",
+     "score": 27.0,
+     "curated": false,
+     "samePattern": false
+    }
+   ],
+   "usedIn": [
+    "ss-right-shoulder-3wk"
+   ],
+   "video": {
+    "status": "none_approved"
+   }
+  },
+  {
    "id": "cable_shrug_in",
    "name": "Cable shrug-in",
    "pattern": "shrug",
@@ -16641,6 +17486,12 @@
    "substitutes": [
     {
      "id": "incline_db_shrug",
+     "score": 83.0,
+     "curated": false,
+     "samePattern": true
+    },
+    {
+     "id": "overhead_shrug",
      "score": 83.0,
      "curated": false,
      "samePattern": true
@@ -17814,6 +18665,7 @@
     "beginner-12wk-option-b",
     "beginner-12wk-option-c",
     "beginner-12wk-option-d",
+    "ss-right-shoulder-3wk",
     "ss-strength-foundations"
    ],
    "video": {
@@ -18497,6 +19349,12 @@
      "samePattern": false
     },
     {
+     "id": "overhead_shrug",
+     "score": 43.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
      "id": "shrug",
      "score": 43.0,
      "curated": false,
@@ -18617,6 +19475,12 @@
      "samePattern": false
     },
     {
+     "id": "overhead_shrug",
+     "score": 27.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
      "id": "shrug",
      "score": 27.0,
      "curated": false,
@@ -18714,6 +19578,12 @@
      "samePattern": false
     },
     {
+     "id": "overhead_shrug",
+     "score": 33.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
      "id": "shrug",
      "score": 33.0,
      "curated": false,
@@ -18793,6 +19663,12 @@
     },
     {
      "id": "incline_db_shrug",
+     "score": 33.0,
+     "curated": false,
+     "samePattern": false
+    },
+    {
+     "id": "overhead_shrug",
      "score": 33.0,
      "curated": false,
      "samePattern": false

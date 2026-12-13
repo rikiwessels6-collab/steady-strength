@@ -21,7 +21,7 @@ final class OnboardingTests: XCTestCase {
 
     func testBundledContentShipsWithTheApp() throws {
         let c = try bundledContent()
-        XCTAssertEqual(c.programs.count, 16)
+        XCTAssertEqual(c.programs.count, 17)
         XCTAssertNotNil(c.program("ss-full-body-hypertrophy-2day"))
         XCTAssertGreaterThan(c.library.count, 150)
     }
@@ -145,5 +145,7 @@ final class ProgramSwitchTests: XCTestCase {
         XCTAssertEqual(plan.oneRepMaxes["squat"], 100)     // a blank entry keeps the old number
         XCTAssertEqual(plan.oneRepMaxes["bench"], 80)
         XCTAssertGreaterThan(plan.startDate, .distantPast)
+        ProgramSwitch.apply(plan, to: target, resumeAt: 14)
+        XCTAssertEqual(plan.nextSessionIndex, 14)          // picking up where you left off
     }
 }

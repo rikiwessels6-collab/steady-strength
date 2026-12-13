@@ -171679,6 +171679,6953 @@
    }
   },
   {
+   "id": "ss-right-shoulder-3wk",
+   "name": "Right Shoulder",
+   "masterName": "Right Shoulder",
+   "author": "Steady Strength",
+   "family": "steady-strength",
+   "intensityType": "rir",
+   "unit": "kg",
+   "weeks": [
+    {
+     "number": 1,
+     "label": "Week 1",
+     "phase": "Shoulder block",
+     "isDeload": false,
+     "lowFatigueOptional": false,
+     "phaseNote": "Same session four times a week for three weeks. Move slowly and with control; add load or band tension only when every set feels easy. Stop any exercise that causes pain.",
+     "workouts": [
+      {
+       "rawName": "Session 1",
+       "name": "Session 1",
+       "position": 1,
+       "optional": false,
+       "slots": [
+        {
+         "exercise": "Arm circles",
+         "exerciseKey": "arm circles",
+         "label": "Arm circles",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Same session four times a week for three weeks. Move slowly and with control; add load or band tension only when every set feels easy. Stop any exercise that causes pain. Each side here means each direction: forwards, then backwards.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 1
+         },
+         "exerciseId": "arm_circles",
+         "alternativeIds": [],
+         "order": 1,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Open book",
+         "exerciseKey": "open book",
+         "label": "Open book",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 2
+         },
+         "exerciseId": "open_book",
+         "alternativeIds": [],
+         "order": 2,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Band pull-apart",
+         "exerciseKey": "band pull-apart",
+         "label": "Band pull-apart",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 3
+         },
+         "exerciseId": "band_pull_apart",
+         "alternativeIds": [],
+         "order": 3,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Wall slide",
+         "exerciseKey": "wall slide",
+         "label": "Wall slide",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Add a shrug at the top of each rep.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 4
+         },
+         "exerciseId": "wall_slide",
+         "alternativeIds": [],
+         "order": 4,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Overhead shrug",
+         "exerciseKey": "overhead shrug",
+         "label": "Overhead shrug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Then one extra set of 12 with the right arm only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 5
+         },
+         "exerciseId": "overhead_shrug",
+         "alternativeIds": [],
+         "order": 5,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "One-arm dumbbell row",
+         "exerciseKey": "one-arm dumbbell row",
+         "label": "One-arm dumbbell row",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "2-3min",
+          "minSec": 120,
+          "maxSec": 180
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 6
+         },
+         "exerciseId": "db_row",
+         "alternativeIds": [],
+         "order": 6,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Prone Y raise",
+         "exerciseKey": "prone y raise",
+         "label": "Prone Y raise",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 7
+         },
+         "exerciseId": "prone_y_raise",
+         "alternativeIds": [],
+         "order": 7,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Side-lying external rotation",
+         "exerciseKey": "side-lying external rotation",
+         "label": "Side-lying external rotation",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 8
+         },
+         "exerciseId": "side_lying_external_rotation",
+         "alternativeIds": [],
+         "order": 8,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Face pull",
+         "exerciseKey": "face pull",
+         "label": "Face pull",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 9
+         },
+         "exerciseId": "face_pull",
+         "alternativeIds": [],
+         "order": 9,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Push-up plus",
+         "exerciseKey": "push-up plus",
+         "label": "Push-up plus",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 10
+         },
+         "exerciseId": "push_up_plus",
+         "alternativeIds": [],
+         "order": 10,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Dead bug",
+         "exerciseKey": "dead bug",
+         "label": "Dead bug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 11
+         },
+         "exerciseId": "dead_bug",
+         "alternativeIds": [],
+         "order": 11,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Cross-body shoulder stretch",
+         "exerciseKey": "cross-body shoulder stretch",
+         "label": "Cross-body stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 12
+         },
+         "exerciseId": "cross_body_stretch",
+         "alternativeIds": [],
+         "order": 12,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Sleeper stretch",
+         "exerciseKey": "sleeper stretch",
+         "label": "Sleeper stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 13
+         },
+         "exerciseId": "sleeper_stretch",
+         "alternativeIds": [],
+         "order": 13,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Doorway chest stretch",
+         "exerciseKey": "doorway chest stretch",
+         "label": "Doorway stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 14
+         },
+         "exerciseId": "doorway_stretch",
+         "alternativeIds": [],
+         "order": 14,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Lat stretch",
+         "exerciseKey": "lat stretch",
+         "label": "Lat stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 15
+         },
+         "exerciseId": "lat_stretch",
+         "alternativeIds": [],
+         "order": 15,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        }
+       ],
+       "displayName": "Right Shoulder · Session 1",
+       "estimatedMinutes": 117
+      },
+      {
+       "rawName": "Session 2",
+       "name": "Session 2",
+       "position": 2,
+       "optional": false,
+       "slots": [
+        {
+         "exercise": "Arm circles",
+         "exerciseKey": "arm circles",
+         "label": "Arm circles",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Each side here means each direction: forwards, then backwards.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 1
+         },
+         "exerciseId": "arm_circles",
+         "alternativeIds": [],
+         "order": 1,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Open book",
+         "exerciseKey": "open book",
+         "label": "Open book",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 2
+         },
+         "exerciseId": "open_book",
+         "alternativeIds": [],
+         "order": 2,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Band pull-apart",
+         "exerciseKey": "band pull-apart",
+         "label": "Band pull-apart",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 3
+         },
+         "exerciseId": "band_pull_apart",
+         "alternativeIds": [],
+         "order": 3,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Wall slide",
+         "exerciseKey": "wall slide",
+         "label": "Wall slide",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Add a shrug at the top of each rep.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 4
+         },
+         "exerciseId": "wall_slide",
+         "alternativeIds": [],
+         "order": 4,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Overhead shrug",
+         "exerciseKey": "overhead shrug",
+         "label": "Overhead shrug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Then one extra set of 12 with the right arm only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 5
+         },
+         "exerciseId": "overhead_shrug",
+         "alternativeIds": [],
+         "order": 5,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "One-arm dumbbell row",
+         "exerciseKey": "one-arm dumbbell row",
+         "label": "One-arm dumbbell row",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "2-3min",
+          "minSec": 120,
+          "maxSec": 180
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 6
+         },
+         "exerciseId": "db_row",
+         "alternativeIds": [],
+         "order": 6,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Prone Y raise",
+         "exerciseKey": "prone y raise",
+         "label": "Prone Y raise",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 7
+         },
+         "exerciseId": "prone_y_raise",
+         "alternativeIds": [],
+         "order": 7,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Side-lying external rotation",
+         "exerciseKey": "side-lying external rotation",
+         "label": "Side-lying external rotation",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 8
+         },
+         "exerciseId": "side_lying_external_rotation",
+         "alternativeIds": [],
+         "order": 8,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Face pull",
+         "exerciseKey": "face pull",
+         "label": "Face pull",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 9
+         },
+         "exerciseId": "face_pull",
+         "alternativeIds": [],
+         "order": 9,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Push-up plus",
+         "exerciseKey": "push-up plus",
+         "label": "Push-up plus",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 10
+         },
+         "exerciseId": "push_up_plus",
+         "alternativeIds": [],
+         "order": 10,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Dead bug",
+         "exerciseKey": "dead bug",
+         "label": "Dead bug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 11
+         },
+         "exerciseId": "dead_bug",
+         "alternativeIds": [],
+         "order": 11,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Cross-body shoulder stretch",
+         "exerciseKey": "cross-body shoulder stretch",
+         "label": "Cross-body stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 12
+         },
+         "exerciseId": "cross_body_stretch",
+         "alternativeIds": [],
+         "order": 12,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Sleeper stretch",
+         "exerciseKey": "sleeper stretch",
+         "label": "Sleeper stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 13
+         },
+         "exerciseId": "sleeper_stretch",
+         "alternativeIds": [],
+         "order": 13,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Doorway chest stretch",
+         "exerciseKey": "doorway chest stretch",
+         "label": "Doorway stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 14
+         },
+         "exerciseId": "doorway_stretch",
+         "alternativeIds": [],
+         "order": 14,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Lat stretch",
+         "exerciseKey": "lat stretch",
+         "label": "Lat stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 15
+         },
+         "exerciseId": "lat_stretch",
+         "alternativeIds": [],
+         "order": 15,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        }
+       ],
+       "displayName": "Right Shoulder · Session 2",
+       "estimatedMinutes": 117
+      },
+      {
+       "rawName": "Session 3",
+       "name": "Session 3",
+       "position": 3,
+       "optional": false,
+       "slots": [
+        {
+         "exercise": "Arm circles",
+         "exerciseKey": "arm circles",
+         "label": "Arm circles",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Each side here means each direction: forwards, then backwards.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 1
+         },
+         "exerciseId": "arm_circles",
+         "alternativeIds": [],
+         "order": 1,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Open book",
+         "exerciseKey": "open book",
+         "label": "Open book",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 2
+         },
+         "exerciseId": "open_book",
+         "alternativeIds": [],
+         "order": 2,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Band pull-apart",
+         "exerciseKey": "band pull-apart",
+         "label": "Band pull-apart",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 3
+         },
+         "exerciseId": "band_pull_apart",
+         "alternativeIds": [],
+         "order": 3,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Wall slide",
+         "exerciseKey": "wall slide",
+         "label": "Wall slide",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Add a shrug at the top of each rep.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 4
+         },
+         "exerciseId": "wall_slide",
+         "alternativeIds": [],
+         "order": 4,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Overhead shrug",
+         "exerciseKey": "overhead shrug",
+         "label": "Overhead shrug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Then one extra set of 12 with the right arm only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 5
+         },
+         "exerciseId": "overhead_shrug",
+         "alternativeIds": [],
+         "order": 5,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "One-arm dumbbell row",
+         "exerciseKey": "one-arm dumbbell row",
+         "label": "One-arm dumbbell row",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "2-3min",
+          "minSec": 120,
+          "maxSec": 180
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 6
+         },
+         "exerciseId": "db_row",
+         "alternativeIds": [],
+         "order": 6,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Prone Y raise",
+         "exerciseKey": "prone y raise",
+         "label": "Prone Y raise",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 7
+         },
+         "exerciseId": "prone_y_raise",
+         "alternativeIds": [],
+         "order": 7,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Side-lying external rotation",
+         "exerciseKey": "side-lying external rotation",
+         "label": "Side-lying external rotation",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 8
+         },
+         "exerciseId": "side_lying_external_rotation",
+         "alternativeIds": [],
+         "order": 8,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Face pull",
+         "exerciseKey": "face pull",
+         "label": "Face pull",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 9
+         },
+         "exerciseId": "face_pull",
+         "alternativeIds": [],
+         "order": 9,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Push-up plus",
+         "exerciseKey": "push-up plus",
+         "label": "Push-up plus",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 10
+         },
+         "exerciseId": "push_up_plus",
+         "alternativeIds": [],
+         "order": 10,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Dead bug",
+         "exerciseKey": "dead bug",
+         "label": "Dead bug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 11
+         },
+         "exerciseId": "dead_bug",
+         "alternativeIds": [],
+         "order": 11,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Cross-body shoulder stretch",
+         "exerciseKey": "cross-body shoulder stretch",
+         "label": "Cross-body stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 12
+         },
+         "exerciseId": "cross_body_stretch",
+         "alternativeIds": [],
+         "order": 12,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Sleeper stretch",
+         "exerciseKey": "sleeper stretch",
+         "label": "Sleeper stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 13
+         },
+         "exerciseId": "sleeper_stretch",
+         "alternativeIds": [],
+         "order": 13,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Doorway chest stretch",
+         "exerciseKey": "doorway chest stretch",
+         "label": "Doorway stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 14
+         },
+         "exerciseId": "doorway_stretch",
+         "alternativeIds": [],
+         "order": 14,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Lat stretch",
+         "exerciseKey": "lat stretch",
+         "label": "Lat stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 15
+         },
+         "exerciseId": "lat_stretch",
+         "alternativeIds": [],
+         "order": 15,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        }
+       ],
+       "displayName": "Right Shoulder · Session 3",
+       "estimatedMinutes": 117
+      },
+      {
+       "rawName": "Session 4",
+       "name": "Session 4",
+       "position": 4,
+       "optional": false,
+       "slots": [
+        {
+         "exercise": "Arm circles",
+         "exerciseKey": "arm circles",
+         "label": "Arm circles",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Each side here means each direction: forwards, then backwards.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 1
+         },
+         "exerciseId": "arm_circles",
+         "alternativeIds": [],
+         "order": 1,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Open book",
+         "exerciseKey": "open book",
+         "label": "Open book",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 2
+         },
+         "exerciseId": "open_book",
+         "alternativeIds": [],
+         "order": 2,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Band pull-apart",
+         "exerciseKey": "band pull-apart",
+         "label": "Band pull-apart",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 3
+         },
+         "exerciseId": "band_pull_apart",
+         "alternativeIds": [],
+         "order": 3,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Wall slide",
+         "exerciseKey": "wall slide",
+         "label": "Wall slide",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Add a shrug at the top of each rep.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 4
+         },
+         "exerciseId": "wall_slide",
+         "alternativeIds": [],
+         "order": 4,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Overhead shrug",
+         "exerciseKey": "overhead shrug",
+         "label": "Overhead shrug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Then one extra set of 12 with the right arm only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 5
+         },
+         "exerciseId": "overhead_shrug",
+         "alternativeIds": [],
+         "order": 5,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "One-arm dumbbell row",
+         "exerciseKey": "one-arm dumbbell row",
+         "label": "One-arm dumbbell row",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "2-3min",
+          "minSec": 120,
+          "maxSec": 180
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 6
+         },
+         "exerciseId": "db_row",
+         "alternativeIds": [],
+         "order": 6,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Prone Y raise",
+         "exerciseKey": "prone y raise",
+         "label": "Prone Y raise",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 7
+         },
+         "exerciseId": "prone_y_raise",
+         "alternativeIds": [],
+         "order": 7,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Side-lying external rotation",
+         "exerciseKey": "side-lying external rotation",
+         "label": "Side-lying external rotation",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 8
+         },
+         "exerciseId": "side_lying_external_rotation",
+         "alternativeIds": [],
+         "order": 8,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Face pull",
+         "exerciseKey": "face pull",
+         "label": "Face pull",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 9
+         },
+         "exerciseId": "face_pull",
+         "alternativeIds": [],
+         "order": 9,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Push-up plus",
+         "exerciseKey": "push-up plus",
+         "label": "Push-up plus",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 10
+         },
+         "exerciseId": "push_up_plus",
+         "alternativeIds": [],
+         "order": 10,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Dead bug",
+         "exerciseKey": "dead bug",
+         "label": "Dead bug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 11
+         },
+         "exerciseId": "dead_bug",
+         "alternativeIds": [],
+         "order": 11,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Cross-body shoulder stretch",
+         "exerciseKey": "cross-body shoulder stretch",
+         "label": "Cross-body stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 12
+         },
+         "exerciseId": "cross_body_stretch",
+         "alternativeIds": [],
+         "order": 12,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Sleeper stretch",
+         "exerciseKey": "sleeper stretch",
+         "label": "Sleeper stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 13
+         },
+         "exerciseId": "sleeper_stretch",
+         "alternativeIds": [],
+         "order": 13,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Doorway chest stretch",
+         "exerciseKey": "doorway chest stretch",
+         "label": "Doorway stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 14
+         },
+         "exerciseId": "doorway_stretch",
+         "alternativeIds": [],
+         "order": 14,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Lat stretch",
+         "exerciseKey": "lat stretch",
+         "label": "Lat stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 15
+         },
+         "exerciseId": "lat_stretch",
+         "alternativeIds": [],
+         "order": 15,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        }
+       ],
+       "displayName": "Right Shoulder · Session 4",
+       "estimatedMinutes": 117
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "label": "Week 2",
+     "phase": "Shoulder block",
+     "isDeload": false,
+     "lowFatigueOptional": false,
+     "phaseNote": "Same session four times a week for three weeks. Move slowly and with control; add load or band tension only when every set feels easy. Stop any exercise that causes pain.",
+     "workouts": [
+      {
+       "rawName": "Session 1",
+       "name": "Session 1",
+       "position": 1,
+       "optional": false,
+       "slots": [
+        {
+         "exercise": "Arm circles",
+         "exerciseKey": "arm circles",
+         "label": "Arm circles",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Same session four times a week for three weeks. Move slowly and with control; add load or band tension only when every set feels easy. Stop any exercise that causes pain. Each side here means each direction: forwards, then backwards.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 1
+         },
+         "exerciseId": "arm_circles",
+         "alternativeIds": [],
+         "order": 1,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Open book",
+         "exerciseKey": "open book",
+         "label": "Open book",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 2
+         },
+         "exerciseId": "open_book",
+         "alternativeIds": [],
+         "order": 2,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Band pull-apart",
+         "exerciseKey": "band pull-apart",
+         "label": "Band pull-apart",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 3
+         },
+         "exerciseId": "band_pull_apart",
+         "alternativeIds": [],
+         "order": 3,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Wall slide",
+         "exerciseKey": "wall slide",
+         "label": "Wall slide",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Add a shrug at the top of each rep.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 4
+         },
+         "exerciseId": "wall_slide",
+         "alternativeIds": [],
+         "order": 4,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Overhead shrug",
+         "exerciseKey": "overhead shrug",
+         "label": "Overhead shrug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Then one extra set of 12 with the right arm only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 5
+         },
+         "exerciseId": "overhead_shrug",
+         "alternativeIds": [],
+         "order": 5,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "One-arm dumbbell row",
+         "exerciseKey": "one-arm dumbbell row",
+         "label": "One-arm dumbbell row",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "2-3min",
+          "minSec": 120,
+          "maxSec": 180
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 6
+         },
+         "exerciseId": "db_row",
+         "alternativeIds": [],
+         "order": 6,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Prone Y raise",
+         "exerciseKey": "prone y raise",
+         "label": "Prone Y raise",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 7
+         },
+         "exerciseId": "prone_y_raise",
+         "alternativeIds": [],
+         "order": 7,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Side-lying external rotation",
+         "exerciseKey": "side-lying external rotation",
+         "label": "Side-lying external rotation",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 8
+         },
+         "exerciseId": "side_lying_external_rotation",
+         "alternativeIds": [],
+         "order": 8,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Face pull",
+         "exerciseKey": "face pull",
+         "label": "Face pull",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 9
+         },
+         "exerciseId": "face_pull",
+         "alternativeIds": [],
+         "order": 9,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Push-up plus",
+         "exerciseKey": "push-up plus",
+         "label": "Push-up plus",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 10
+         },
+         "exerciseId": "push_up_plus",
+         "alternativeIds": [],
+         "order": 10,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Dead bug",
+         "exerciseKey": "dead bug",
+         "label": "Dead bug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 11
+         },
+         "exerciseId": "dead_bug",
+         "alternativeIds": [],
+         "order": 11,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Cross-body shoulder stretch",
+         "exerciseKey": "cross-body shoulder stretch",
+         "label": "Cross-body stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 12
+         },
+         "exerciseId": "cross_body_stretch",
+         "alternativeIds": [],
+         "order": 12,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Sleeper stretch",
+         "exerciseKey": "sleeper stretch",
+         "label": "Sleeper stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 13
+         },
+         "exerciseId": "sleeper_stretch",
+         "alternativeIds": [],
+         "order": 13,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Doorway chest stretch",
+         "exerciseKey": "doorway chest stretch",
+         "label": "Doorway stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 14
+         },
+         "exerciseId": "doorway_stretch",
+         "alternativeIds": [],
+         "order": 14,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Lat stretch",
+         "exerciseKey": "lat stretch",
+         "label": "Lat stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 15
+         },
+         "exerciseId": "lat_stretch",
+         "alternativeIds": [],
+         "order": 15,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        }
+       ],
+       "displayName": "Right Shoulder · Session 1",
+       "estimatedMinutes": 117
+      },
+      {
+       "rawName": "Session 2",
+       "name": "Session 2",
+       "position": 2,
+       "optional": false,
+       "slots": [
+        {
+         "exercise": "Arm circles",
+         "exerciseKey": "arm circles",
+         "label": "Arm circles",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Each side here means each direction: forwards, then backwards.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 1
+         },
+         "exerciseId": "arm_circles",
+         "alternativeIds": [],
+         "order": 1,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Open book",
+         "exerciseKey": "open book",
+         "label": "Open book",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 2
+         },
+         "exerciseId": "open_book",
+         "alternativeIds": [],
+         "order": 2,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Band pull-apart",
+         "exerciseKey": "band pull-apart",
+         "label": "Band pull-apart",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 3
+         },
+         "exerciseId": "band_pull_apart",
+         "alternativeIds": [],
+         "order": 3,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Wall slide",
+         "exerciseKey": "wall slide",
+         "label": "Wall slide",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Add a shrug at the top of each rep.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 4
+         },
+         "exerciseId": "wall_slide",
+         "alternativeIds": [],
+         "order": 4,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Overhead shrug",
+         "exerciseKey": "overhead shrug",
+         "label": "Overhead shrug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Then one extra set of 12 with the right arm only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 5
+         },
+         "exerciseId": "overhead_shrug",
+         "alternativeIds": [],
+         "order": 5,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "One-arm dumbbell row",
+         "exerciseKey": "one-arm dumbbell row",
+         "label": "One-arm dumbbell row",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "2-3min",
+          "minSec": 120,
+          "maxSec": 180
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 6
+         },
+         "exerciseId": "db_row",
+         "alternativeIds": [],
+         "order": 6,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Prone Y raise",
+         "exerciseKey": "prone y raise",
+         "label": "Prone Y raise",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 7
+         },
+         "exerciseId": "prone_y_raise",
+         "alternativeIds": [],
+         "order": 7,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Side-lying external rotation",
+         "exerciseKey": "side-lying external rotation",
+         "label": "Side-lying external rotation",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 8
+         },
+         "exerciseId": "side_lying_external_rotation",
+         "alternativeIds": [],
+         "order": 8,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Face pull",
+         "exerciseKey": "face pull",
+         "label": "Face pull",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 9
+         },
+         "exerciseId": "face_pull",
+         "alternativeIds": [],
+         "order": 9,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Push-up plus",
+         "exerciseKey": "push-up plus",
+         "label": "Push-up plus",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 10
+         },
+         "exerciseId": "push_up_plus",
+         "alternativeIds": [],
+         "order": 10,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Dead bug",
+         "exerciseKey": "dead bug",
+         "label": "Dead bug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 11
+         },
+         "exerciseId": "dead_bug",
+         "alternativeIds": [],
+         "order": 11,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Cross-body shoulder stretch",
+         "exerciseKey": "cross-body shoulder stretch",
+         "label": "Cross-body stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 12
+         },
+         "exerciseId": "cross_body_stretch",
+         "alternativeIds": [],
+         "order": 12,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Sleeper stretch",
+         "exerciseKey": "sleeper stretch",
+         "label": "Sleeper stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 13
+         },
+         "exerciseId": "sleeper_stretch",
+         "alternativeIds": [],
+         "order": 13,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Doorway chest stretch",
+         "exerciseKey": "doorway chest stretch",
+         "label": "Doorway stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 14
+         },
+         "exerciseId": "doorway_stretch",
+         "alternativeIds": [],
+         "order": 14,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Lat stretch",
+         "exerciseKey": "lat stretch",
+         "label": "Lat stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 15
+         },
+         "exerciseId": "lat_stretch",
+         "alternativeIds": [],
+         "order": 15,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        }
+       ],
+       "displayName": "Right Shoulder · Session 2",
+       "estimatedMinutes": 117
+      },
+      {
+       "rawName": "Session 3",
+       "name": "Session 3",
+       "position": 3,
+       "optional": false,
+       "slots": [
+        {
+         "exercise": "Arm circles",
+         "exerciseKey": "arm circles",
+         "label": "Arm circles",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Each side here means each direction: forwards, then backwards.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 1
+         },
+         "exerciseId": "arm_circles",
+         "alternativeIds": [],
+         "order": 1,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Open book",
+         "exerciseKey": "open book",
+         "label": "Open book",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 2
+         },
+         "exerciseId": "open_book",
+         "alternativeIds": [],
+         "order": 2,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Band pull-apart",
+         "exerciseKey": "band pull-apart",
+         "label": "Band pull-apart",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 3
+         },
+         "exerciseId": "band_pull_apart",
+         "alternativeIds": [],
+         "order": 3,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Wall slide",
+         "exerciseKey": "wall slide",
+         "label": "Wall slide",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Add a shrug at the top of each rep.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 4
+         },
+         "exerciseId": "wall_slide",
+         "alternativeIds": [],
+         "order": 4,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Overhead shrug",
+         "exerciseKey": "overhead shrug",
+         "label": "Overhead shrug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Then one extra set of 12 with the right arm only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 5
+         },
+         "exerciseId": "overhead_shrug",
+         "alternativeIds": [],
+         "order": 5,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "One-arm dumbbell row",
+         "exerciseKey": "one-arm dumbbell row",
+         "label": "One-arm dumbbell row",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "2-3min",
+          "minSec": 120,
+          "maxSec": 180
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 6
+         },
+         "exerciseId": "db_row",
+         "alternativeIds": [],
+         "order": 6,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Prone Y raise",
+         "exerciseKey": "prone y raise",
+         "label": "Prone Y raise",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 7
+         },
+         "exerciseId": "prone_y_raise",
+         "alternativeIds": [],
+         "order": 7,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Side-lying external rotation",
+         "exerciseKey": "side-lying external rotation",
+         "label": "Side-lying external rotation",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 8
+         },
+         "exerciseId": "side_lying_external_rotation",
+         "alternativeIds": [],
+         "order": 8,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Face pull",
+         "exerciseKey": "face pull",
+         "label": "Face pull",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 9
+         },
+         "exerciseId": "face_pull",
+         "alternativeIds": [],
+         "order": 9,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Push-up plus",
+         "exerciseKey": "push-up plus",
+         "label": "Push-up plus",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 10
+         },
+         "exerciseId": "push_up_plus",
+         "alternativeIds": [],
+         "order": 10,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Dead bug",
+         "exerciseKey": "dead bug",
+         "label": "Dead bug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 11
+         },
+         "exerciseId": "dead_bug",
+         "alternativeIds": [],
+         "order": 11,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Cross-body shoulder stretch",
+         "exerciseKey": "cross-body shoulder stretch",
+         "label": "Cross-body stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 12
+         },
+         "exerciseId": "cross_body_stretch",
+         "alternativeIds": [],
+         "order": 12,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Sleeper stretch",
+         "exerciseKey": "sleeper stretch",
+         "label": "Sleeper stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 13
+         },
+         "exerciseId": "sleeper_stretch",
+         "alternativeIds": [],
+         "order": 13,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Doorway chest stretch",
+         "exerciseKey": "doorway chest stretch",
+         "label": "Doorway stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 14
+         },
+         "exerciseId": "doorway_stretch",
+         "alternativeIds": [],
+         "order": 14,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Lat stretch",
+         "exerciseKey": "lat stretch",
+         "label": "Lat stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 15
+         },
+         "exerciseId": "lat_stretch",
+         "alternativeIds": [],
+         "order": 15,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        }
+       ],
+       "displayName": "Right Shoulder · Session 3",
+       "estimatedMinutes": 117
+      },
+      {
+       "rawName": "Session 4",
+       "name": "Session 4",
+       "position": 4,
+       "optional": false,
+       "slots": [
+        {
+         "exercise": "Arm circles",
+         "exerciseKey": "arm circles",
+         "label": "Arm circles",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Each side here means each direction: forwards, then backwards.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 1
+         },
+         "exerciseId": "arm_circles",
+         "alternativeIds": [],
+         "order": 1,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Open book",
+         "exerciseKey": "open book",
+         "label": "Open book",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 2
+         },
+         "exerciseId": "open_book",
+         "alternativeIds": [],
+         "order": 2,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Band pull-apart",
+         "exerciseKey": "band pull-apart",
+         "label": "Band pull-apart",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 3
+         },
+         "exerciseId": "band_pull_apart",
+         "alternativeIds": [],
+         "order": 3,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Wall slide",
+         "exerciseKey": "wall slide",
+         "label": "Wall slide",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Add a shrug at the top of each rep.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 4
+         },
+         "exerciseId": "wall_slide",
+         "alternativeIds": [],
+         "order": 4,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Overhead shrug",
+         "exerciseKey": "overhead shrug",
+         "label": "Overhead shrug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Then one extra set of 12 with the right arm only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 5
+         },
+         "exerciseId": "overhead_shrug",
+         "alternativeIds": [],
+         "order": 5,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "One-arm dumbbell row",
+         "exerciseKey": "one-arm dumbbell row",
+         "label": "One-arm dumbbell row",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "2-3min",
+          "minSec": 120,
+          "maxSec": 180
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 6
+         },
+         "exerciseId": "db_row",
+         "alternativeIds": [],
+         "order": 6,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Prone Y raise",
+         "exerciseKey": "prone y raise",
+         "label": "Prone Y raise",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 7
+         },
+         "exerciseId": "prone_y_raise",
+         "alternativeIds": [],
+         "order": 7,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Side-lying external rotation",
+         "exerciseKey": "side-lying external rotation",
+         "label": "Side-lying external rotation",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 8
+         },
+         "exerciseId": "side_lying_external_rotation",
+         "alternativeIds": [],
+         "order": 8,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Face pull",
+         "exerciseKey": "face pull",
+         "label": "Face pull",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 9
+         },
+         "exerciseId": "face_pull",
+         "alternativeIds": [],
+         "order": 9,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Push-up plus",
+         "exerciseKey": "push-up plus",
+         "label": "Push-up plus",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 10
+         },
+         "exerciseId": "push_up_plus",
+         "alternativeIds": [],
+         "order": 10,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Dead bug",
+         "exerciseKey": "dead bug",
+         "label": "Dead bug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 11
+         },
+         "exerciseId": "dead_bug",
+         "alternativeIds": [],
+         "order": 11,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Cross-body shoulder stretch",
+         "exerciseKey": "cross-body shoulder stretch",
+         "label": "Cross-body stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 12
+         },
+         "exerciseId": "cross_body_stretch",
+         "alternativeIds": [],
+         "order": 12,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Sleeper stretch",
+         "exerciseKey": "sleeper stretch",
+         "label": "Sleeper stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 13
+         },
+         "exerciseId": "sleeper_stretch",
+         "alternativeIds": [],
+         "order": 13,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Doorway chest stretch",
+         "exerciseKey": "doorway chest stretch",
+         "label": "Doorway stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 14
+         },
+         "exerciseId": "doorway_stretch",
+         "alternativeIds": [],
+         "order": 14,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Lat stretch",
+         "exerciseKey": "lat stretch",
+         "label": "Lat stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 15
+         },
+         "exerciseId": "lat_stretch",
+         "alternativeIds": [],
+         "order": 15,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        }
+       ],
+       "displayName": "Right Shoulder · Session 4",
+       "estimatedMinutes": 117
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "label": "Week 3",
+     "phase": "Shoulder block",
+     "isDeload": false,
+     "lowFatigueOptional": false,
+     "phaseNote": "Same session four times a week for three weeks. Move slowly and with control; add load or band tension only when every set feels easy. Stop any exercise that causes pain.",
+     "workouts": [
+      {
+       "rawName": "Session 1",
+       "name": "Session 1",
+       "position": 1,
+       "optional": false,
+       "slots": [
+        {
+         "exercise": "Arm circles",
+         "exerciseKey": "arm circles",
+         "label": "Arm circles",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Same session four times a week for three weeks. Move slowly and with control; add load or band tension only when every set feels easy. Stop any exercise that causes pain. Each side here means each direction: forwards, then backwards.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 1
+         },
+         "exerciseId": "arm_circles",
+         "alternativeIds": [],
+         "order": 1,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Open book",
+         "exerciseKey": "open book",
+         "label": "Open book",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 2
+         },
+         "exerciseId": "open_book",
+         "alternativeIds": [],
+         "order": 2,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Band pull-apart",
+         "exerciseKey": "band pull-apart",
+         "label": "Band pull-apart",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 3
+         },
+         "exerciseId": "band_pull_apart",
+         "alternativeIds": [],
+         "order": 3,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Wall slide",
+         "exerciseKey": "wall slide",
+         "label": "Wall slide",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Add a shrug at the top of each rep.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 4
+         },
+         "exerciseId": "wall_slide",
+         "alternativeIds": [],
+         "order": 4,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Overhead shrug",
+         "exerciseKey": "overhead shrug",
+         "label": "Overhead shrug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Then one extra set of 12 with the right arm only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 5
+         },
+         "exerciseId": "overhead_shrug",
+         "alternativeIds": [],
+         "order": 5,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "One-arm dumbbell row",
+         "exerciseKey": "one-arm dumbbell row",
+         "label": "One-arm dumbbell row",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "2-3min",
+          "minSec": 120,
+          "maxSec": 180
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 6
+         },
+         "exerciseId": "db_row",
+         "alternativeIds": [],
+         "order": 6,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Prone Y raise",
+         "exerciseKey": "prone y raise",
+         "label": "Prone Y raise",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 7
+         },
+         "exerciseId": "prone_y_raise",
+         "alternativeIds": [],
+         "order": 7,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Side-lying external rotation",
+         "exerciseKey": "side-lying external rotation",
+         "label": "Side-lying external rotation",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 8
+         },
+         "exerciseId": "side_lying_external_rotation",
+         "alternativeIds": [],
+         "order": 8,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Face pull",
+         "exerciseKey": "face pull",
+         "label": "Face pull",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 9
+         },
+         "exerciseId": "face_pull",
+         "alternativeIds": [],
+         "order": 9,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Push-up plus",
+         "exerciseKey": "push-up plus",
+         "label": "Push-up plus",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 10
+         },
+         "exerciseId": "push_up_plus",
+         "alternativeIds": [],
+         "order": 10,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Dead bug",
+         "exerciseKey": "dead bug",
+         "label": "Dead bug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 11
+         },
+         "exerciseId": "dead_bug",
+         "alternativeIds": [],
+         "order": 11,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Cross-body shoulder stretch",
+         "exerciseKey": "cross-body shoulder stretch",
+         "label": "Cross-body stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 12
+         },
+         "exerciseId": "cross_body_stretch",
+         "alternativeIds": [],
+         "order": 12,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Sleeper stretch",
+         "exerciseKey": "sleeper stretch",
+         "label": "Sleeper stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 13
+         },
+         "exerciseId": "sleeper_stretch",
+         "alternativeIds": [],
+         "order": 13,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Doorway chest stretch",
+         "exerciseKey": "doorway chest stretch",
+         "label": "Doorway stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 14
+         },
+         "exerciseId": "doorway_stretch",
+         "alternativeIds": [],
+         "order": 14,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Lat stretch",
+         "exerciseKey": "lat stretch",
+         "label": "Lat stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 15
+         },
+         "exerciseId": "lat_stretch",
+         "alternativeIds": [],
+         "order": 15,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        }
+       ],
+       "displayName": "Right Shoulder · Session 1",
+       "estimatedMinutes": 117
+      },
+      {
+       "rawName": "Session 2",
+       "name": "Session 2",
+       "position": 2,
+       "optional": false,
+       "slots": [
+        {
+         "exercise": "Arm circles",
+         "exerciseKey": "arm circles",
+         "label": "Arm circles",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Each side here means each direction: forwards, then backwards.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 1
+         },
+         "exerciseId": "arm_circles",
+         "alternativeIds": [],
+         "order": 1,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Open book",
+         "exerciseKey": "open book",
+         "label": "Open book",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 2
+         },
+         "exerciseId": "open_book",
+         "alternativeIds": [],
+         "order": 2,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Band pull-apart",
+         "exerciseKey": "band pull-apart",
+         "label": "Band pull-apart",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 3
+         },
+         "exerciseId": "band_pull_apart",
+         "alternativeIds": [],
+         "order": 3,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Wall slide",
+         "exerciseKey": "wall slide",
+         "label": "Wall slide",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Add a shrug at the top of each rep.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 4
+         },
+         "exerciseId": "wall_slide",
+         "alternativeIds": [],
+         "order": 4,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Overhead shrug",
+         "exerciseKey": "overhead shrug",
+         "label": "Overhead shrug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Then one extra set of 12 with the right arm only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 5
+         },
+         "exerciseId": "overhead_shrug",
+         "alternativeIds": [],
+         "order": 5,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "One-arm dumbbell row",
+         "exerciseKey": "one-arm dumbbell row",
+         "label": "One-arm dumbbell row",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "2-3min",
+          "minSec": 120,
+          "maxSec": 180
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 6
+         },
+         "exerciseId": "db_row",
+         "alternativeIds": [],
+         "order": 6,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Prone Y raise",
+         "exerciseKey": "prone y raise",
+         "label": "Prone Y raise",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 7
+         },
+         "exerciseId": "prone_y_raise",
+         "alternativeIds": [],
+         "order": 7,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Side-lying external rotation",
+         "exerciseKey": "side-lying external rotation",
+         "label": "Side-lying external rotation",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 8
+         },
+         "exerciseId": "side_lying_external_rotation",
+         "alternativeIds": [],
+         "order": 8,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Face pull",
+         "exerciseKey": "face pull",
+         "label": "Face pull",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 9
+         },
+         "exerciseId": "face_pull",
+         "alternativeIds": [],
+         "order": 9,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Push-up plus",
+         "exerciseKey": "push-up plus",
+         "label": "Push-up plus",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 10
+         },
+         "exerciseId": "push_up_plus",
+         "alternativeIds": [],
+         "order": 10,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Dead bug",
+         "exerciseKey": "dead bug",
+         "label": "Dead bug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 11
+         },
+         "exerciseId": "dead_bug",
+         "alternativeIds": [],
+         "order": 11,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Cross-body shoulder stretch",
+         "exerciseKey": "cross-body shoulder stretch",
+         "label": "Cross-body stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 12
+         },
+         "exerciseId": "cross_body_stretch",
+         "alternativeIds": [],
+         "order": 12,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Sleeper stretch",
+         "exerciseKey": "sleeper stretch",
+         "label": "Sleeper stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 13
+         },
+         "exerciseId": "sleeper_stretch",
+         "alternativeIds": [],
+         "order": 13,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Doorway chest stretch",
+         "exerciseKey": "doorway chest stretch",
+         "label": "Doorway stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 14
+         },
+         "exerciseId": "doorway_stretch",
+         "alternativeIds": [],
+         "order": 14,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Lat stretch",
+         "exerciseKey": "lat stretch",
+         "label": "Lat stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 15
+         },
+         "exerciseId": "lat_stretch",
+         "alternativeIds": [],
+         "order": 15,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        }
+       ],
+       "displayName": "Right Shoulder · Session 2",
+       "estimatedMinutes": 117
+      },
+      {
+       "rawName": "Session 3",
+       "name": "Session 3",
+       "position": 3,
+       "optional": false,
+       "slots": [
+        {
+         "exercise": "Arm circles",
+         "exerciseKey": "arm circles",
+         "label": "Arm circles",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Each side here means each direction: forwards, then backwards.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 1
+         },
+         "exerciseId": "arm_circles",
+         "alternativeIds": [],
+         "order": 1,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Open book",
+         "exerciseKey": "open book",
+         "label": "Open book",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 2
+         },
+         "exerciseId": "open_book",
+         "alternativeIds": [],
+         "order": 2,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Band pull-apart",
+         "exerciseKey": "band pull-apart",
+         "label": "Band pull-apart",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 3
+         },
+         "exerciseId": "band_pull_apart",
+         "alternativeIds": [],
+         "order": 3,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Wall slide",
+         "exerciseKey": "wall slide",
+         "label": "Wall slide",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Add a shrug at the top of each rep.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 4
+         },
+         "exerciseId": "wall_slide",
+         "alternativeIds": [],
+         "order": 4,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Overhead shrug",
+         "exerciseKey": "overhead shrug",
+         "label": "Overhead shrug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Then one extra set of 12 with the right arm only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 5
+         },
+         "exerciseId": "overhead_shrug",
+         "alternativeIds": [],
+         "order": 5,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "One-arm dumbbell row",
+         "exerciseKey": "one-arm dumbbell row",
+         "label": "One-arm dumbbell row",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "2-3min",
+          "minSec": 120,
+          "maxSec": 180
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 6
+         },
+         "exerciseId": "db_row",
+         "alternativeIds": [],
+         "order": 6,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Prone Y raise",
+         "exerciseKey": "prone y raise",
+         "label": "Prone Y raise",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 7
+         },
+         "exerciseId": "prone_y_raise",
+         "alternativeIds": [],
+         "order": 7,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Side-lying external rotation",
+         "exerciseKey": "side-lying external rotation",
+         "label": "Side-lying external rotation",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 8
+         },
+         "exerciseId": "side_lying_external_rotation",
+         "alternativeIds": [],
+         "order": 8,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Face pull",
+         "exerciseKey": "face pull",
+         "label": "Face pull",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 9
+         },
+         "exerciseId": "face_pull",
+         "alternativeIds": [],
+         "order": 9,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Push-up plus",
+         "exerciseKey": "push-up plus",
+         "label": "Push-up plus",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 10
+         },
+         "exerciseId": "push_up_plus",
+         "alternativeIds": [],
+         "order": 10,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Dead bug",
+         "exerciseKey": "dead bug",
+         "label": "Dead bug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 11
+         },
+         "exerciseId": "dead_bug",
+         "alternativeIds": [],
+         "order": 11,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Cross-body shoulder stretch",
+         "exerciseKey": "cross-body shoulder stretch",
+         "label": "Cross-body stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 12
+         },
+         "exerciseId": "cross_body_stretch",
+         "alternativeIds": [],
+         "order": 12,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Sleeper stretch",
+         "exerciseKey": "sleeper stretch",
+         "label": "Sleeper stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 13
+         },
+         "exerciseId": "sleeper_stretch",
+         "alternativeIds": [],
+         "order": 13,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Doorway chest stretch",
+         "exerciseKey": "doorway chest stretch",
+         "label": "Doorway stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 14
+         },
+         "exerciseId": "doorway_stretch",
+         "alternativeIds": [],
+         "order": 14,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Lat stretch",
+         "exerciseKey": "lat stretch",
+         "label": "Lat stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 15
+         },
+         "exerciseId": "lat_stretch",
+         "alternativeIds": [],
+         "order": 15,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        }
+       ],
+       "displayName": "Right Shoulder · Session 3",
+       "estimatedMinutes": 117
+      },
+      {
+       "rawName": "Session 4",
+       "name": "Session 4",
+       "position": 4,
+       "optional": false,
+       "slots": [
+        {
+         "exercise": "Arm circles",
+         "exerciseKey": "arm circles",
+         "label": "Arm circles",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Each side here means each direction: forwards, then backwards.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 1
+         },
+         "exerciseId": "arm_circles",
+         "alternativeIds": [],
+         "order": 1,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Open book",
+         "exerciseKey": "open book",
+         "label": "Open book",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 2
+         },
+         "exerciseId": "open_book",
+         "alternativeIds": [],
+         "order": 2,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Band pull-apart",
+         "exerciseKey": "band pull-apart",
+         "label": "Band pull-apart",
+         "sets": {
+          "raw": "2",
+          "count": 2,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 3
+         },
+         "exerciseId": "band_pull_apart",
+         "alternativeIds": [],
+         "order": 3,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Wall slide",
+         "exerciseKey": "wall slide",
+         "label": "Wall slide",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Add a shrug at the top of each rep.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 4
+         },
+         "exerciseId": "wall_slide",
+         "alternativeIds": [],
+         "order": 4,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Overhead shrug",
+         "exerciseKey": "overhead shrug",
+         "label": "Overhead shrug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Then one extra set of 12 with the right arm only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 5
+         },
+         "exerciseId": "overhead_shrug",
+         "alternativeIds": [],
+         "order": 5,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "One-arm dumbbell row",
+         "exerciseKey": "one-arm dumbbell row",
+         "label": "One-arm dumbbell row",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "2-3min",
+          "minSec": 120,
+          "maxSec": 180
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 6
+         },
+         "exerciseId": "db_row",
+         "alternativeIds": [],
+         "order": 6,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Prone Y raise",
+         "exerciseKey": "prone y raise",
+         "label": "Prone Y raise",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 7
+         },
+         "exerciseId": "prone_y_raise",
+         "alternativeIds": [],
+         "order": 7,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Side-lying external rotation",
+         "exerciseKey": "side-lying external rotation",
+         "label": "Side-lying external rotation",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "12 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 12
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 8
+         },
+         "exerciseId": "side_lying_external_rotation",
+         "alternativeIds": [],
+         "order": 8,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Face pull",
+         "exerciseKey": "face pull",
+         "label": "Face pull",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "15",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 15
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 9
+         },
+         "exerciseId": "face_pull",
+         "alternativeIds": [],
+         "order": 9,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Push-up plus",
+         "exerciseKey": "push-up plus",
+         "label": "Push-up plus",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "10",
+          "perSide": false,
+          "kind": "fixed",
+          "reps": 10
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 10
+         },
+         "exerciseId": "push_up_plus",
+         "alternativeIds": [],
+         "order": 10,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Dead bug",
+         "exerciseKey": "dead bug",
+         "label": "Dead bug",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "8 each side",
+          "perSide": true,
+          "kind": "fixed",
+          "reps": 8
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 11
+         },
+         "exerciseId": "dead_bug",
+         "alternativeIds": [],
+         "order": 11,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Cross-body shoulder stretch",
+         "exerciseKey": "cross-body shoulder stretch",
+         "label": "Cross-body stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 12
+         },
+         "exerciseId": "cross_body_stretch",
+         "alternativeIds": [],
+         "order": 12,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Sleeper stretch",
+         "exerciseKey": "sleeper stretch",
+         "label": "Sleeper stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": "Right side only.",
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 13
+         },
+         "exerciseId": "sleeper_stretch",
+         "alternativeIds": [],
+         "order": 13,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Doorway chest stretch",
+         "exerciseKey": "doorway chest stretch",
+         "label": "Doorway stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec",
+          "perSide": false,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 14
+         },
+         "exerciseId": "doorway_stretch",
+         "alternativeIds": [],
+         "order": 14,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        },
+        {
+         "exercise": "Lat stretch",
+         "exerciseKey": "lat stretch",
+         "label": "Lat stretch",
+         "sets": {
+          "raw": "3",
+          "count": 3,
+          "perSide": false
+         },
+         "reps": {
+          "raw": "30 sec each side",
+          "perSide": true,
+          "kind": "duration",
+          "minSec": 30,
+          "maxSec": 30
+         },
+         "effort": {
+          "type": "rir",
+          "raw": "2-3",
+          "min": 2,
+          "max": 3
+         },
+         "rest": {
+          "raw": "1-2min",
+          "minSec": 60,
+          "maxSec": 120
+         },
+         "notes": null,
+         "source": {
+          "sheet": "Owner-supplied right-shoulder plan",
+          "row": 15
+         },
+         "exerciseId": "lat_stretch",
+         "alternativeIds": [],
+         "order": 15,
+         "isMainLift": false,
+         "mainLiftBasis": "library main lift"
+        }
+       ],
+       "displayName": "Right Shoulder · Session 4",
+       "estimatedMinutes": 117
+      }
+     ]
+    }
+   ],
+   "status": "complete",
+   "experienceLevel": "all levels",
+   "defaultDaysPerWeek": 4,
+   "split": "Shoulder",
+   "goalTags": [
+    "shoulders",
+    "correction",
+    "mobility"
+   ],
+   "description": "Three weeks of shoulder-blade control, rotator cuff work and right-shoulder stretches, four times a week. Use it in place of your main program, then switch back.",
+   "durationWeeks": 3,
+   "maxSwapDifficulty": 3,
+   "progression": "same sets and reps every week: add load or band tension only when every set feels easy",
+   "source": {
+    "file": "Owner-supplied right-shoulder plan",
+    "sheet": "chat"
+   },
+   "catalogue": "core",
+   "contentStatus": "reviewed",
+   "reviewed": true,
+   "reviewedBy": "App owner, qualified personal trainer (marked reviewed at their request)",
+   "equipmentNeeded": [
+    "adj_bench/bench",
+    "bands",
+    "bench",
+    "cable",
+    "dumbbells",
+    "dumbbells/barbell/bands"
+   ],
+   "equipmentCoverage": {
+    "full_gym": {
+     "asWritten": 180,
+     "swapped": 0,
+     "unavailable": 0,
+     "total": 180,
+     "gaps": {}
+    },
+    "basic_gym": {
+     "asWritten": 180,
+     "swapped": 0,
+     "unavailable": 0,
+     "total": 180,
+     "gaps": {}
+    },
+    "hotel_gym": {
+     "asWritten": 180,
+     "swapped": 0,
+     "unavailable": 0,
+     "total": 180,
+     "gaps": {}
+    },
+    "home_dumbbells": {
+     "asWritten": 168,
+     "swapped": 12,
+     "unavailable": 0,
+     "total": 180,
+     "gaps": {}
+    },
+    "travel": {
+     "asWritten": 132,
+     "swapped": 48,
+     "unavailable": 0,
+     "total": 180,
+     "gaps": {}
+    }
+   }
+  },
+  {
    "id": "emily-workout",
    "name": "Emily's workout",
    "masterName": "Emily's workout",

@@ -52,6 +52,7 @@ PATTERNS = {
     "core_rotation": "Core: rotation",
     "carry": "Loaded carry / hold",
     "plyometric": "Jump / plyometric",
+    "mobility": "Mobility / stretch",
 }
 
 # Patterns that can stand in for each other when nothing in the same pattern
@@ -68,6 +69,7 @@ NEIGHBOUR_PATTERNS = {
     "core_flexion": ["core_anti_extension"], "core_anti_extension": ["core_flexion", "core_anti_rotation"],
     "core_anti_rotation": ["core_anti_extension", "core_rotation"], "core_rotation": ["core_anti_rotation"],
     "carry": ["shrug", "core_anti_rotation"], "plyometric": ["squat"],
+    "mobility": ["scapular"],
 }
 
 CATALOGUE = r"""
@@ -244,6 +246,16 @@ wall_slide | Wall slide | scapular | A | - | traps,rear_delts | | N d1 | Back ag
 shrug | Dumbbell shrug | shrug | A | dumbbells/barbell/plates | traps | forearms | d1 | Shoulders straight up to your ears, pause, lower slowly. | plate shrug
 incline_db_shrug | Incline dumbbell shrug | shrug | A | dumbbells+adj_bench | traps | | d1 | Chest on an incline bench, shrug up and back. | incline dumbbell shrug
 band_shrug | Banded shrug | shrug | A | bands | traps | | N d1 | Stand on the band, shrug straight up, pause, lower slowly. |
+overhead_shrug | Overhead shrug | shrug | A | dumbbells/barbell/bands | traps | side_delts | d1 | Arms locked straight overhead, shrug your shoulders up towards your ears, pause, lower slowly. | overhead shrugs
+side_lying_external_rotation | Side-lying external rotation | rear_delt | A | dumbbells | rear_delts | | U d1 | Lie on your side, top elbow bent to 90 degrees and tucked to your side, rotate the forearm up slowly and lower under control. | side lying external rotation;side-lying er
+push_up_plus | Push-up plus | scapular | A | - | chest | front_delts | N d1 | At the top of a push-up with arms straight, push the floor away to spread the shoulder blades, then let them sink back slowly. | push up plus;push-up+
+# ---------------------------------------------------------------- mobility and stretches (not counted as weekly volume)
+arm_circles | Arm circles | mobility | A | - | side_delts | front_delts,rear_delts | N T d1 | Arms out at shoulder height, slow controlled circles, then reverse direction. | arm circle
+open_book | Open book | mobility | A | - | upper_back | chest | U N d1 | Lying on your side, knees bent, open the top arm across and follow it with your eyes. | open books;open book rotation
+cross_body_stretch | Cross-body shoulder stretch | mobility | A | - | rear_delts | | U N T d1 | Bring one arm across your chest and ease it in gently with the other arm, shoulders relaxed. | cross-body stretch;cross body stretch
+sleeper_stretch | Sleeper stretch | mobility | A | - | rear_delts | | U N T d1 | Lie on the side being stretched, elbow in line with the shoulder and bent to 90 degrees, then ease the forearm towards the floor with the other hand. |
+doorway_stretch | Doorway chest stretch | mobility | A | - | chest | front_delts | N T d1 | Forearms on a door frame at shoulder height, step through gently until you feel the front of the chest. | doorway stretch
+lat_stretch | Lat stretch | mobility | A | - | lats | | U N T d1 | Hold a support at head height with one hand, sit the hips back and away until you feel the side of your back. |
 cable_shrug_in | Cable shrug-in | shrug | A | cable | traps | | d1 | Cables crossed in front, shrug up and in towards the pulleys. | cable shrug-in (traps)
 # ---------------------------------------------------------------- core
 crunch | Crunch | core_flexion | A | - | abs | | N d1 | Lower back down, curl ribs towards hips, exhale at the top. |
