@@ -676,7 +676,7 @@ final class CustomProgram {
 
 // MARK: - Water and cardio
 
-/// One drink of water, logged with a tap on Today.
+/// One drink of water, logged with a tap in Daily habits on Progress.
 @Model
 final class WaterEntry {
     var date: Date

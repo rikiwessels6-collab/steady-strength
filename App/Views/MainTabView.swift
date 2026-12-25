@@ -157,38 +157,6 @@ struct TodayView: View {
                     if let plan = plans.first, let program = store.content?.program(plan.programId) {
                         sessionCard(plan: plan, program: program)
                     }
-                    foodShortcuts
-                    NavigationLink {
-                        WellnessView()
-                    } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: "leaf.circle.fill").font(.title2).foregroundStyle(Color.emerald)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("WELLNESS TOOLS").font(.caption.weight(.semibold)).tracking(1.4).foregroundStyle(Color.gold)
-                                Text("Fasting, supplements and research-backed guidance").font(.subheadline).foregroundStyle(Color.ink)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right").foregroundStyle(Color.inkMuted)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .card()
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("wellnessTools")
-                    if let plan = plans.first {
-                        WeekStrip(logs: logs, plan: plan, adjustment: adjustment(for: plan))
-                        let streak = Consistency.weekStreak(sessionDates: logs.compactMap(\.finishedAt), planned: plan.daysPerWeek)
-                        if streak >= 2 {
-                            Label("\(streak) weeks in a row hitting your \(plan.daysPerWeek) sessions", systemImage: "flame.fill")
-                                .font(.subheadline.weight(.semibold)).foregroundStyle(Color.gold)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .accessibilityIdentifier("streak")
-                        }
-                    }
-                    if let c = checkIns.first {
-                        SleepCard(goalHours: c.sleepGoalHours,
-                                  healthOn: appSettings.first?.consents[DataType.appleHealth.rawValue] != nil)
-                    }
                     if let d = doneToday {
                         Button { activeLog = d } label: {
                             HStack(spacing: 12) {
@@ -211,12 +179,13 @@ struct TodayView: View {
                         let range = Calendar.current.dayRange(.now)
                         FoodCard(plan: n, totals: totals(foodEntries.filter { $0.eatenAt >= range.0 && $0.eatenAt < range.1 }))
                     }
+                    foodShortcuts
                     if let c = checkIns.first {
-                        HabitsCard(settings: c, proteinTarget: food.first?.protein ?? 0,
-                                   protein: totals(foodEntries.filter { Calendar.current.isDateInToday($0.eatenAt) }).protein,
-                                   healthOn: appSettings.first?.consents[DataType.appleHealth.rawValue] != nil)
+                        Button { showTab(.progress) } label: { CheckInCard(settings: c) }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("todayCheckIn")
+                            .accessibilityHint("Opens Progress, where you add a check-in")
                     }
-                    if let c = checkIns.first { CheckInCard(settings: c) }
                     if backupDue {
                         VStack(alignment: .leading, spacing: 10) {
                             Text("BACK UP YOUR DATA").font(.caption.weight(.semibold)).tracking(1.6).foregroundStyle(Color.gold)
@@ -305,11 +274,7 @@ struct TodayView: View {
     }
 
     private func adjustment(for plan: TrainingPlan) -> SessionAdjustment {
-        if let stored = try? JSONDecoder().decode(SessionAdjustment.self, from: adjustmentData),
-           stored.applies(programID: plan.programId, planStart: plan.startDate, sessionIndex: plan.nextSessionIndex) {
-            return stored
-        }
-        return SessionAdjustment(programID: plan.programId, planStart: plan.startDate, sessionIndex: plan.nextSessionIndex)
+        SessionAdjustment.stored(adjustmentData, for: plan)
     }
 
     private func preferredDay(_ plan: TrainingPlan) -> Date {
@@ -415,6 +380,82 @@ struct TodayView: View {
         let hour = Calendar.current.component(.hour, from: .now)
         let part = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening"
         return name.isEmpty ? part : "\(part), \(name)"
+    }
+}
+
+extension SessionAdjustment {
+    /// The saved change to the next session (shorter, swaps, moved day), if it still applies to this plan.
+    static func stored(_ data: Data, for plan: TrainingPlan) -> SessionAdjustment {
+        if let stored = try? JSONDecoder().decode(SessionAdjustment.self, from: data),
+           stored.applies(programID: plan.programId, planStart: plan.startDate, sessionIndex: plan.nextSessionIndex) {
+            return stored
+        }
+        return SessionAdjustment(programID: plan.programId, planStart: plan.startDate, sessionIndex: plan.nextSessionIndex)
+    }
+}
+
+/// On Progress: daily habits, this week's sessions and streak, sleep and the wellness tools.
+/// These used to sit on Today; Today now keeps only the next workout, food and the check-in.
+struct DayAndWeekSection: View {
+    @Query private var plans: [TrainingPlan]
+    @Query(sort: \WorkoutLog.startedAt, order: .reverse) private var logs: [WorkoutLog]
+    @Query private var food: [NutritionPlan]
+    @Query private var foodEntries: [FoodEntry]
+    @Query private var checkIns: [CheckInSettings]
+    @Query private var appSettings: [AppSettings]
+    @AppStorage("upcomingWorkoutAdjustment") private var adjustmentData = Data()
+
+    private var healthOn: Bool { appSettings.first?.consents[DataType.appleHealth.rawValue] != nil }
+
+    var body: some View {
+        Section("Your day and week") {
+            if let c = checkIns.first {
+                let range = Calendar.current.dayRange(.now)
+                HabitsCard(settings: c, proteinTarget: food.first?.protein ?? 0,
+                           protein: totals(foodEntries.filter { $0.eatenAt >= range.0 && $0.eatenAt < range.1 }).protein,
+                           healthOn: healthOn)
+                    .cardRow()
+            }
+            if let plan = plans.first {
+                VStack(alignment: .leading, spacing: 10) {
+                    WeekStrip(logs: logs, plan: plan, adjustment: SessionAdjustment.stored(adjustmentData, for: plan))
+                    let streak = Consistency.weekStreak(sessionDates: logs.compactMap(\.finishedAt), planned: plan.daysPerWeek)
+                    if streak >= 2 {
+                        Label("\(streak) weeks in a row hitting your \(plan.daysPerWeek) sessions", systemImage: "flame.fill")
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(Color.gold)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .accessibilityIdentifier("streak")
+                    }
+                }
+                .cardRow()
+            }
+            if let c = checkIns.first {
+                SleepCard(goalHours: c.sleepGoalHours, healthOn: healthOn)
+                    .cardRow()
+            }
+            NavigationLink {
+                WellnessView()
+            } label: {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Wellness tools")
+                        Text("Fasting, supplements and research-backed guidance").font(.footnote).foregroundStyle(Color.inkMuted)
+                    }
+                } icon: {
+                    Image(systemName: "leaf.circle.fill").foregroundStyle(Color.emerald)
+                }
+            }
+            .accessibilityIdentifier("wellnessTools")
+        }
+    }
+}
+
+private extension View {
+    /// A Today-style card shown as a List row on Progress.
+    func cardRow() -> some View {
+        self.listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
+            .listRowSeparator(.hidden)
     }
 }
 
