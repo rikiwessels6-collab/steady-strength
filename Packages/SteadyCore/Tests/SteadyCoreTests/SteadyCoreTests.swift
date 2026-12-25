@@ -106,7 +106,7 @@ final class ContentTests: XCTestCase {
                                        targetSets: 3, targetTop: [15, 15, 15], targetMin: [12, 12, 12], maxRPE: nil)]
         let next = Progression.suggest(for: planned, exercise: content.library["face_pull"], history: history, oneRepMaxes: [:])
         XCTAssertEqual(next.kind, .increase)
-        XCTAssertEqual(next.weight, 12.5)
+        XCTAssertEqual(next.weight, 11)   // face pulls are an accessory: the 1 kg step
     }
 
     func testResumeIndexPicksUpAfterFurthestFinishedSession() throws {

@@ -36,6 +36,23 @@ enum PhotoStore {
         return name
     }
 
+    /// Saves photo bytes as they are (a picture from a backup file) and returns the new file name.
+    static func save(data: Data) throws -> String {
+        guard UIImage(data: data) != nil else { throw CocoaError(.fileReadCorruptFile) }
+        let name = UUID().uuidString + ".jpg"
+        try data.write(to: url(name), options: [.atomic, .completeFileProtection])
+        return name
+    }
+
+    /// The saved file's bytes, for backups.
+    static func data(_ fileName: String) -> Data? {
+        try? Data(contentsOf: url(fileName))
+    }
+
+    static func exists(_ fileName: String) -> Bool {
+        !fileName.isEmpty && FileManager.default.fileExists(atPath: url(fileName).path)
+    }
+
     static func load(_ fileName: String) -> UIImage? {
         UIImage(contentsOfFile: url(fileName).path)
     }

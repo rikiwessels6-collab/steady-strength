@@ -37,7 +37,49 @@ final class ProgressionTests: XCTestCase {
         let d = Progression.suggest(for: goblet, exercise: ex, history: [h(20, [9, 8]), h(20, [8, 8])], oneRepMaxes: [:])
         XCTAssertEqual(d.kind, .deload)
         XCTAssertEqual(d.weight, 17.5)
-        XCTAssertEqual(Progression.suggest(for: goblet, exercise: ex, history: [h(12, [12])], oneRepMaxes: [:]).kind, .retry)
+        // One set short but the reps were there: hold, not a miss.
+        XCTAssertEqual(Progression.suggest(for: goblet, exercise: ex, history: [h(12, [12])], oneRepMaxes: [:]).kind, .hold)
+        // One set short and below the minimum: a miss.
+        XCTAssertEqual(Progression.suggest(for: goblet, exercise: ex, history: [h(12, [8])], oneRepMaxes: [:]).kind, .retry)
+    }
+
+    func testShortSessionsNeverCutTheWeight() {
+        let ex = content.library["goblet_squat"]
+        let twoShort = Progression.suggest(for: goblet, exercise: ex, history: [h(20, [12]), h(20, [11])], oneRepMaxes: [:])
+        XCTAssertEqual(twoShort.kind, .hold)
+        XCTAssertEqual(twoShort.weight, 20)
+        // A short session between two misses doesn't add up to "missed twice in a row".
+        let mixed = Progression.suggest(for: goblet, exercise: ex, history: [h(20, [8, 8]), h(20, [12])], oneRepMaxes: [:])
+        XCTAssertEqual(mixed.kind, .hold)
+        XCTAssertEqual(ExerciseHistory(date: .now, sets: [], targetSets: 2, targetTop: [12], targetMin: [10], maxRPE: nil).outcome, .short)
+    }
+
+    func testSmallLiftsGetTheSmallStep() {
+        let ex = content.library["lateral_raise"]
+        XCTAssertEqual(Progression.increment(for: ex), 1)
+        let s = Progression.suggest(for: goblet, exercise: ex, history: [h(6, [12, 12])], oneRepMaxes: [:],
+                                    increment: Progression.increment(for: ex))
+        XCTAssertEqual(s.weight, 7)
+        XCTAssertEqual(Progression.increment(for: content.library["side_lying_external_rotation"]), 1)
+        XCTAssertEqual(Progression.increment(for: content.library["face_pull"]), 1)
+        // Your own choice in Settings, never more than the upper-body step.
+        let steps = WeightSteps(upper: 2, lower: 5, small: 2.5)
+        XCTAssertEqual(steps.step(for: ex), 2)
+        XCTAssertEqual(WeightSteps(small: 0.5).step(for: ex), 0.5)
+    }
+
+    func testOpenWorkoutsUseTheSquatStepForSquats() {
+        // The same rule decides the step wherever the lift is done.
+        let steps = WeightSteps(upper: 2.5, lower: 5, small: 1)
+        XCTAssertEqual(steps.step(for: content.library["back_squat"]), 5)
+        XCTAssertEqual(steps.step(for: content.library["goblet_squat"]), 2.5)
+        XCTAssertEqual(steps.step(for: nil), 2.5)
+        let barbell = Exercise.custom(id: "custom-1", name: "Belt squat", primaryMuscle: "quads", secondaryMuscle: nil,
+                                      equipment: ["barbell"], loadable: true, unilateral: false, timed: false)
+        XCTAssertEqual(steps.step(for: barbell), 2.5)
+        let cable = Exercise.custom(id: "custom-2", name: "Cable Y raise", primaryMuscle: "shoulders", secondaryMuscle: nil,
+                                    equipment: ["cable"], loadable: true, unilateral: false, timed: false)
+        XCTAssertEqual(steps.step(for: cable), 1)
     }
 
     func testTooHardDoesNotCountAsHittingTop() {
@@ -49,7 +91,7 @@ final class ProgressionTests: XCTestCase {
     func testLowerBodyMainLiftsJumpFive() {
         XCTAssertEqual(Progression.increment(for: content.library["back_squat"]), 5)
         XCTAssertEqual(Progression.increment(for: content.library["bench_press"]), 2.5)
-        XCTAssertEqual(Progression.increment(for: content.library["leg_extension"]), 2.5)
+        XCTAssertEqual(Progression.increment(for: content.library["leg_extension"]), 1)
     }
 
     func testPercentProgramsUseOneRepMax() {

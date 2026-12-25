@@ -55,13 +55,13 @@ enum WorkoutPlanner {
         return 10
     }
 
+    /// Today's suggested weight. Program sessions and open workouts both come here, so they share one set of rules.
     static func suggestion(for item: PlannedExercise, exercise: Exercise?, logs: [WorkoutLog],
-                           trainingPlan: TrainingPlan) -> LoadSuggestion {
-        let lower = exercise?.tier == "main"
-            && (exercise?.pattern.hasPrefix("squat") == true || exercise?.pattern.hasPrefix("hinge") == true)
+                           trainingPlan: TrainingPlan?) -> LoadSuggestion {
+        let steps = trainingPlan?.weightSteps ?? .standard
         return Progression.suggest(for: item, exercise: exercise, history: history(item.exerciseId, logs: logs),
-                                   oneRepMaxes: trainingPlan.oneRepMaxes,
-                                   increment: lower ? trainingPlan.lowerIncrement : trainingPlan.upperIncrement)
+                                   oneRepMaxes: trainingPlan?.oneRepMaxes ?? [:],
+                                   increment: steps.step(for: exercise))
     }
 
     static func baseWeight(for suggestion: LoadSuggestion, item: PlannedExercise,
@@ -72,7 +72,7 @@ enum WorkoutPlanner {
     }
 
     static func quickWeight(_ item: PlannedExercise, _ exercise: Exercise?, _ suggestion: LoadSuggestion,
-                            _ previous: SetLog?, log: WorkoutLog) -> Double {
+                            _ previous: SetLog?, log: WorkoutLog, steps: WeightSteps) -> Double {
         guard let previous else {
             return baseWeight(for: suggestion, item: item, log: log) ?? defaultStartWeight(exercise)
         }
@@ -80,7 +80,7 @@ enum WorkoutPlanner {
         let advice = SetAdvisor.next(lastWeight: previous.weight, lastReps: previous.reps,
                                     minReps: previous.minReps ?? item.minimumReps(set: previous.setIndex),
                                     topReps: previous.targetReps ?? item.targetReps(set: previous.setIndex),
-                                    step: Progression.increment(for: exercise))
+                                    step: steps.step(for: exercise))
         return advice.kind == .lighter ? advice.weight : previous.weight
     }
 
@@ -377,7 +377,8 @@ struct ActiveWorkoutView: View {
                             QuickSetPanel(item: item, index: upcoming.setIndex,
                                           setCount: item.sets + (log.extraSets[item.id] ?? 0),
                                           loadable: exercise?.loadable ?? true,
-                                          weight: WorkoutPlanner.quickWeight(item, exercise, suggestion, previous, log: log),
+                                          weight: WorkoutPlanner.quickWeight(item, exercise, suggestion, previous, log: log,
+                                                                             steps: trainingPlan.weightSteps),
                                           lastTime: WorkoutPlanner.lastTime(item.exerciseId, logs: previousLogs),
                                           undo: undoAction) { weight, reps in
                                 do {
@@ -669,6 +670,7 @@ struct ExerciseCard: View {
     @Environment(\.modelContext) private var context
     @Query private var appSettings: [AppSettings]
     @Query private var notes: [ExerciseNote]
+    @Query private var plans: [TrainingPlan]
     @State private var showPlates = false
     @State private var heavierAccepted: Double?
     @State private var saveError = false
@@ -691,7 +693,7 @@ struct ExerciseCard: View {
         let a = SetAdvisor.next(lastWeight: last.weight, lastReps: last.reps,
                                 minReps: last.minReps ?? item.minimumReps(set: last.setIndex),
                                 topReps: last.targetReps ?? item.targetReps(set: last.setIndex),
-                                step: Progression.increment(for: exercise))
+                                step: (plans.first?.weightSteps ?? .standard).step(for: exercise))
         return a.kind == .keep ? nil : a
     }
     private var startWeight: Double {

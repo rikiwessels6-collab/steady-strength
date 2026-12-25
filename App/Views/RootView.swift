@@ -75,9 +75,10 @@ struct RootView: View {
         }
     }
 
-    /// The weekly backup, once the app is set up and a folder has been chosen.
+    /// The daily safety copy on this phone, and the weekly backup once a folder has been chosen.
     private func backupIfDue() {
         guard case .ready = content.state, current?.onboardingComplete == true, !Persistence.isUITest else { return }
+        SafetyCopies.saveDailyIfDue(context)
         AutoBackup.runIfDue(context)
         Task { await MealReminderService.refresh(context) }
     }

@@ -29,10 +29,18 @@ public struct ExerciseHistory: Sendable, Equatable {
     /// Any set felt harder than the prescribed ceiling (RPE-based programs only).
     public var wasTooHard: Bool { sets.contains { ($0.rpe ?? 0) > (maxRPE ?? 10) + 0.5 } }
 
-    public enum Outcome: Equatable, Sendable { case hitTop, inRange, missed }
+    /// `short`: fewer sets than planned, but every set done reached its minimum reps. A short session
+    /// is not a missed one: the weight holds and it never counts towards a deload.
+    public enum Outcome: Equatable, Sendable { case hitTop, inRange, short, missed }
 
     public var outcome: Outcome {
-        guard sets.count >= targetSets else { return .missed }
+        guard sets.count >= targetSets else {
+            for (i, s) in sets.enumerated() {
+                let lo = i < targetMin.count ? targetMin[i] : targetMin.last ?? nil
+                if let lo, s.reps < lo { return .missed }
+            }
+            return .short
+        }
         let tooHard = sets.contains { s in (s.rpe ?? 0) > (maxRPE ?? 10) + 0.5 }
         var top = true, inRange = true
         for (i, s) in sets.enumerated() {
@@ -73,15 +81,39 @@ public struct LoadSuggestion: Equatable, Sendable {
     public var needsConfirmation: Bool { kind == .increase || kind == .deload }
 }
 
+/// The weight steps the app suggests after a good session, from Settings.
+/// - lower: squats and deadlifts (main lifts only), 5 kg by default.
+/// - upper: other main and compound lifts (presses, rows, pulldowns, goblet squats...), 2.5 kg.
+/// - small: accessories and isolation work (lateral raises, curls, face pulls, rotator-cuff work...), 1 kg.
+/// One rule for program sessions, programs you build and open workouts.
+public struct WeightSteps: Equatable, Sendable {
+    public var upper: Double
+    public var lower: Double
+    public var small: Double
+
+    public init(upper: Double = 2.5, lower: Double = 5, small: Double = 1) {
+        self.upper = upper; self.lower = lower; self.small = small
+    }
+
+    public static let standard = WeightSteps()
+
+    static let lowerPatterns: Set<String> = ["squat", "hinge"]
+
+    public func step(for exercise: Exercise?) -> Double {
+        guard let e = exercise else { return upper }
+        if e.tier == "main" && Self.lowerPatterns.contains(e.pattern) { return lower }
+        let customBarbell = e.isCustom && e.equipment.contains("barbell")
+        if e.tier == "accessory" && !customBarbell { return min(small, upper) }
+        return upper
+    }
+}
+
 /// Progressive overload on top of the program. It only suggests: the program
 /// and the user's own choice of weight always win.
 public enum Progression {
-    static let lowerPatterns: Set<String> = ["squat", "single_leg", "hinge", "glute_bridge", "calf"]
-
-    /// Default jump: 5 kg for lower-body main lifts (squat, deadlift, hip thrust...), 2.5 kg otherwise.
-    public static func increment(for exercise: Exercise?, upper: Double = 2.5, lower: Double = 5) -> Double {
-        guard let e = exercise else { return upper }
-        return lowerPatterns.contains(e.pattern) && e.tier == "main" ? lower : upper
+    /// How much to add after a good session. Same rule for every program and open workouts.
+    public static func increment(for exercise: Exercise?, steps: WeightSteps = .standard) -> Double {
+        steps.step(for: exercise)
     }
 
     public static func roundDown(_ w: Double, to step: Double) -> Double {
@@ -109,6 +141,9 @@ public enum Progression {
         case .hitTop:
             return .init(weight: w + inc, kind: .increase, reason: "You hit every rep last time. Add \(NumberText.format(inc)) kg.",
                          code: .topOfRangeAtRir, previousWeight: w)
+        case .short:
+            return .init(weight: w, kind: .hold, reason: "You did fewer sets than planned last time. Same weight.",
+                         previousWeight: w)
         case .inRange:
             if last.wasTooHard {
                 return .init(weight: w, kind: .hold, reason: "That felt harder than planned. Same weight; ease off a little.",

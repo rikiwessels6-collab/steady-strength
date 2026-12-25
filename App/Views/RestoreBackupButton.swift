@@ -18,7 +18,7 @@ struct RestoreBackupButton: View {
             .confirmationDialog("Restore from a backup?", isPresented: $askFirst, titleVisibility: .visible) {
                 Button("Choose a backup file", role: .destructive) { picking = true }
             } message: {
-                Text("This replaces your profile, plan, workouts, food and check-ins with the ones in the file. Progress photos already on this phone are kept.")
+                Text("This replaces your profile, plan, workouts, food and check-ins with the ones in the file. A safety copy of what's on this phone is saved first, so you can undo it. Progress photos already on this phone are kept.")
             }
             .fileImporter(isPresented: $picking, allowedContentTypes: [.json]) { picked in
                 switch picked {

@@ -131,10 +131,8 @@ struct FreeWorkoutView: View {
                         let plan = plans.first
                         VStack(spacing: 6) {
                             ExerciseCard(item: item, log: log, exercise: ex,
-                                         suggestion: Progression.suggest(for: item, exercise: ex,
-                                                                         history: WorkoutPlanner.history(item.exerciseId, logs: logs.filter { $0 !== log }),
-                                                                         oneRepMaxes: plan?.oneRepMaxes ?? [:],
-                                                                         increment: plan?.upperIncrement ?? 2.5),
+                                         suggestion: WorkoutPlanner.suggestion(for: item, exercise: ex,
+                                                                               logs: logs.filter { $0 !== log }, trainingPlan: plan),
                                          isSwapped: false, canSwap: false,
                                          lastTime: WorkoutPlanner.lastTime(item.exerciseId, logs: logs.filter { $0 !== log }),
                                          focused: $focused,
@@ -193,14 +191,13 @@ struct FreeWorkoutView: View {
                             let item = items[upcoming.exerciseIndex]
                             let exercise = content.library[item.exerciseId]
                             let history = logs.filter { $0 !== log }
-                            let suggestion = Progression.suggest(for: item, exercise: exercise,
-                                                                  history: WorkoutPlanner.history(item.exerciseId, logs: history),
-                                                                  oneRepMaxes: plans.first?.oneRepMaxes ?? [:],
-                                                                  increment: plans.first?.upperIncrement ?? 2.5)
+                            let suggestion = WorkoutPlanner.suggestion(for: item, exercise: exercise,
+                                                                       logs: history, trainingPlan: plans.first)
                             let previous = log.sets.filter { $0.slotOrder == item.id }.max { $0.setIndex < $1.setIndex }
                             QuickSetPanel(item: item, index: upcoming.setIndex, setCount: item.sets,
                                           loadable: exercise?.loadable ?? true,
-                                          weight: WorkoutPlanner.quickWeight(item, exercise, suggestion, previous, log: log),
+                                          weight: WorkoutPlanner.quickWeight(item, exercise, suggestion, previous, log: log,
+                                                                             steps: plans.first?.weightSteps ?? .standard),
                                           lastTime: WorkoutPlanner.lastTime(item.exerciseId, logs: history),
                                           undo: undoAction) { weight, reps in
                                 do {

@@ -1,5 +1,6 @@
 import XCTest
 import SwiftData
+import UIKit
 import SteadyCore
 @testable import SteadyStrength
 
@@ -480,5 +481,295 @@ final class FeatureTests: XCTestCase {
 
     func testNotABackupIsRejected() {
         XCTAssertThrowsError(try DataImport.decode(Data("{\"hello\": 1}".utf8)))
+    }
+
+    // MARK: - Complete backups, safety copies and recovery
+
+    /// Every stored field of every model, split into what the backup carries and what it deliberately leaves out.
+    /// If this fails you added a model or a field: put it in DataExport.Snapshot and DataImport.apply (and
+    /// Persistence.eraseAll for a model), then add it to the right list here.
+    func testEveryStoredFieldIsInTheBackupOrDeliberatelyLeftOut() {
+        let backedUp: [String: Set<String>] = [
+            "UserProfile": ["name", "birthYear", "sexRaw", "heightCm", "weightKg", "bodyFatRange", "goalRaw", "experienceRaw",
+                            "activityRaw", "injuries", "perimenopause", "createdAt", "goalChangedAt"],
+            "TrainingPlan": ["programId", "startDate", "daysPerWeek", "preferredWeekdays", "sessionMinutes", "fixedCommitments",
+                             "avoidHeavyLegsNextToCommitments", "equipmentProfileId", "equipment", "oneRepMaxes", "nextSessionIndex",
+                             "upperIncrement", "lowerIncrement", "smallIncrement"],
+            "NutritionPlan": ["calories", "protein", "carbs", "fat", "fibre", "maintenance", "presetName", "proteinPerKg",
+                              "startAtMaintenance", "createdAt", "easeInUntil", "lastCoachAdjustAt"],
+            "CheckInSettings": ["weekday", "sleepGoalHours", "stepsGoal", "waterGoalMl", "metrics", "dailyCheckIns"],
+            "AppSettings": ["lockEnabled", "lockTimeoutSeconds", "consents", "remindersEnabled", "reminderHour", "reminderMinute",
+                            "barWeightKg", "plateStock", "warmupStyleRaw", "videoChannel", "restAlerts", "saveWorkoutsToHealth",
+                            "hardDayExtraKcal", "hardDays", "healthAddBackPercent", "mealReminderMinutes", "backupIncludesPhotos"],
+            "WorkoutLog": ["programId", "weekNumber", "workoutPosition", "workoutName", "versionRaw", "swaps", "startedAt",
+                           "finishedAt", "notes", "loadFactor", "readinessChoiceRaw", "readinessCode", "acceptedSuggestions",
+                           "declinedSuggestions", "isFreestyle", "freeExerciseIds", "extraSets", "savedToHealth", "sets"],
+            "SetLog": ["exerciseId", "slotOrder", "setIndex", "weight", "reps", "rpe", "completedAt", "targetSets", "targetReps",
+                       "minReps", "maxRPE", "workout"],
+            "FoodEntry": ["loggedAt", "eatenAt", "mealRaw", "sourceRaw", "name", "brand", "barcode", "foodId", "grams", "amountUnit",
+                          "kcal", "protein", "carbs", "fat", "fibre", "confidence", "sugar", "satFat", "sodiumMg"],
+            "SavedFood": ["foodId", "itemData", "isFavourite", "isCustom", "lastUsed", "useCount"],
+            "CheckInEntry": ["date", "weightKg", "sleepHours", "steps", "ratings", "measurements", "note", "activeMinutes",
+                             "healthWorkoutCount"],
+            "ExerciseNote": ["exerciseId", "text"],
+            "ProgressPhoto": ["date", "angleRaw", "fileName"],
+            "CustomExercise": ["exerciseId", "name", "primaryMuscle", "secondaryMuscle", "kind", "loadable", "unilateral", "timed",
+                               "createdAt"],
+            "SavedMeal": ["name", "itemsData", "createdAt", "lastUsed"],
+            "Recipe": ["name", "ingredientsData", "servings", "cookedWeightGrams", "createdAt", "lastUsed"],
+            "CustomProgram": ["programId", "draftData"],
+            "WaterEntry": ["date", "ml"],
+            "CardioSession": ["date", "kindRaw", "minutes", "distanceKm", "kcal", "notes", "savedToHealth"],
+            "FastingSession": ["startedAt", "endedAt", "targetHours"],
+            "SupplementEntry": ["name", "amount", "timing", "evidenceRaw", "notes", "isActive", "createdAt"],
+        ]
+        let leftOut: [String: Set<String>] = [
+            // Set by the restore itself, or only about this phone.
+            "AppSettings": ["onboardingComplete", "disclaimerAcceptedAt", "lastBackupAt"],
+            // Re-stamped when the program is rebuilt on restore.
+            "CustomProgram": ["createdAt", "updatedAt"],
+            // Unsaved meal drafts, not food you logged.
+            "MealDraftRecord": ["key", "day", "mealRaw", "updatedAt", "linesData"],
+        ]
+        let entities = Persistence.schema.entities
+        XCTAssertEqual(Set(entities.map { $0.name }), Set(backedUp.keys).union(leftOut.keys), "A model was added or removed")
+        for entity in entities {
+            let stored = Set(entity.properties.map { $0.name })
+            let known = backedUp[entity.name, default: []].union(leftOut[entity.name, default: []])
+            XCTAssertEqual(stored, known, "\(entity.name): back up the new field, then list it here")
+        }
+    }
+
+    private func count<T: PersistentModel>(_ type: T.Type, in context: ModelContext) throws -> Int {
+        try context.fetchCount(FetchDescriptor<T>())
+    }
+
+    private func tinyPhoto() -> UIImage {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        return UIGraphicsImageRenderer(size: CGSize(width: 8, height: 8), format: format).image { ctx in
+            UIColor.orange.setFill(); ctx.fill(CGRect(x: 0, y: 0, width: 8, height: 8))
+        }
+    }
+
+    /// One of everything, with the values the review found missing, through a backup into an empty store.
+    func testEverythingRoundTripsThroughABackup() throws {
+        let copies = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        SafetyCopies.directoryOverride = copies
+        defer { SafetyCopies.directoryOverride = nil; try? FileManager.default.removeItem(at: copies) }
+        let c = try container()
+        let ctx = c.mainContext
+        let p = profile()
+        ctx.insert(p)
+        ctx.insert(nutrition(for: p))
+        ctx.insert(CheckInSettings(weekday: 2, sleepGoalHours: 8, stepsGoal: 9000, metrics: ["energy"], dailyCheckIns: true))
+        let plan = TrainingPlan(programId: "ss-right-shoulder-3wk", startDate: .now, daysPerWeek: 4, preferredWeekdays: [2, 3, 5, 6],
+                                sessionMinutes: 45, fixedCommitments: [FixedCommitment(name: "Umpiring", weekday: 7, minutes: 360)],
+                                avoidHeavyLegsNextToCommitments: true, equipmentProfileId: "full_gym", equipment: ["dumbbells"],
+                                oneRepMaxes: [:])
+        plan.smallIncrement = 0.5
+        ctx.insert(plan)
+        let settings = AppSettings()
+        settings.lockTimeoutSeconds = 300
+        settings.videoChannel = "Steady"
+        settings.restAlerts = true
+        settings.saveWorkoutsToHealth = true
+        ctx.insert(settings)
+        let log = WorkoutLog(programId: "ss-right-shoulder-3wk", weekNumber: 1, workoutPosition: 0, workoutName: "Day 1",
+                             version: .standard, swaps: [:])
+        log.finishedAt = .now
+        log.savedToHealth = true
+        ctx.insert(log)
+        let set = SetLog(exerciseId: "face_pull", slotOrder: 0, setIndex: 0, weight: 10, reps: 15, rpe: nil,
+                         targetSets: 3, targetReps: 15, minReps: 12, maxRPE: nil)
+        ctx.insert(set)
+        set.workout = log
+        let milk = FoodItem(id: "milk", name: "Milk", brand: nil, barcode: nil,
+                            per100: Per100(kcal: 60, protein: 4, carbs: 5, fat: 3), servingGrams: 250, servingLabel: nil, amountUnit: "mL")
+        ctx.insert(FoodEntry(item: milk, grams: 250, meal: .breakfast, source: .manual, eatenAt: .now))
+        ctx.insert(SavedFood(item: milk))
+        ctx.insert(CheckInEntry(date: .now, weightKg: 82, sleepHours: 7, steps: 8000, ratings: ["energy": 7], measurements: [:], note: ""))
+        ctx.insert(ExerciseNote(exerciseId: "face_pull", text: "Rope at eye height"))
+        let photoFile = try PhotoStore.save(tinyPhoto())
+        defer { PhotoStore.delete(photoFile) }
+        ctx.insert(ProgressPhoto(date: Date(timeIntervalSince1970: 1_766_000_000), angle: .side, fileName: photoFile))
+        let custom = CustomExercise(name: "Cable Y raise", primaryMuscle: "shoulders", secondaryMuscle: nil, kind: "cable",
+                                    loadable: true, unilateral: false, timed: false)
+        custom.createdAt = Date(timeIntervalSince1970: 1_700_000_000)
+        ctx.insert(custom)
+        ctx.insert(SavedMeal(name: "Breakfast", items: []))
+        ctx.insert(Recipe(name: "Oats", ingredients: [RecipeIngredient(name: "Oats", grams: 50, kcal: 190, protein: 6, carbs: 33, fat: 3)],
+                          servings: 1, cookedWeightGrams: nil))
+        ctx.insert(CustomProgram(draft: ProgramDraft(id: "mine-1", name: "Mine", weeks: 2, workouts: [
+            WorkoutDraft(name: "A", slots: [SlotDraft(exerciseId: "face_pull", exerciseName: "Face pull")]),
+        ])))
+        ctx.insert(WaterEntry(ml: 300))
+        let run = CardioSession(date: .now, kind: .run, minutes: 30, distanceKm: 5, kcal: 300, notes: "")
+        run.savedToHealth = true
+        ctx.insert(run)
+        let fast = FastingSession(startedAt: Date(timeIntervalSince1970: 1_766_000_000), targetHours: 14)
+        fast.endedAt = Date(timeIntervalSince1970: 1_766_050_400)
+        ctx.insert(fast)
+        let creatine = SupplementEntry(name: "Creatine", amount: "3 g", timing: "Any time", evidenceRaw: "Strong", notes: "With water")
+        creatine.isActive = false
+        ctx.insert(creatine)
+        try ctx.save()
+
+        let data = try DataExport.encoded(ctx)
+        let snap = try DataImport.decode(data)
+        XCTAssertNotNil(snap.progressPhotos.first?.imageData, "Photos are in the backup by default")
+        XCTAssertNil(try DataImport.decode(try DataExport.encoded(ctx, includePhotos: false)).progressPhotos.first?.imageData)
+
+        let other = try container()
+        let summary = try DataImport.restore(snap, into: other.mainContext)
+        XCTAssertEqual(summary.photos, 1)
+        let o = other.mainContext
+        // Same number of rows for every model that is backed up.
+        for model in Persistence.models where model != MealDraftRecord.self {
+            XCTAssertEqual(try count(model, in: o), try count(model, in: ctx), "\(model)")
+        }
+        let fasting = try XCTUnwrap(o.fetch(FetchDescriptor<FastingSession>()).first)
+        XCTAssertEqual(fasting.targetHours, 14)
+        XCTAssertEqual(fasting.endedAt, fast.endedAt)
+        let supplement = try XCTUnwrap(o.fetch(FetchDescriptor<SupplementEntry>()).first)
+        XCTAssertEqual(supplement.amount, "3 g")
+        XCTAssertEqual(supplement.notes, "With water")
+        XCTAssertFalse(supplement.isActive)
+        XCTAssertEqual(try o.fetch(FetchDescriptor<FoodEntry>()).first?.portionUnit, "mL")
+        let restoredPlan = try XCTUnwrap(o.fetch(FetchDescriptor<TrainingPlan>()).first)
+        XCTAssertTrue(restoredPlan.avoidHeavyLegsNextToCommitments)
+        XCTAssertEqual(restoredPlan.smallIncrement, 0.5)
+        XCTAssertEqual(try o.fetch(FetchDescriptor<WorkoutLog>()).first?.savedToHealth, true)
+        XCTAssertEqual(try o.fetch(FetchDescriptor<CardioSession>()).first?.savedToHealth, true)
+        XCTAssertEqual(try o.fetch(FetchDescriptor<CustomExercise>()).first?.createdAt, custom.createdAt)
+        let restoredSettings = try XCTUnwrap(o.fetch(FetchDescriptor<AppSettings>()).first)
+        XCTAssertEqual(restoredSettings.lockTimeoutSeconds, 300)
+        XCTAssertEqual(restoredSettings.videoChannel, "Steady")
+        XCTAssertTrue(restoredSettings.restAlerts)
+        XCTAssertTrue(restoredSettings.saveWorkoutsToHealth)
+        let photo = try XCTUnwrap(o.fetch(FetchDescriptor<ProgressPhoto>()).first)
+        defer { PhotoStore.delete(photo.fileName) }
+        XCTAssertEqual(photo.angle, .side)
+        XCTAssertNotEqual(photo.fileName, photoFile)
+        XCTAssertNotNil(PhotoStore.load(photo.fileName))
+
+        // Restoring again adds no second copy of the photo, and keeps the one already there.
+        _ = try DataImport.restore(snap, into: o)
+        XCTAssertEqual(try o.fetch(FetchDescriptor<ProgressPhoto>()).count, 1)
+    }
+
+    func testBackupsFromOlderBuildsStillRestore() throws {
+        let c = try container()
+        let ctx = c.mainContext
+        ctx.insert(profile())
+        ctx.insert(FastingSession(targetHours: 16))
+        try ctx.save()
+        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: try DataExport.encoded(ctx)) as? [String: Any])
+        for key in ["fasting", "supplements"] { json.removeValue(forKey: key) }
+        json["progressPhotos"] = [["date": "2026-11-01T08:00:00Z", "angle": "front"]]   // the old photo list: date and angle only
+        let old = try JSONSerialization.data(withJSONObject: json)
+        let snap = try DataImport.decode(old)
+        let other = try container()
+        let summary = try DataImport.restore(snap, into: other.mainContext)
+        XCTAssertEqual(summary.photos, 0)
+        XCTAssertEqual(try other.mainContext.fetchCount(FetchDescriptor<FastingSession>()), 0)
+        XCTAssertEqual(try other.mainContext.fetchCount(FetchDescriptor<UserProfile>()), 1)
+    }
+
+    func testRestoreKeepsASafetyCopyThatUndoesIt() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        SafetyCopies.directoryOverride = folder
+        defer { SafetyCopies.directoryOverride = nil; try? FileManager.default.removeItem(at: folder) }
+
+        let phone = try container()
+        let ctx = phone.mainContext
+        ctx.insert(profile())
+        ctx.insert(SupplementEntry(name: "Vitamin D", amount: "1000 IU", timing: "Morning", evidenceRaw: "Some"))
+        try ctx.save()
+
+        // A backup from elsewhere, with a different name and no supplements.
+        let elsewhere = try container()
+        let other = profile()
+        other.name = "From the file"
+        elsewhere.mainContext.insert(other)
+        try elsewhere.mainContext.save()
+        let file = try DataImport.decode(try DataExport.encoded(elsewhere.mainContext))
+
+        let summary = try DataImport.restore(file, into: ctx)
+        XCTAssertTrue(summary.keptACopy)
+        XCTAssertEqual(try ctx.fetch(FetchDescriptor<UserProfile>()).first?.name, "From the file")
+        XCTAssertEqual(try ctx.fetchCount(FetchDescriptor<SupplementEntry>()), 0)
+
+        // Undo: the safety copy brings back what was there.
+        let copy = try XCTUnwrap(SafetyCopies.latest(.beforeRestore))
+        _ = try DataImport.restore(try DataImport.decode(try Data(contentsOf: copy.url)), into: ctx)
+        XCTAssertEqual(try ctx.fetch(FetchDescriptor<UserProfile>()).first?.name, "Sam")
+        XCTAssertEqual(try ctx.fetch(FetchDescriptor<SupplementEntry>()).first?.name, "Vitamin D")
+        XCTAssertEqual(SafetyCopies.list().filter { $0.reason == .beforeRestore }.count, 2)
+
+        // The daily copy, once a day; an empty store has nothing to copy.
+        SafetyCopies.saveDailyIfDue(ctx)
+        SafetyCopies.saveDailyIfDue(ctx)
+        XCTAssertEqual(SafetyCopies.list().filter { $0.reason == .daily }.count, 1)
+        XCTAssertNil(try SafetyCopies.save(try container().mainContext, reason: .daily))
+        // Kept to the newest 3 of each kind.
+        for i in 1...4 { try SafetyCopies.save(ctx, reason: .beforeRestore, now: Date(timeIntervalSinceNow: Double(i) * 60)) }
+        XCTAssertEqual(SafetyCopies.list().filter { $0.reason == .beforeRestore }.count, 3)
+    }
+
+    func testAnUnreadableStoreIsReportedAndLeftAsItIs() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appendingPathComponent("SteadyStrength.store")
+        let junk = Data("this is not a database".utf8)
+        try junk.write(to: url)
+        if case .success = Persistence.open(at: url) { XCTFail("A broken store should not open") }
+        XCTAssertEqual(try Data(contentsOf: url), junk, "The files are left exactly as they were")
+    }
+
+    func testStartFreshMovesTheOldFilesAsideAndBringsBackTheCopy() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appendingPathComponent("SteadyStrength.store")
+        let junk = Data("this is not a database".utf8)
+        try junk.write(to: url)
+
+        let source = try container()
+        source.mainContext.insert(profile())
+        source.mainContext.insert(FastingSession(targetHours: 12))
+        try source.mainContext.save()
+        let snap = try DataImport.decode(try DataExport.encoded(source.mainContext))
+
+        let kept = try Persistence.startFresh(storeURL: url, recoveryRoot: folder.appendingPathComponent("Recovery"), restoring: snap)
+        XCTAssertEqual(try Data(contentsOf: kept.appendingPathComponent("SteadyStrength.store")), junk)
+        guard case .success(let reopened) = Persistence.open(at: url) else { return XCTFail("The new store should open") }
+        XCTAssertEqual(try reopened.mainContext.fetchCount(FetchDescriptor<UserProfile>()), 1)
+        XCTAssertEqual(try reopened.mainContext.fetchCount(FetchDescriptor<FastingSession>()), 1)
+    }
+
+    /// A store saved before fasting and supplements existed opens through the app's own path, with its data intact.
+    func testAnOlderStoreOpensWithItsDataIntact() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appendingPathComponent("SteadyStrength.store")
+        do {
+            let oldSchema = Schema([UserProfile.self, TrainingPlan.self, NutritionPlan.self, CheckInSettings.self,
+                                    AppSettings.self, WorkoutLog.self, SetLog.self, FoodEntry.self, SavedFood.self,
+                                    CheckInEntry.self, ExerciseNote.self, ProgressPhoto.self, CustomExercise.self,
+                                    SavedMeal.self, Recipe.self, CustomProgram.self, WaterEntry.self, CardioSession.self])
+            let old = try ModelContainer(for: oldSchema, configurations: ModelConfiguration(schema: oldSchema, url: url))
+            old.mainContext.insert(profile())
+            let food = FoodItem(id: "egg", name: "Egg", brand: nil, barcode: nil, per100: Per100(kcal: 143, protein: 13, carbs: 1, fat: 10),
+                                servingGrams: 50, servingLabel: nil)
+            old.mainContext.insert(FoodEntry(item: food, grams: 100, meal: .breakfast, source: .manual, eatenAt: .now))
+            try old.mainContext.save()
+        }
+        guard case .success(let store) = Persistence.open(at: url) else { return XCTFail("The older store should open") }
+        XCTAssertEqual(try store.mainContext.fetch(FetchDescriptor<FoodEntry>()).first?.name, "Egg")
+        XCTAssertEqual(try store.mainContext.fetchCount(FetchDescriptor<UserProfile>()), 1)
+        XCTAssertEqual(try store.mainContext.fetchCount(FetchDescriptor<FastingSession>()), 0)
     }
 }

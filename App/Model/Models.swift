@@ -76,6 +76,8 @@ final class TrainingPlan {
     /// Smallest weight steps the app suggests when you hit the top of the rep range (kg). Editable in Settings.
     var upperIncrement: Double = 2.5
     var lowerIncrement: Double = 5
+    /// Step for accessories and isolation work (lateral raises, curls, rotator-cuff work...).
+    var smallIncrement: Double = 1
 
     init(programId: String, startDate: Date, daysPerWeek: Int, preferredWeekdays: [Int], sessionMinutes: Int,
          fixedCommitments: [FixedCommitment], avoidHeavyLegsNextToCommitments: Bool, equipmentProfileId: String,
@@ -92,6 +94,9 @@ final class TrainingPlan {
         self.oneRepMaxes = oneRepMaxes
         self.nextSessionIndex = 0
     }
+
+    /// The steps every program and open workout use (see `WeightSteps`).
+    var weightSteps: WeightSteps { WeightSteps(upper: upperIncrement, lower: lowerIncrement, small: smallIncrement) }
 }
 
 @Model
@@ -187,6 +192,8 @@ final class AppSettings {
     var healthAddBackPercent: Int = 50
     /// "Did you log it?" reminders: meal (MealSlot.rawValue) -> minutes after midnight. Empty = off.
     var mealReminderMinutes: [String: Int] = [:]
+    /// Put the progress photos themselves in backup files (Export my data and the weekly backup).
+    var backupIncludesPhotos: Bool = true
 
     init() {
         onboardingComplete = false

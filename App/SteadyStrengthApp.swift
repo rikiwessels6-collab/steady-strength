@@ -13,7 +13,11 @@ struct SteadyStrengthApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            if let problem = Persistence.openProblem {
+                StoreRecoveryView(problem: problem)
+            } else {
+                RootView()
+            }
         }
         .modelContainer(container)
     }

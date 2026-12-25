@@ -4,6 +4,10 @@ import SteadyCore
 
 /// "Export my data": everything the app holds about you, as one JSON file you
 /// can save or share from the share sheet. Nothing is uploaded anywhere.
+///
+/// Every stored field of every model must be in here (or listed as deliberately left out in
+/// `FeatureTests.testEveryStoredFieldIsInTheBackupOrDeliberatelyLeftOut`). New fields are optional so
+/// older backup files still decode.
 enum DataExport {
     struct Snapshot: Codable {
         struct Profile: Codable {
@@ -11,18 +15,21 @@ enum DataExport {
             let bodyFatRange: String?, goal: String, experience: String, activity: String
             let injuries: String, perimenopause: Bool
             var goalChangedAt: Date? = nil
+            var createdAt: Date? = nil   // build 37
         }
         struct Plan: Codable {
             let programId: String, startDate: Date, daysPerWeek: Int, preferredWeekdays: [Int]
             let sessionMinutes: Int, fixedCommitments: [FixedCommitment], equipmentProfileId: String
             let equipment: [String], oneRepMaxes: [String: Double], nextSessionIndex: Int
             var upperIncrement: Double? = nil, lowerIncrement: Double? = nil
+            var smallIncrement: Double? = nil, avoidHeavyLegsNextToCommitments: Bool? = nil   // build 37
         }
         struct Food: Codable {
             let calories: Int, protein: Int, carbs: Int, fat: Int, fibre: Int, maintenance: Int
             let presetName: String, proteinPerKg: Double, startAtMaintenance: Bool
             var easeInUntil: Date? = nil
             var lastCoachAdjustAt: Date? = nil
+            var createdAt: Date? = nil   // build 37
         }
         struct CheckIn: Codable {
             let weekday: Int, sleepGoalHours: Double, stepsGoal: Int, metrics: [String], dailyCheckIns: Bool
@@ -38,6 +45,7 @@ enum DataExport {
             let grams: Double, kcal: Double, protein: Double, carbs: Double, fat: Double, fibre: Double, confidence: String?
             var foodId: String? = nil
             var sugar: Double? = nil, satFat: Double? = nil, sodiumMg: Double? = nil
+            var amountUnit: String? = nil   // "mL" for drinks; nil means grams. Build 37.
         }
         struct SetRecord: Codable {
             let exerciseId: String, setIndex: Int, weight: Double, reps: Int, rpe: Double?
@@ -52,10 +60,12 @@ enum DataExport {
             var accepted: [String]? = nil, declined: [String]? = nil
             var isFreestyle: Bool? = nil, freeExerciseIds: [String]? = nil
             var extraSets: [String: Int]? = nil
+            var savedToHealth: Bool? = nil   // build 37
         }
         struct CustomRecord: Codable {
             let exerciseId: String, name: String, primaryMuscle: String, secondaryMuscle: String?
             let kind: String, loadable: Bool, unilateral: Bool, timed: Bool
+            var createdAt: Date? = nil   // build 37
         }
         struct SavedFoodRecord: Codable {
             let itemData: Data, isFavourite: Bool, isCustom: Bool, lastUsed: Date, useCount: Int
@@ -70,6 +80,11 @@ enum DataExport {
         struct WaterRecord: Codable { let date: Date, ml: Int }
         struct CardioRecord: Codable {
             let date: Date, kind: String, minutes: Int, distanceKm: Double?, kcal: Int?, notes: String
+            var savedToHealth: Bool? = nil   // build 37
+        }
+        struct FastingRecord: Codable { let startedAt: Date, endedAt: Date?, targetHours: Int }
+        struct SupplementRecord: Codable {
+            let name: String, amount: String, timing: String, evidence: String, notes: String, isActive: Bool, createdAt: Date
         }
         struct SettingsRecord: Codable {
             let barWeightKg: Double, plateStock: [String: Int], warmupStyle: String
@@ -79,9 +94,17 @@ enum DataExport {
             var hardDays: [String]? = nil
             var healthAddBackPercent: Int? = nil
             var mealReminderMinutes: [String: Int]? = nil   // build 35
+            // Build 37.
+            var lockEnabled: Bool? = nil, lockTimeoutSeconds: Int? = nil, videoChannel: String? = nil
+            var restAlerts: Bool? = nil, saveWorkoutsToHealth: Bool? = nil, backupIncludesPhotos: Bool? = nil
         }
         struct NoteRecord: Codable { let exerciseId: String, text: String }
-        struct PhotoRecord: Codable { let date: Date, angle: String }   // the pictures stay in the app; only this list is exported
+        /// A progress photo. From build 37 the picture itself is included (as JPEG bytes) unless you switch that off.
+        struct PhotoRecord: Codable {
+            let date: Date, angle: String
+            var fileName: String? = nil
+            var imageData: Data? = nil
+        }
         let exportedAt: Date
         var app = "Steady Strength"
         let profile: Profile?
@@ -103,6 +126,9 @@ enum DataExport {
         var customPrograms: [ProgramDraft]? = nil
         var water: [WaterRecord]? = nil
         var cardio: [CardioRecord]? = nil
+        // Added in build 37.
+        var fasting: [FastingRecord]? = nil
+        var supplements: [SupplementRecord]? = nil
     }
 
     /// Writes the backup to a temporary file for the share sheet.
@@ -115,9 +141,10 @@ enum DataExport {
         return url
     }
 
-    /// The whole backup as JSON.
+    /// The whole backup as JSON. Progress photos are included as pictures when `includePhotos` is true; when it is
+    /// nil the "Include progress photos" setting decides (on unless switched off).
     @MainActor
-    static func encoded(_ context: ModelContext) throws -> Data {
+    static func encoded(_ context: ModelContext, includePhotos: Bool? = nil) throws -> Data {
         let p = try context.fetch(FetchDescriptor<UserProfile>()).first
         let t = try context.fetch(FetchDescriptor<TrainingPlan>()).first
         let n = try context.fetch(FetchDescriptor<NutritionPlan>()).first
@@ -135,22 +162,28 @@ enum DataExport {
         let programs = try context.fetch(FetchDescriptor<CustomProgram>(sortBy: [SortDescriptor(\.createdAt)]))
         let water = try context.fetch(FetchDescriptor<WaterEntry>(sortBy: [SortDescriptor(\.date)]))
         let cardio = try context.fetch(FetchDescriptor<CardioSession>(sortBy: [SortDescriptor(\.date)]))
+        let fasting = try context.fetch(FetchDescriptor<FastingSession>(sortBy: [SortDescriptor(\.startedAt)]))
+        let supplements = try context.fetch(FetchDescriptor<SupplementEntry>(sortBy: [SortDescriptor(\.createdAt)]))
+        let withPhotos = includePhotos ?? s?.backupIncludesPhotos ?? true
         let snapshot = Snapshot(
             exportedAt: .now,
             profile: p.map { Snapshot.Profile(name: $0.name, birthYear: $0.birthYear, sex: $0.sexRaw, heightCm: $0.heightCm,
                                    weightKg: $0.weightKg, bodyFatRange: $0.bodyFatRange, goal: $0.goalRaw,
                                    experience: $0.experienceRaw, activity: $0.activityRaw, injuries: $0.injuries,
-                                   perimenopause: $0.perimenopause, goalChangedAt: $0.goalChangedAt) },
+                                   perimenopause: $0.perimenopause, goalChangedAt: $0.goalChangedAt, createdAt: $0.createdAt) },
             trainingPlan: t.map { Snapshot.Plan(programId: $0.programId, startDate: $0.startDate, daysPerWeek: $0.daysPerWeek,
                                         preferredWeekdays: $0.preferredWeekdays, sessionMinutes: $0.sessionMinutes,
                                         fixedCommitments: $0.fixedCommitments, equipmentProfileId: $0.equipmentProfileId,
                                         equipment: $0.equipment, oneRepMaxes: $0.oneRepMaxes,
                                         nextSessionIndex: $0.nextSessionIndex,
-                                        upperIncrement: $0.upperIncrement, lowerIncrement: $0.lowerIncrement) },
+                                        upperIncrement: $0.upperIncrement, lowerIncrement: $0.lowerIncrement,
+                                        smallIncrement: $0.smallIncrement,
+                                        avoidHeavyLegsNextToCommitments: $0.avoidHeavyLegsNextToCommitments) },
             nutritionPlan: n.map { Snapshot.Food(calories: $0.calories, protein: $0.protein, carbs: $0.carbs, fat: $0.fat,
                                          fibre: $0.fibre, maintenance: $0.maintenance, presetName: $0.presetName,
                                          proteinPerKg: $0.proteinPerKg, startAtMaintenance: $0.startAtMaintenance,
-                                         easeInUntil: $0.easeInUntil, lastCoachAdjustAt: $0.lastCoachAdjustAt) },
+                                         easeInUntil: $0.easeInUntil, lastCoachAdjustAt: $0.lastCoachAdjustAt,
+                                         createdAt: $0.createdAt) },
             checkInSettings: c.map { Snapshot.CheckIn(weekday: $0.weekday, sleepGoalHours: $0.sleepGoalHours, stepsGoal: $0.stepsGoal,
                                            metrics: $0.metrics, dailyCheckIns: $0.dailyCheckIns, waterGoalMl: $0.waterGoalMl) },
             consents: s?.consents ?? [:],
@@ -160,7 +193,8 @@ enum DataExport {
             foodEntries: food.map { Snapshot.FoodRecord(loggedAt: $0.loggedAt, eatenAt: $0.eatenAt, meal: $0.mealRaw, source: $0.sourceRaw,
                                                         name: $0.name, brand: $0.brand, barcode: $0.barcode, grams: $0.grams, kcal: $0.kcal,
                                                         protein: $0.protein, carbs: $0.carbs, fat: $0.fat, fibre: $0.fibre, confidence: $0.confidence,
-                                                        foodId: $0.foodId, sugar: $0.sugar, satFat: $0.satFat, sodiumMg: $0.sodiumMg) },
+                                                        foodId: $0.foodId, sugar: $0.sugar, satFat: $0.satFat, sodiumMg: $0.sodiumMg,
+                                                        amountUnit: $0.amountUnit) },
             workouts: workouts.map { w in
                 Snapshot.WorkoutRecord(programId: w.programId, week: w.weekNumber, name: w.workoutName, version: w.versionRaw,
                                        startedAt: w.startedAt, finishedAt: w.finishedAt, notes: w.notes,
@@ -173,13 +207,15 @@ enum DataExport {
                                        loadFactor: w.loadFactor, readinessChoice: w.readinessChoiceRaw, readinessCode: w.readinessCode,
                                        accepted: w.acceptedSuggestions, declined: w.declinedSuggestions,
                                        isFreestyle: w.isFreestyle, freeExerciseIds: w.freeExerciseIds,
-                                       extraSets: Dictionary(uniqueKeysWithValues: w.extraSets.map { (String($0.key), $0.value) }))
+                                       extraSets: Dictionary(uniqueKeysWithValues: w.extraSets.map { (String($0.key), $0.value) }),
+                                       savedToHealth: w.savedToHealth)
             },
             exerciseNotes: notes.map { Snapshot.NoteRecord(exerciseId: $0.exerciseId, text: $0.text) },
-            progressPhotos: photos.map { Snapshot.PhotoRecord(date: $0.date, angle: $0.angleRaw) },
+            progressPhotos: photos.map { Snapshot.PhotoRecord(date: $0.date, angle: $0.angleRaw, fileName: $0.fileName,
+                                                              imageData: withPhotos ? PhotoStore.data($0.fileName) : nil) },
             customExercises: customs.map { Snapshot.CustomRecord(exerciseId: $0.exerciseId, name: $0.name, primaryMuscle: $0.primaryMuscle,
                                                                  secondaryMuscle: $0.secondaryMuscle, kind: $0.kind, loadable: $0.loadable,
-                                                                 unilateral: $0.unilateral, timed: $0.timed) },
+                                                                 unilateral: $0.unilateral, timed: $0.timed, createdAt: $0.createdAt) },
             savedFoods: saved.map { Snapshot.SavedFoodRecord(itemData: $0.itemData, isFavourite: $0.isFavourite, isCustom: $0.isCustom,
                                                              lastUsed: $0.lastUsed, useCount: $0.useCount) },
             settings: s.map { Snapshot.SettingsRecord(barWeightKg: $0.barWeightKg, plateStock: $0.plateStock, warmupStyle: $0.warmupStyleRaw,
@@ -187,14 +223,22 @@ enum DataExport {
                                                       reminderMinute: $0.reminderMinute,
                                                       hardDayExtraKcal: $0.hardDayExtraKcal, hardDays: $0.hardDays,
                                                       healthAddBackPercent: $0.healthAddBackPercent,
-                                                      mealReminderMinutes: $0.mealReminderMinutes) },
+                                                      mealReminderMinutes: $0.mealReminderMinutes,
+                                                      lockEnabled: $0.lockEnabled, lockTimeoutSeconds: $0.lockTimeoutSeconds,
+                                                      videoChannel: $0.videoChannel, restAlerts: $0.restAlerts,
+                                                      saveWorkoutsToHealth: $0.saveWorkoutsToHealth,
+                                                      backupIncludesPhotos: $0.backupIncludesPhotos) },
             savedMeals: meals.map { Snapshot.SavedMealRecord(name: $0.name, itemsData: $0.itemsData, createdAt: $0.createdAt, lastUsed: $0.lastUsed) },
             recipes: recipes.map { Snapshot.RecipeRecord(name: $0.name, ingredients: $0.ingredients, servings: $0.servings,
                                                          cookedWeightGrams: $0.cookedWeightGrams, createdAt: $0.createdAt, lastUsed: $0.lastUsed) },
             customPrograms: programs.compactMap(\.draft),
             water: water.map { Snapshot.WaterRecord(date: $0.date, ml: $0.ml) },
             cardio: cardio.map { Snapshot.CardioRecord(date: $0.date, kind: $0.kindRaw, minutes: $0.minutes, distanceKm: $0.distanceKm,
-                                                       kcal: $0.kcal, notes: $0.notes) })
+                                                       kcal: $0.kcal, notes: $0.notes, savedToHealth: $0.savedToHealth) },
+            fasting: fasting.map { Snapshot.FastingRecord(startedAt: $0.startedAt, endedAt: $0.endedAt, targetHours: $0.targetHours) },
+            supplements: supplements.map { Snapshot.SupplementRecord(name: $0.name, amount: $0.amount, timing: $0.timing,
+                                                                    evidence: $0.evidenceRaw, notes: $0.notes, isActive: $0.isActive,
+                                                                    createdAt: $0.createdAt) })
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         encoder.dateEncodingStrategy = .iso8601

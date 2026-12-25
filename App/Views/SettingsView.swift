@@ -77,6 +77,10 @@ struct SettingsView: View {
                         Stepper(value: Binding(get: { plan.lowerIncrement }, set: { plan.lowerIncrement = $0 }), in: 1...10, step: 0.5) {
                             LabeledContent("Squat and deadlift step", value: "\(NumberText.format(plan.lowerIncrement)) kg")
                         }
+                        Stepper(value: Binding(get: { plan.smallIncrement }, set: { plan.smallIncrement = $0 }), in: 0.25...2.5, step: 0.25) {
+                            LabeledContent("Small-lift step", value: "\(NumberText.format(plan.smallIncrement)) kg")
+                        }
+                        .accessibilityIdentifier("smallStep")
                         HStack {
                             Text("Video channel")
                             TextField("Any channel", text: Binding(get: { settings.first?.videoChannel ?? "" },
@@ -90,7 +94,7 @@ struct SettingsView: View {
                         NavigationLink("Bar, plates and warm-ups") { PlateCalculatorView() }
                             .accessibilityIdentifier("platesLink")
                     } header: { Text("Training") } footer: {
-                        Text("Change equipment when you're somewhere different, such as a hotel; exercises are swapped automatically. Weight steps are how much the app suggests adding after a good session; you always confirm. Video channel is optional: leave it empty to search all of YouTube for technique, or type a channel you prefer.")
+                        Text("Change equipment when you're somewhere different, such as a hotel; exercises are swapped automatically. Weight steps are how much the app suggests adding after a good session; you always confirm. The small-lift step is for accessory and isolation work such as lateral raises, curls and shoulder exercises, and is never more than the upper-body step. Video channel is optional: leave it empty to search all of YouTube for technique, or type a channel you prefer.")
                     }
                 }
                 if let s = settings.first {
@@ -254,6 +258,7 @@ struct SettingsView: View {
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                     RestoreBackupButton()
+                    UndoRestoreButton()
                     Button("Erase all my data", role: .destructive) { confirmErase = true }
                 }
                 Section("About") {
@@ -385,6 +390,7 @@ struct WeightField: View {
 /// Settings › Weekly backup: pick a folder in Files and a backup file is saved there once a week.
 struct AutoBackupSection: View {
     @Environment(\.modelContext) private var context
+    @Query private var settings: [AppSettings]
     @State private var picking = false
     @State private var folder: String?
     @State private var lastAt: Date?
@@ -392,6 +398,10 @@ struct AutoBackupSection: View {
 
     var body: some View {
         Section {
+            if folder == nil {
+                LabeledContent("Weekly backup", value: "Off")
+                    .accessibilityIdentifier("weeklyBackupOff")
+            }
             if let folder {
                 LabeledContent("Folder", value: folder)
                 LabeledContent("Last saved", value: lastAt.map { $0.formatted(date: .abbreviated, time: .shortened) } ?? "Not yet")
@@ -414,9 +424,16 @@ struct AutoBackupSection: View {
             if folder != nil {
                 Button("Stop weekly backups", role: .destructive) { AutoBackup.stop(); refresh() }
             }
+            if let s = settings.first {
+                Toggle("Include progress photos", isOn: Binding(get: { s.backupIncludesPhotos }, set: { s.backupIncludesPhotos = $0 }))
+                    .accessibilityIdentifier("backupPhotos")
+            }
+            if let safety = SafetyCopies.latest() {
+                LabeledContent("Safety copy on this phone", value: safety.date.formatted(date: .abbreviated, time: .shortened))
+            }
             if let problem { Text(problem).font(.footnote).foregroundStyle(.red) }
         } header: { Text("Weekly backup") } footer: {
-            Text("Once a week, when you open the app, a full backup file is saved to the folder you choose in Files (for example iCloud Drive or On My iPhone). The newest 8 are kept and older ones removed. Progress photos stay in the app; only their dates are in the file. A file in iCloud Drive is stored in your iCloud account, not only on this phone. To restore, use Restore from a backup and pick one of these files.")
+            Text("Weekly backups are off until you choose a folder in Files (for example iCloud Drive or On My iPhone); iPhone only lets an app save there once you pick it. Then, once a week when you open the app, a full backup file is saved there. The newest 8 are kept and older ones removed. With Include progress photos on, the pictures go in the file too (it gets bigger); off, only their dates do. A file in iCloud Drive is stored in your iCloud account, not only on this phone. To restore, use Restore from a backup and pick one of these files. Separately, the app keeps a safety copy inside itself each day you open it and before every restore (the newest 3 of each); these stay on this phone.")
         }
         .onAppear(perform: refresh)
     }
@@ -477,5 +494,39 @@ struct MealReminderSection: View {
     private func refresh() {
         try? context.save()
         Task { await MealReminderService.refresh(context) }
+    }
+}
+
+/// Settings › Privacy: brings back what was on this phone before the last restore, from the safety copy saved then.
+struct UndoRestoreButton: View {
+    @Environment(\.modelContext) private var context
+    @State private var askFirst: SafetyCopies.Copy?
+    @State private var result: String?
+
+    var body: some View {
+        // Read each time the section is drawn, so a restore made a moment ago shows up.
+        if let copy = SafetyCopies.latest(.beforeRestore) {
+            Button("Undo last restore") { askFirst = copy }
+                .accessibilityIdentifier("undoRestore")
+                .confirmationDialog("Undo the last restore?",
+                                    isPresented: Binding(get: { askFirst != nil }, set: { if !$0 { askFirst = nil } }),
+                                    titleVisibility: .visible, presenting: askFirst) { c in
+                    Button("Bring back the earlier data", role: .destructive) { undo(c) }
+                } message: { c in
+                    Text("This puts back what was on this phone before the restore on \(c.date.formatted(date: .abbreviated, time: .shortened)). What's here now is kept as a safety copy first.")
+                }
+                .alert("Backup", isPresented: Binding(get: { result != nil }, set: { if !$0 { result = nil } })) {
+                    Button("OK") { result = nil }
+                } message: { Text(result ?? "") }
+        }
+    }
+
+    private func undo(_ copy: SafetyCopies.Copy) {
+        do {
+            let snap = try DataImport.decode(try Data(contentsOf: copy.url))
+            result = try DataImport.restore(snap, into: context).text
+        } catch {
+            result = error.localizedDescription
+        }
     }
 }
