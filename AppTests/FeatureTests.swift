@@ -711,7 +711,8 @@ final class FeatureTests: XCTestCase {
         SafetyCopies.saveDailyIfDue(ctx)
         SafetyCopies.saveDailyIfDue(ctx)
         XCTAssertEqual(SafetyCopies.list().filter { $0.reason == .daily }.count, 1)
-        XCTAssertNil(try SafetyCopies.save(try container().mainContext, reason: .daily))
+        let empty = try container()   // kept in a local: a context outlives its container only by crashing
+        XCTAssertNil(try SafetyCopies.save(empty.mainContext, reason: .daily))
         // Kept to the newest 3 of each kind.
         for i in 1...4 { try SafetyCopies.save(ctx, reason: .beforeRestore, now: Date(timeIntervalSinceNow: Double(i) * 60)) }
         XCTAssertEqual(SafetyCopies.list().filter { $0.reason == .beforeRestore }.count, 3)
