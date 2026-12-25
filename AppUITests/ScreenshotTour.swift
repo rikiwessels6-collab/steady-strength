@@ -75,6 +75,8 @@ final class ScreenshotTour: XCTestCase {
             addBreakfast.tap(); sleep(1); shot(app, "add-food")
             app.buttons["Close"].firstMatch.tap(); sleep(1)
         }
+        app.tabBars.buttons["Progress"].firstMatch.tap(); sleep(1); shot(app, "progress")
+        app.tabBars.buttons["Today"].firstMatch.tap(); sleep(1); shot(app, "today-after-workout")
         app.tabBars.buttons["Settings"].firstMatch.tap(); sleep(1); shot(app, "settings")
     }
 }

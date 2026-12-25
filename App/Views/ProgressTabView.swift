@@ -3,7 +3,7 @@ import SwiftData
 import Charts
 import SteadyCore
 
-/// Progress: your weight trend, weekly check-ins and tape measurements.
+/// Progress: check-ins, daily habits and sleep, your week, strength history, weight trend and tape measurements.
 struct ProgressTabView: View {
     @Environment(ContentStore.self) private var store
     @Environment(\.modelContext) private var context
@@ -38,6 +38,7 @@ struct ProgressTabView: View {
                     }
                     .accessibilityIdentifier("startCheckIn")
                 }
+                DayAndWeekSection()
                 Section("Strength and history") {
                     NavigationLink { WeeklySummaryView() } label: { Label("Weekly summary", systemImage: "doc.text.magnifyingglass") }
                         .accessibilityIdentifier("weeklySummary")

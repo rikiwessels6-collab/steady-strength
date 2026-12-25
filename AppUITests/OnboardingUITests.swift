@@ -45,6 +45,17 @@ final class OnboardingUITests: XCTestCase {
         let nextSession = app.buttons["nextSession"]
         XCTAssertTrue(nextSession.waitForExistence(timeout: 10))
         XCTAssertTrue(nextSession.label.contains("Full Body A"), nextSession.label)
+
+        // Today keeps the workout, food and check-in; habits, sleep and wellness live on Progress.
+        let habits = app.staticTexts.matching(NSPredicate(format: "label == %@", "DAILY HABITS")).firstMatch
+        XCTAssertTrue(app.buttons["todayCheckIn"].exists)
+        XCTAssertFalse(app.buttons["wellnessTools"].exists)
+        XCTAssertFalse(habits.exists)
+        app.tabBars.buttons["Progress"].firstMatch.tap()
+        XCTAssertTrue(habits.waitForExistence(timeout: 5))
+        let wellness = app.buttons["wellnessTools"]
+        if !wellness.exists { app.swipeUp() }
+        XCTAssertTrue(wellness.waitForExistence(timeout: 5))
     }
 
     func testLockScreenUnlocks() {

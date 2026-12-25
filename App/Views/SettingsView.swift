@@ -220,7 +220,7 @@ struct SettingsView: View {
                             LabeledContent("Sleep", value: "\(NumberText.format(c.sleepGoalHours)) h")
                         }
                     } header: { Text("Daily goals") } footer: {
-                        Text("Used by Daily habits on Today. Protein comes from your food targets.")
+                        Text("Used by Daily habits on Progress. Protein comes from your food targets.")
                     }
                 }
                 if let s = settings.first {
