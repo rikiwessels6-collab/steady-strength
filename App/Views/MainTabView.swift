@@ -444,7 +444,7 @@ struct DayAndWeekSection: View {
                 Label {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Wellness tools")
-                        Text("Fasting, supplements and research-backed guidance").font(.footnote).foregroundStyle(Color.inkMuted)
+                        Text("Fasting and supplements").font(.footnote).foregroundStyle(Color.inkMuted)
                     }
                 } icon: {
                     Image(systemName: "leaf.circle.fill").foregroundStyle(Color.emerald)
@@ -759,44 +759,6 @@ struct HabitsCard: View {
                 Text(label).font(.subheadline.weight(.medium)).foregroundStyle(Color.ink)
                 Spacer()
                 Text(value).font(.subheadline.monospacedDigit()).foregroundStyle(Color.inkMuted)
-            }
-            BrandProgress(value: min(max(share, 0), 1))
-        }
-        .accessibilityElement(children: .combine)
-    }
-}
-
-struct TodayActivityCard: View {
-    let settings: CheckInSettings
-    @Environment(\.scenePhase) private var scenePhase
-    @State private var steps: Int?
-    @State private var loaded = false
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("STEPS TODAY").font(.caption.weight(.semibold)).tracking(1.6).foregroundStyle(Color.gold)
-            if loaded && steps == nil {
-                Text("Nothing from Apple Health yet today.").font(.subheadline).foregroundStyle(Color.inkMuted)
-            } else {
-                row("Steps", value: steps.map { $0.formatted() } ?? "-", goal: settings.stepsGoal.formatted(),
-                    share: Double(steps ?? 0) / Double(max(settings.stepsGoal, 1)))
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .card()
-        .task(id: scenePhase) {
-            guard scenePhase == .active else { return }
-            steps = await HealthService.stepsToday()
-            loaded = true
-        }
-    }
-
-    private func row(_ label: String, value: String, goal: String, share: Double) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack {
-                Text(label).font(.subheadline.weight(.medium)).foregroundStyle(Color.ink)
-                Spacer()
-                Text("\(value) / \(goal)").font(.subheadline.monospacedDigit()).foregroundStyle(Color.inkMuted)
             }
             BrandProgress(value: min(max(share, 0), 1))
         }
