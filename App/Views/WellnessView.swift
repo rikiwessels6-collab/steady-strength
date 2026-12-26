@@ -60,7 +60,7 @@ struct WellnessView: View {
                     fast.endedAt = .now
                     try? context.save()
                 }
-                .buttonStyle(.borderedProminent).tint(Color.emerald)
+                .prominentButton().tint(Color.emerald)
                 .accessibilityIdentifier("endFast")
             } else {
                 Picker("Fasting target", selection: $targetHours) {
@@ -71,7 +71,7 @@ struct WellnessView: View {
                     context.insert(FastingSession(targetHours: targetHours))
                     try? context.save()
                 }
-                .buttonStyle(.borderedProminent).tint(Color.emerald)
+                .prominentButton().tint(Color.emerald)
                 .accessibilityIdentifier("startFast")
                 Text("Fasting is optional. Your protein, calories and recovery still matter — especially when gaining strength or muscle.")
                     .font(.footnote).foregroundStyle(Color.inkMuted)

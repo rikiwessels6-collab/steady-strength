@@ -101,7 +101,7 @@ struct FoodView: View {
                     }
                     .font(.subheadline)
                     .padding()
-                    .background(.regularMaterial)
+                    .themedBar()
                 }
             }
             .sheet(item: $addingTo) { request in
@@ -335,7 +335,7 @@ struct FoodView: View {
                 .accessibilityIdentifier("add-\(meal.rawValue)")
             }
             if items.isEmpty {
-                Text("Nothing logged").font(.subheadline).foregroundStyle(Color.inkMuted.opacity(0.7))
+                Text("Nothing logged yet").font(.subheadline).foregroundStyle(Color.inkMuted)
                 if let prevLabel {
                     Button { repeatMeal(meal) } label: {
                         Label("Repeat \(prevLabel)", systemImage: "arrow.counterclockwise")
@@ -441,7 +441,10 @@ struct AddFoodSheet: View {
     private var contentLayer: AnyView {
         AnyView(
         List {
-            listRows
+            Group { // themed rows
+                listRows
+            }
+            .listRowBackground(Color.surface)
         }
         .themedList()
         .overlay { if searching || lookingUp { ProgressView().controlSize(.large) } }
@@ -494,10 +497,10 @@ struct AddFoodSheet: View {
                 Button(action: saveDraft) {
                     Text("Save meal").frame(maxWidth: .infinity, minHeight: 44)
                 }
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
                 .accessibilityIdentifier("saveDiaryMeal")
                 .padding()
-                .background(.regularMaterial)
+                .themedBar()
             }
         }
         .confirmationDialog("Leave this meal?", isPresented: $confirmDiscard, titleVisibility: .visible) {
@@ -931,27 +934,30 @@ struct PortionSheet: View {
         let m = item.macros(grams: grams ?? 0)
         NavigationStack {
             Form {
-                Section {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(item.name).font(.title3.weight(.semibold)).foregroundStyle(Color.ink)
-                        if let b = item.brand { Text(b).font(.subheadline).foregroundStyle(Color.inkMuted) }
+                Group { // themed rows
+                    Section {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(item.name).font(.title3.weight(.semibold)).foregroundStyle(Color.ink)
+                            if let b = item.brand { Text(b).font(.subheadline).foregroundStyle(Color.inkMuted) }
+                        }
+                        HStack(spacing: 0) {
+                            stat("\(Int(m.kcal.rounded()))", "kcal")
+                            stat("\(Int(m.protein.rounded()))", "protein")
+                            stat("\(Int(m.carbs.rounded()))", "carbs")
+                            stat("\(Int(m.fat.rounded()))", "fat")
+                        }
                     }
-                    HStack(spacing: 0) {
-                        stat("\(Int(m.kcal.rounded()))", "kcal")
-                        stat("\(Int(m.protein.rounded()))", "protein")
-                        stat("\(Int(m.carbs.rounded()))", "carbs")
-                        stat("\(Int(m.fat.rounded()))", "fat")
+                    amountSection
+                    if let provenance {
+                        Section("Nutrition source") {
+                            Link("Open original source", destination: provenance.sourceURL)
+                            Text("Checked \(provenance.checkedOn) · \(provenance.licence)")
+                                .font(.footnote).foregroundStyle(Color.inkMuted)
+                        }
                     }
+                    Section { Toggle("Favourite", isOn: $favourite) }
                 }
-                amountSection
-                if let provenance {
-                    Section("Nutrition source") {
-                        Link("Open original source", destination: provenance.sourceURL)
-                        Text("Checked \(provenance.checkedOn) · \(provenance.licence)")
-                            .font(.footnote).foregroundStyle(Color.inkMuted)
-                    }
-                }
-                Section { Toggle("Favourite", isOn: $favourite) }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .navigationTitle("Add food")
@@ -1109,16 +1115,19 @@ struct QuickAddSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    field("Calories (kcal)", $kcal)
-                        .accessibilityIdentifier("quickKcal")
-                    TextField("What was it? (optional)", text: $name)
+                Group { // themed rows
+                    Section {
+                        field("Calories (kcal)", $kcal)
+                            .accessibilityIdentifier("quickKcal")
+                        TextField("What was it? (optional)", text: $name)
+                    }
+                    Section {
+                        field("Protein (g)", $protein); field("Carbohydrate (g)", $carbs); field("Fat (g)", $fat)
+                    } header: { Text("Macros, if you know them") } footer: {
+                        Text("Left blank, they count as zero towards today's protein, carbs and fat.")
+                    }
                 }
-                Section {
-                    field("Protein (g)", $protein); field("Carbohydrate (g)", $carbs); field("Fat (g)", $fat)
-                } header: { Text("Macros, if you know them") } footer: {
-                    Text("Left blank, they count as zero towards today's protein, carbs and fat.")
-                }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .navigationTitle("Quick add")
@@ -1176,33 +1185,36 @@ struct EditEntrySheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    Text(entry.name).font(.title3.weight(.semibold))
-                    if canEditAmount {
-                        if let measure, amountLabel == "Quantity" {
-                            LabeledContent("Portion", value: measure.label)
+                Group { // themed rows
+                    Section {
+                        Text(entry.name).font(.title3.weight(.semibold))
+                        if canEditAmount {
+                            if let measure, amountLabel == "Quantity" {
+                                LabeledContent("Portion", value: measure.label)
+                            }
+                            LabeledContent(amountLabel) {
+                                TextField(amountLabel, value: $amount, format: .number)
+                                    .keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                            }
                         }
-                        LabeledContent(amountLabel) {
-                            TextField(amountLabel, value: $amount, format: .number)
-                                .keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                        Picker("Meal", selection: $slot) {
+                            ForEach(MealSlot.allCases) { Text($0.label).tag($0) }
                         }
+                        DatePicker("Eaten at", selection: $eatenAt)
                     }
-                    Picker("Meal", selection: $slot) {
-                        ForEach(MealSlot.allCases) { Text($0.label).tag($0) }
+                    Section {
+                        LabeledContent("Logged", value: entry.loggedAt.formatted(date: .abbreviated, time: .shortened))
+                        LabeledContent("Source", value: entry.source.rawValue.capitalized)
                     }
-                    DatePicker("Eaten at", selection: $eatenAt)
-                }
-                Section {
-                    LabeledContent("Logged", value: entry.loggedAt.formatted(date: .abbreviated, time: .shortened))
-                    LabeledContent("Source", value: entry.source.rawValue.capitalized)
-                }
-                Section {
-                    Button("Delete", role: .destructive) {
-                        do { try onDelete(); dismiss() }
-                        catch { saveError = true }
+                    Section {
+                        Button("Delete", role: .destructive) {
+                            do { try onDelete(); dismiss() }
+                            catch { saveError = true }
+                        }
+                        .accessibilityIdentifier("deleteDiaryFood")
                     }
-                    .accessibilityIdentifier("deleteDiaryFood")
                 }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .navigationTitle("Edit food")
@@ -1297,50 +1309,53 @@ struct CustomFoodForm: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    PackPhotoButton(title: "Photo of the barcode", systemImage: "barcode.viewfinder") { image in
-                        Task { await readBarcode(image) }
-                    }
-                    PackPhotoButton(title: "Photo of the nutrition panel", systemImage: "text.viewfinder") { image in
-                        Task { await readPanel(image) }
-                    }
-                    .accessibilityIdentifier("panelPhoto")
-                    if reading { HStack { ProgressView(); Text("Reading the photo").foregroundStyle(.secondary) } }
-                    if let note { Text(note).font(.footnote).foregroundStyle(Color.gold) }
-                } header: { Text("Fill it in from the pack") } footer: {
-                    Text("The photo is read on your phone and not kept. Always check the numbers against the label before saving.")
-                }
-                Section { TextField("Name", text: $name); TextField("Brand (optional)", text: $brand) }
-                Section {
-                    HStack {
-                        TextField("Barcode (optional)", text: $barcode).keyboardType(.numberPad)
-                            .accessibilityIdentifier("foodBarcode")
-                        Button("Scan") { scanningBarcode = true }.buttonStyle(.bordered)
-                    }
-                } footer: {
-                    Text("With a barcode saved, scanning this product again finds it straight away.")
-                }
-                Section("Nutrition per 100 \(unit)") {
-                    Picker("Label unit", selection: $unit) {
-                        Text("Grams").tag("g")
-                        Text("Millilitres").tag("mL")
-                    }
-                    field("Energy (kcal)", $kcal); field("Protein (g)", $protein)
-                    field("Carbohydrate (g)", $carbs); field("Fat (g)", $fat); field("Fibre (g, optional)", $fibre)
-                    field("Sugars (g, optional)", $sugar); field("Saturated fat (g, optional)", $satFat)
-                    field("Sodium (mg, optional)", $sodium)
-                }
-                Section { field("Serving size (\(unit), optional)", $serving) } footer: {
-                    Text("To convert kJ to kcal, divide by 4.184.")
-                }
-                if requiresReview {
+                Group { // themed rows
                     Section {
-                        Toggle("I checked the values and units against the pack", isOn: $confirmedPanel)
-                            .accessibilityIdentifier("confirmFoodValues")
+                        PackPhotoButton(title: "Photo of the barcode", systemImage: "barcode.viewfinder") { image in
+                            Task { await readBarcode(image) }
+                        }
+                        PackPhotoButton(title: "Photo of the nutrition panel", systemImage: "text.viewfinder") { image in
+                            Task { await readPanel(image) }
+                        }
+                        .accessibilityIdentifier("panelPhoto")
+                        if reading { HStack { ProgressView(); Text("Reading the photo").foregroundStyle(.secondary) } }
+                        if let note { Text(note).font(.footnote).foregroundStyle(Color.gold) }
+                    } header: { Text("Fill it in from the pack") } footer: {
+                        Text("The photo is read on your phone and not kept. Always check the numbers against the label before saving.")
+                    }
+                    Section { TextField("Name", text: $name); TextField("Brand (optional)", text: $brand) }
+                    Section {
+                        HStack {
+                            TextField("Barcode (optional)", text: $barcode).keyboardType(.numberPad)
+                                .accessibilityIdentifier("foodBarcode")
+                            Button("Scan") { scanningBarcode = true }.buttonStyle(.bordered)
+                        }
                     } footer: {
-                        Text("Enter energy, protein, carbohydrate and fat, including any zeros shown on the label.")
+                        Text("With a barcode saved, scanning this product again finds it straight away.")
+                    }
+                    Section("Nutrition per 100 \(unit)") {
+                        Picker("Label unit", selection: $unit) {
+                            Text("Grams").tag("g")
+                            Text("Millilitres").tag("mL")
+                        }
+                        field("Energy (kcal)", $kcal); field("Protein (g)", $protein)
+                        field("Carbohydrate (g)", $carbs); field("Fat (g)", $fat); field("Fibre (g, optional)", $fibre)
+                        field("Sugars (g, optional)", $sugar); field("Saturated fat (g, optional)", $satFat)
+                        field("Sodium (mg, optional)", $sodium)
+                    }
+                    Section { field("Serving size (\(unit), optional)", $serving) } footer: {
+                        Text("To convert kJ to kcal, divide by 4.184.")
+                    }
+                    if requiresReview {
+                        Section {
+                            Toggle("I checked the values and units against the pack", isOn: $confirmedPanel)
+                                .accessibilityIdentifier("confirmFoodValues")
+                        } footer: {
+                            Text("Enter energy, protein, carbohydrate and fat, including any zeros shown on the label.")
+                        }
                     }
                 }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .navigationTitle(requiresReview ? "Review food" : "Create food")
@@ -1540,30 +1555,33 @@ struct RestaurantBrowser: View {
     var body: some View {
         NavigationStack {
             List {
-                if let menus = store.restaurants {
-                    let q = query.trimmingCharacters(in: .whitespaces)
-                    if q.isEmpty {
-                        ForEach(menus.chains) { chain in
-                            NavigationLink {
-                                ChainMenuView(chain: chain, onPick: onPick)
-                            } label: {
-                                LabeledContent(chain.name, value: "\(chain.items.count) items")
+                Group { // themed rows
+                    if let menus = store.restaurants {
+                        let q = query.trimmingCharacters(in: .whitespaces)
+                        if q.isEmpty {
+                            ForEach(menus.chains) { chain in
+                                NavigationLink {
+                                    ChainMenuView(chain: chain, onPick: onPick)
+                                } label: {
+                                    LabeledContent(chain.name, value: "\(chain.items.count) items")
+                                }
+                            }
+                            Section {
+                                Text("Values come from each chain's own Australian nutrition guide. Menus change, so a recent item may be missing; use Quick add or Create food for those.")
+                                    .font(.footnote).foregroundStyle(Color.inkMuted)
+                            }
+                        } else {
+                            let hits = menus.search(q)
+                            if hits.isEmpty { Text("No matching menu items.").foregroundStyle(Color.inkMuted) }
+                            ForEach(hits, id: \.item.id) { hit in
+                                RestaurantItemRow(chain: hit.chain, item: hit.item, showChain: true) { onPick(hit.item.food(chain: hit.chain)) }
                             }
                         }
-                        Section {
-                            Text("Values come from each chain's own Australian nutrition guide. Menus change, so a recent item may be missing; use Quick add or Create food for those.")
-                                .font(.footnote).foregroundStyle(Color.inkMuted)
-                        }
                     } else {
-                        let hits = menus.search(q)
-                        if hits.isEmpty { Text("No matching menu items.").foregroundStyle(Color.inkMuted) }
-                        ForEach(hits, id: \.item.id) { hit in
-                            RestaurantItemRow(chain: hit.chain, item: hit.item, showChain: true) { onPick(hit.item.food(chain: hit.chain)) }
-                        }
+                        Text("Restaurant menus couldn't be loaded.").foregroundStyle(Color.inkMuted)
                     }
-                } else {
-                    Text("Restaurant menus couldn't be loaded.").foregroundStyle(Color.inkMuted)
                 }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search menus, e.g. latte")
@@ -1580,16 +1598,19 @@ struct ChainMenuView: View {
 
     var body: some View {
         List {
-            ForEach(chain.categories, id: \.self) { category in
-                Section(category) {
-                    ForEach(chain.items.filter { $0.category == category }) { item in
-                        RestaurantItemRow(chain: chain, item: item, showChain: false) { onPick(item.food(chain: chain)) }
+            Group { // themed rows
+                ForEach(chain.categories, id: \.self) { category in
+                    Section(category) {
+                        ForEach(chain.items.filter { $0.category == category }) { item in
+                            RestaurantItemRow(chain: chain, item: item, showChain: false) { onPick(item.food(chain: chain)) }
+                        }
                     }
                 }
+                Section("Where these numbers come from") {
+                    ForEach(chain.sources, id: \.self) { Text($0).font(.footnote).foregroundStyle(Color.inkMuted) }
+                }
             }
-            Section("Where these numbers come from") {
-                ForEach(chain.sources, id: \.self) { Text($0).font(.footnote).foregroundStyle(Color.inkMuted) }
-            }
+            .listRowBackground(Color.surface)
         }
         .themedList()
         .navigationTitle(chain.name)

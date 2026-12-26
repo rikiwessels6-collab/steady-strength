@@ -17,42 +17,45 @@ struct CardioLogSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("What") {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 8)], spacing: 8) {
-                        ForEach(CardioKind.allCases) { k in
-                            Button { kind = k } label: {
-                                VStack(spacing: 6) {
-                                    Image(systemName: k.symbol).font(.title3)
-                                    Text(k.label).font(.caption2).multilineTextAlignment(.center).lineLimit(2)
+                Group { // themed rows
+                    Section("What") {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 8)], spacing: 8) {
+                            ForEach(CardioKind.allCases) { k in
+                                Button { kind = k } label: {
+                                    VStack(spacing: 6) {
+                                        Image(systemName: k.symbol).font(.title3)
+                                        Text(k.label).font(.caption2).multilineTextAlignment(.center).lineLimit(2)
+                                    }
+                                    .frame(maxWidth: .infinity, minHeight: 64)
+                                    .foregroundStyle(kind == k ? Color.night : Color.ink)
+                                    .background(kind == k ? Color.emerald : Color.surfaceRaised, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                                 }
-                                .frame(maxWidth: .infinity, minHeight: 64)
-                                .foregroundStyle(kind == k ? Color.night : Color.ink)
-                                .background(kind == k ? Color.emerald : Color.surfaceRaised, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                .buttonStyle(.plain)
+                                .accessibilityAddTraits(kind == k ? .isSelected : [])
+                                .accessibilityIdentifier("cardio-\(k.rawValue)")
                             }
-                            .buttonStyle(.plain)
-                            .accessibilityAddTraits(kind == k ? .isSelected : [])
-                            .accessibilityIdentifier("cardio-\(k.rawValue)")
                         }
+                        .listRowBackground(Color.clear)
                     }
-                    .listRowBackground(Color.clear)
-                }
-                Section {
-                    Stepper(value: $minutes, in: 1...300, step: minutes < 10 ? 1 : 5) {
-                        LabeledContent("Time", value: "\(minutes) min")
-                    }
-                    if kind.hasDistance {
+                    Section {
+                        Stepper(value: $minutes, in: 1...300, step: minutes < 10 ? 1 : 5) {
+                            LabeledContent("Time", value: "\(minutes) min")
+                        }
+                        if kind.hasDistance {
+                            HStack {
+                                Text("Distance (km, optional)")
+                                TextField("0", value: $distance, format: .number).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                            }
+                        }
                         HStack {
-                            Text("Distance (km, optional)")
-                            TextField("0", value: $distance, format: .number).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                            Text("Calories (from the machine, optional)")
+                            TextField("0", value: $kcal, format: .number).keyboardType(.numberPad).multilineTextAlignment(.trailing)
                         }
+                        DatePicker("Finished", selection: $finished, in: ...Date.now)
+                        TextField("Notes (optional)", text: $notes, axis: .vertical).lineLimit(1...3)
                     }
-                    HStack {
-                        Text("Calories (from the machine, optional)")
-                        TextField("0", value: $kcal, format: .number).keyboardType(.numberPad).multilineTextAlignment(.trailing)
-                    }
-                    DatePicker("Finished", selection: $finished, in: ...Date.now)
-                    TextField("Notes (optional)", text: $notes, axis: .vertical).lineLimit(1...3)
                 }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .navigationTitle("Log cardio")
@@ -151,6 +154,7 @@ struct MobilityPlayerView: View {
                     Text("\(left)")
                         .font(.system(size: 96, weight: .bold, design: .rounded).monospacedDigit())
                         .foregroundStyle(Color.ink)
+                        .accessibilityLabel("\(left) seconds left")
                         .onChange(of: left) { _, value in if value == 0 && endsAt != nil { advance() } }
                 }
                 Spacer()

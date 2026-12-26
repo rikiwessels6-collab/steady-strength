@@ -59,76 +59,79 @@ struct MealTextReviewSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    TextField("2 eggs, 2 slices of sourdough and a flat white", text: $text, axis: .vertical)
-                        .lineLimit(2...5)
-                        .focused($typing)
-                        .accessibilityIdentifier("mealTextInput")
-                    Button("Find foods", action: findFoods)
-                        .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                        .accessibilityIdentifier("findMealTextFoods")
-                } header: {
-                    Text("Describe your meal")
-                } footer: {
-                    Text("Separate foods with commas or “and”. Review each match and amount before adding it.")
-                }
-                ForEach($lines) { $line in
+                Group { // themed rows
                     Section {
-                        if line.options.isEmpty {
-                            Text("We could not find a close local match. You can still add it yourself and save it for next time.")
-                                .font(.footnote).foregroundStyle(.secondary)
-                            Button("Create custom food") { customLineID = line.id }
-                                .accessibilityIdentifier("createTypedFood")
-                        } else {
-                            Picker("Food", selection: Binding(get: { line.selectedID }, set: { line.select($0) })) {
-                                ForEach(line.options) { food in
-                                    Text([food.name, food.brand].compactMap { $0 }.joined(separator: " · "))
-                                        .tag(Optional(food.id))
-                                }
-                            }
-                            if let fallback = line.fallback {
-                                Text("Suggested alternative: \(fallback). Check it suits what you ate.")
+                        TextField("2 eggs, 2 slices of sourdough and a flat white", text: $text, axis: .vertical)
+                            .lineLimit(2...5)
+                            .focused($typing)
+                            .accessibilityIdentifier("mealTextInput")
+                        Button("Find foods", action: findFoods)
+                            .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                            .accessibilityIdentifier("findMealTextFoods")
+                    } header: {
+                        Text("Describe your meal")
+                    } footer: {
+                        Text("Separate foods with commas or “and”. Review each match and amount before adding it.")
+                    }
+                    ForEach($lines) { $line in
+                        Section {
+                            if line.options.isEmpty {
+                                Text("We could not find a close local match. You can still add it yourself and save it for next time.")
                                     .font(.footnote).foregroundStyle(.secondary)
-                            }
-                            if let food = line.food {
-                                if !food.isPerServe && !food.quantityMeasures.isEmpty {
-                                    Picker("Portion", selection: Binding(get: { line.measure }, set: { measure in
-                                        line.measure = measure
-                                        line.quantity = nil
-                                    })) {
-                                        Text("Enter \(food.portionUnit)").tag(nil as FoodMeasure?)
-                                        ForEach(food.quantityMeasures, id: \.self) { measure in
-                                            Text(measure.label).tag(Optional(measure))
+                                Button("Create custom food") { customLineID = line.id }
+                                    .accessibilityIdentifier("createTypedFood")
+                            } else {
+                                Picker("Food", selection: Binding(get: { line.selectedID }, set: { line.select($0) })) {
+                                    ForEach(line.options) { food in
+                                        Text([food.name, food.brand].compactMap { $0 }.joined(separator: " · "))
+                                            .tag(Optional(food.id))
+                                    }
+                                }
+                                if let fallback = line.fallback {
+                                    Text("Suggested alternative: \(fallback). Check it suits what you ate.")
+                                        .font(.footnote).foregroundStyle(.secondary)
+                                }
+                                if let food = line.food {
+                                    if !food.isPerServe && !food.quantityMeasures.isEmpty {
+                                        Picker("Portion", selection: Binding(get: { line.measure }, set: { measure in
+                                            line.measure = measure
+                                            line.quantity = nil
+                                        })) {
+                                            Text("Enter \(food.portionUnit)").tag(nil as FoodMeasure?)
+                                            ForEach(food.quantityMeasures, id: \.self) { measure in
+                                                Text(measure.label).tag(Optional(measure))
+                                            }
                                         }
                                     }
-                                }
-                                let label = line.measure == nil ? "Amount (\(food.portionUnit))" : "Quantity"
-                                LabeledContent(label) {
-                                    TextField(label, value: $line.quantity, format: .number)
-                                        .keyboardType(.decimalPad)
-                                        .multilineTextAlignment(.trailing)
-                                }
-                                if let amount = line.amount {
-                                    Text("\(food.macros(grams: amount).kcal.formatted(.number.precision(.fractionLength(0)))) kcal")
-                                        .font(.footnote).foregroundStyle(.secondary)
-                                    if food.id.hasPrefix(GenericFoods.idPrefix) {
-                                        Text("Generic Australian food values from AUSNUT 2023. Adjust the amount to match what you ate.")
+                                    let label = line.measure == nil ? "Amount (\(food.portionUnit))" : "Quantity"
+                                    LabeledContent(label) {
+                                        TextField(label, value: $line.quantity, format: .number)
+                                            .keyboardType(.decimalPad)
+                                            .multilineTextAlignment(.trailing)
+                                    }
+                                    if let amount = line.amount {
+                                        Text("\(food.macros(grams: amount).kcal.formatted(.number.precision(.fractionLength(0)))) kcal")
+                                            .font(.footnote).foregroundStyle(.secondary)
+                                        if food.id.hasPrefix(GenericFoods.idPrefix) {
+                                            Text("Generic Australian food values from AUSNUT 2023. Adjust the amount to match what you ate.")
+                                                .font(.footnote).foregroundStyle(.secondary)
+                                        }
+                                    } else {
+                                        Text("Check the portion and enter the amount you ate.")
                                             .font(.footnote).foregroundStyle(.secondary)
                                     }
-                                } else {
-                                    Text("Check the portion and enter the amount you ate.")
-                                        .font(.footnote).foregroundStyle(.secondary)
                                 }
                             }
+                            Button("Remove item", role: .destructive) {
+                                let id = line.id
+                                lines.removeAll { $0.id == id }
+                            }
+                        } header: {
+                            Text(line.typed.name)
                         }
-                        Button("Remove item", role: .destructive) {
-                            let id = line.id
-                            lines.removeAll { $0.id == id }
-                        }
-                    } header: {
-                        Text(line.typed.name)
                     }
                 }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .navigationTitle("Type a meal")

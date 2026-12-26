@@ -38,41 +38,44 @@ struct ProgramBuilderView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    TextField("Program name", text: $draft.name)
-                        .accessibilityIdentifier("programName")
-                    Stepper(value: $draft.weeks, in: 1...52) {
-                        LabeledContent("Length", value: "\(draft.weeks) week\(draft.weeks == 1 ? "" : "s")")
+                Group { // themed rows
+                    Section {
+                        TextField("Program name", text: $draft.name)
+                            .accessibilityIdentifier("programName")
+                        Stepper(value: $draft.weeks, in: 1...52) {
+                            LabeledContent("Length", value: "\(draft.weeks) week\(draft.weeks == 1 ? "" : "s")")
+                        }
+                        TextField("Notes (optional)", text: $draft.notes, axis: .vertical).lineLimit(1...4)
+                        Toggle("Steady Strength progression", isOn: $draft.usesProgramRules)
+                            .accessibilityIdentifier("usesProgramRules")
+                    } footer: {
+                        Text(draft.usesProgramRules
+                             ? "Every week repeats these sessions, with the same weekly plan as the built-in programs: each week sets the effort (reps in reserve) and offers the easier weeks. Weights go up from what you log: reach the top of the rep range on every set in two sessions in a row and the app suggests more."
+                             : "Every week repeats these sessions, with the effort you set on each exercise. Weights go up from what you log: reach the top of the rep range on every set in two sessions in a row and the app suggests more.")
                     }
-                    TextField("Notes (optional)", text: $draft.notes, axis: .vertical).lineLimit(1...4)
-                    Toggle("Steady Strength progression", isOn: $draft.usesProgramRules)
-                        .accessibilityIdentifier("usesProgramRules")
-                } footer: {
-                    Text(draft.usesProgramRules
-                         ? "Every week repeats these sessions, with the same weekly plan as the built-in programs: each week sets the effort (reps in reserve) and offers the easier weeks. Weights go up from what you log: reach the top of the rep range on every set in two sessions in a row and the app suggests more."
-                         : "Every week repeats these sessions, with the effort you set on each exercise. Weights go up from what you log: reach the top of the rep range on every set in two sessions in a row and the app suggests more.")
-                }
-                Section {
-                    ForEach($draft.workouts) { $w in
-                        NavigationLink {
-                            WorkoutBuilderView(workout: $w, effortFromRules: draft.usesProgramRules)
-                        } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(w.name)
-                                Text(w.slots.isEmpty ? "No exercises yet" : "\(w.slots.count) exercises · about \(w.estimatedMinutes) min")
-                                    .font(.caption).foregroundStyle(w.slots.isEmpty ? Color.gold : .secondary)
+                    Section {
+                        ForEach($draft.workouts) { $w in
+                            NavigationLink {
+                                WorkoutBuilderView(workout: $w, effortFromRules: draft.usesProgramRules)
+                            } label: {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(w.name)
+                                    Text(w.slots.isEmpty ? "No exercises yet" : "\(w.slots.count) exercises · about \(w.estimatedMinutes) min")
+                                        .font(.caption).foregroundStyle(w.slots.isEmpty ? Color.gold : .secondary)
+                                }
                             }
                         }
+                        .onDelete { draft.workouts.remove(atOffsets: $0) }
+                        .onMove { draft.workouts.move(fromOffsets: $0, toOffset: $1) }
+                        Button { newWorkoutName = "Day \(draft.workouts.count + 1)"; addingWorkout = true } label: {
+                            Label("Add a session", systemImage: "plus")
+                        }
+                        .accessibilityIdentifier("addSession")
+                    } header: { Text("Sessions each week") } footer: {
+                        Text("Sessions run in this order. Drag to reorder with Edit, or swipe to delete.")
                     }
-                    .onDelete { draft.workouts.remove(atOffsets: $0) }
-                    .onMove { draft.workouts.move(fromOffsets: $0, toOffset: $1) }
-                    Button { newWorkoutName = "Day \(draft.workouts.count + 1)"; addingWorkout = true } label: {
-                        Label("Add a session", systemImage: "plus")
-                    }
-                    .accessibilityIdentifier("addSession")
-                } header: { Text("Sessions each week") } footer: {
-                    Text("Sessions run in this order. Drag to reorder with Edit, or swipe to delete.")
                 }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .navigationTitle(isNew ? "New program" : "Edit program")
@@ -112,25 +115,28 @@ struct WorkoutBuilderView: View {
 
     var body: some View {
         Form {
-            Section("Session name") {
-                TextField("Name", text: $workout.name)
-            }
-            Section {
-                ForEach($workout.slots) { $slot in
-                    Button { editingSlot = slot.id } label: {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(slot.exerciseName).foregroundStyle(Color.ink)
-                            Text(slot.summary(includeEffort: !effortFromRules)).font(.caption).foregroundStyle(.secondary)
+            Group { // themed rows
+                Section("Session name") {
+                    TextField("Name", text: $workout.name)
+                }
+                Section {
+                    ForEach($workout.slots) { $slot in
+                        Button { editingSlot = slot.id } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(slot.exerciseName).foregroundStyle(Color.ink)
+                                Text(slot.summary(includeEffort: !effortFromRules)).font(.caption).foregroundStyle(.secondary)
+                            }
                         }
                     }
+                    .onDelete { workout.slots.remove(atOffsets: $0) }
+                    .onMove { workout.slots.move(fromOffsets: $0, toOffset: $1) }
+                    Button { picking = true } label: { Label("Add exercise", systemImage: "plus") }
+                        .accessibilityIdentifier("builderAddExercise")
+                } header: { Text("Exercises") } footer: {
+                    Text(workout.slots.isEmpty ? "Add at least one exercise." : "About \(workout.estimatedMinutes) min including warm-up and cool-down. Tap an exercise to change its sets, reps, effort and rest.")
                 }
-                .onDelete { workout.slots.remove(atOffsets: $0) }
-                .onMove { workout.slots.move(fromOffsets: $0, toOffset: $1) }
-                Button { picking = true } label: { Label("Add exercise", systemImage: "plus") }
-                    .accessibilityIdentifier("builderAddExercise")
-            } header: { Text("Exercises") } footer: {
-                Text(workout.slots.isEmpty ? "Add at least one exercise." : "About \(workout.estimatedMinutes) min including warm-up and cool-down. Tap an exercise to change its sets, reps, effort and rest.")
             }
+            .listRowBackground(Color.surface)
         }
         .themedList()
         .navigationTitle(workout.name.isEmpty ? "Session" : workout.name)
@@ -170,46 +176,49 @@ struct SlotEditor: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    Stepper(value: $slot.sets, in: 1...10) { LabeledContent("Sets", value: "\(slot.sets)") }
-                    Stepper(value: Binding(get: { slot.repMin }, set: { slot.repMin = $0; if slot.repMax < $0 { slot.repMax = $0 } }), in: 1...100) {
-                        LabeledContent("Reps, lowest", value: "\(slot.repMin)")
-                    }
-                    Stepper(value: Binding(get: { slot.repMax }, set: { slot.repMax = max($0, slot.repMin) }), in: 1...100) {
-                        LabeledContent("Reps, highest", value: "\(slot.repMax)")
-                    }
-                    Toggle("Each side", isOn: $slot.perSide)
-                } header: { Text(slot.exerciseName) } footer: {
-                    Text("Use the same number twice for a fixed target, for example 5 and 5.")
-                }
-                if effortFromRules {
+                Group { // themed rows
                     Section {
-                        LabeledContent("Effort", value: "Set each week")
-                    } footer: {
-                        Text("This program uses Steady Strength progression, so each week sets the reps in reserve, as in the built-in programs. Turn it off on the program screen to set your own.")
-                    }
-                } else {
-                    Section {
-                        Toggle("Set an effort target", isOn: usesEffort)
-                        if slot.rirMin != nil {
-                            Stepper(value: Binding(get: { slot.rirMin ?? 2 }, set: { slot.rirMin = $0; if (slot.rirMax ?? $0) < $0 { slot.rirMax = $0 } }),
-                                    in: 0...5, step: 1) {
-                                LabeledContent("Reps in reserve, from", value: NumberText.format(slot.rirMin ?? 2))
-                            }
-                            Stepper(value: Binding(get: { slot.rirMax ?? 3 }, set: { slot.rirMax = max($0, slot.rirMin ?? 0) }),
-                                    in: 0...5, step: 1) {
-                                LabeledContent("to", value: NumberText.format(slot.rirMax ?? 3))
-                            }
+                        Stepper(value: $slot.sets, in: 1...10) { LabeledContent("Sets", value: "\(slot.sets)") }
+                        Stepper(value: Binding(get: { slot.repMin }, set: { slot.repMin = $0; if slot.repMax < $0 { slot.repMax = $0 } }), in: 1...100) {
+                            LabeledContent("Reps, lowest", value: "\(slot.repMin)")
                         }
-                    } footer: {
-                        Text("Reps in reserve: how many more you could have done. 2-3 is a common working range.")
+                        Stepper(value: Binding(get: { slot.repMax }, set: { slot.repMax = max($0, slot.repMin) }), in: 1...100) {
+                            LabeledContent("Reps, highest", value: "\(slot.repMax)")
+                        }
+                        Toggle("Each side", isOn: $slot.perSide)
+                    } header: { Text(slot.exerciseName) } footer: {
+                        Text("Use the same number twice for a fixed target, for example 5 and 5.")
+                    }
+                    if effortFromRules {
+                        Section {
+                            LabeledContent("Effort", value: "Set each week")
+                        } footer: {
+                            Text("This program uses Steady Strength progression, so each week sets the reps in reserve, as in the built-in programs. Turn it off on the program screen to set your own.")
+                        }
+                    } else {
+                        Section {
+                            Toggle("Set an effort target", isOn: usesEffort)
+                            if slot.rirMin != nil {
+                                Stepper(value: Binding(get: { slot.rirMin ?? 2 }, set: { slot.rirMin = $0; if (slot.rirMax ?? $0) < $0 { slot.rirMax = $0 } }),
+                                        in: 0...5, step: 1) {
+                                    LabeledContent("Reps in reserve, from", value: NumberText.format(slot.rirMin ?? 2))
+                                }
+                                Stepper(value: Binding(get: { slot.rirMax ?? 3 }, set: { slot.rirMax = max($0, slot.rirMin ?? 0) }),
+                                        in: 0...5, step: 1) {
+                                    LabeledContent("to", value: NumberText.format(slot.rirMax ?? 3))
+                                }
+                            }
+                        } footer: {
+                            Text("Reps in reserve: how many more you could have done. 2-3 is a common working range.")
+                        }
+                    }
+                    Section {
+                        Stepper(value: $slot.restSeconds, in: 0...600, step: 15) {
+                            LabeledContent("Rest", value: slot.restSeconds >= 60 ? "\(NumberText.format(Double(slot.restSeconds) / 60)) min" : "\(slot.restSeconds) s")
+                        }
                     }
                 }
-                Section {
-                    Stepper(value: $slot.restSeconds, in: 0...600, step: 15) {
-                        LabeledContent("Rest", value: slot.restSeconds >= 60 ? "\(NumberText.format(Double(slot.restSeconds) / 60)) min" : "\(slot.restSeconds) s")
-                    }
-                }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .navigationTitle("Exercise")

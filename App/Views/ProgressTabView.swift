@@ -23,51 +23,54 @@ struct ProgressTabView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    Button { checkingIn = true } label: {
-                        HStack {
-                            Image(systemName: "checkmark.circle")
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(due ? "Weekly check-in is due" : "Add a check-in").font(.headline)
-                                Text("Weight, sleep, steps and how you feel. All optional.").font(.footnote).foregroundStyle(Color.inkMuted)
+                Group { // themed rows
+                    Section {
+                        Button { checkingIn = true } label: {
+                            HStack {
+                                Image(systemName: "checkmark.circle")
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(due ? "Weekly check-in is due" : "Add a check-in").font(.headline)
+                                    Text("Weight, sleep, steps and how you feel. All optional.").font(.footnote).foregroundStyle(Color.inkMuted)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Color.inkMuted)
                             }
-                            Spacer()
-                            Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Color.inkMuted)
+                            .foregroundStyle(due ? Color.gold : Color.ink)
                         }
-                        .foregroundStyle(due ? Color.gold : Color.ink)
+                        .accessibilityIdentifier("startCheckIn")
                     }
-                    .accessibilityIdentifier("startCheckIn")
+                    DayAndWeekSection()
+                    Section("Strength and history") {
+                        NavigationLink { WeeklySummaryView() } label: { Label("Weekly summary", systemImage: "doc.text.magnifyingglass") }
+                            .accessibilityIdentifier("weeklySummary")
+                        NavigationLink { StrengthListView() } label: { Label("Lifts and records", systemImage: "chart.line.uptrend.xyaxis") }
+                            .accessibilityIdentifier("liftsAndRecords")
+                        NavigationLink { WeeklyVolumeView() } label: { Label("Weekly volume", systemImage: "chart.bar.fill") }
+                            .accessibilityIdentifier("weeklyVolume")
+                        NavigationLink { SpecialisationBlocksView() } label: { Label("Focus blocks", systemImage: "target") }
+                            .accessibilityIdentifier("focusBlocks")
+                        NavigationLink { ProgressPhotosView() } label: { Label("Progress photos", systemImage: "person.crop.rectangle") }
+                            .accessibilityIdentifier("progressPhotos")
+                        NavigationLink { WorkoutHistoryView() } label: { Label("Workout history", systemImage: "calendar") }
+                            .accessibilityIdentifier("workoutHistory")
+                    }
+                    HealthActivitySection()
+                    Section("Weight trend") { weightSection }
+                    if let m = measurementSummary { Section("Measurements") { m } }
+                    Section("Check-ins") {
+                        if entries.isEmpty {
+                            Text("Your check-ins appear here.").font(.footnote).foregroundStyle(Color.inkMuted)
+                        }
+                        ForEach(entries) { e in
+                            NavigationLink { CheckInDetail(entry: e) } label: { row(e) }
+                        }
+                        .onDelete { offsets in
+                            for i in offsets { context.delete(entries[i]) }
+                            try? context.save()
+                        }
+                    }
                 }
-                DayAndWeekSection()
-                Section("Strength and history") {
-                    NavigationLink { WeeklySummaryView() } label: { Label("Weekly summary", systemImage: "doc.text.magnifyingglass") }
-                        .accessibilityIdentifier("weeklySummary")
-                    NavigationLink { StrengthListView() } label: { Label("Lifts and records", systemImage: "chart.line.uptrend.xyaxis") }
-                        .accessibilityIdentifier("liftsAndRecords")
-                    NavigationLink { WeeklyVolumeView() } label: { Label("Weekly volume", systemImage: "chart.bar.fill") }
-                        .accessibilityIdentifier("weeklyVolume")
-                    NavigationLink { SpecialisationBlocksView() } label: { Label("Focus blocks", systemImage: "target") }
-                        .accessibilityIdentifier("focusBlocks")
-                    NavigationLink { ProgressPhotosView() } label: { Label("Progress photos", systemImage: "person.crop.rectangle") }
-                        .accessibilityIdentifier("progressPhotos")
-                    NavigationLink { WorkoutHistoryView() } label: { Label("Workout history", systemImage: "calendar") }
-                        .accessibilityIdentifier("workoutHistory")
-                }
-                HealthActivitySection()
-                Section("Weight trend") { weightSection }
-                if let m = measurementSummary { Section("Measurements") { m } }
-                Section("Check-ins") {
-                    if entries.isEmpty {
-                        Text("Your check-ins appear here.").font(.footnote).foregroundStyle(Color.inkMuted)
-                    }
-                    ForEach(entries) { e in
-                        NavigationLink { CheckInDetail(entry: e) } label: { row(e) }
-                    }
-                    .onDelete { offsets in
-                        for i in offsets { context.delete(entries[i]) }
-                        try? context.save()
-                    }
-                }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .navigationTitle("Progress")
@@ -134,24 +137,27 @@ struct CheckInDetail: View {
     let entry: CheckInEntry
     var body: some View {
         List {
-            Section {
-                if let w = entry.weightKg { LabeledContent("Weight", value: String(format: "%.1f kg", w)) }
-                if let s = entry.sleepHours { LabeledContent("Sleep (average)", value: String(format: "%.1f h", s)) }
-                if let s = entry.steps { LabeledContent("Steps (average)", value: s.formatted()) }
-                if let n = entry.healthWorkoutCount { LabeledContent("Workouts (from Health)", value: "\(n)") }
-                if let m = entry.activeMinutes { LabeledContent("Active minutes (from Health)", value: "\(m)") }
-            }
-            if !entry.ratings.isEmpty {
-                Section("How you felt (1-10)") {
-                    ForEach(entry.ratings.keys.sorted(), id: \.self) { LabeledContent($0, value: "\(entry.ratings[$0] ?? 0)") }
+            Group { // themed rows
+                Section {
+                    if let w = entry.weightKg { LabeledContent("Weight", value: String(format: "%.1f kg", w)) }
+                    if let s = entry.sleepHours { LabeledContent("Sleep (average)", value: String(format: "%.1f h", s)) }
+                    if let s = entry.steps { LabeledContent("Steps (average)", value: s.formatted()) }
+                    if let n = entry.healthWorkoutCount { LabeledContent("Workouts (from Health)", value: "\(n)") }
+                    if let m = entry.activeMinutes { LabeledContent("Active minutes (from Health)", value: "\(m)") }
                 }
-            }
-            if !entry.measurements.isEmpty {
-                Section("Measurements (cm)") {
-                    ForEach(entry.measurements.keys.sorted(), id: \.self) { LabeledContent($0, value: String(format: "%.1f", entry.measurements[$0] ?? 0)) }
+                if !entry.ratings.isEmpty {
+                    Section("How you felt (1-10)") {
+                        ForEach(entry.ratings.keys.sorted(), id: \.self) { LabeledContent($0, value: "\(entry.ratings[$0] ?? 0)") }
+                    }
                 }
+                if !entry.measurements.isEmpty {
+                    Section("Measurements (cm)") {
+                        ForEach(entry.measurements.keys.sorted(), id: \.self) { LabeledContent($0, value: String(format: "%.1f", entry.measurements[$0] ?? 0)) }
+                    }
+                }
+                if !entry.note.isEmpty { Section("Note") { Text(entry.note) } }
             }
-            if !entry.note.isEmpty { Section("Note") { Text(entry.note) } }
+            .listRowBackground(Color.surface)
         }
         .themedList()
         .navigationTitle(entry.date.formatted(date: .abbreviated, time: .omitted))
@@ -185,64 +191,67 @@ struct CheckInSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    DatePicker("Date", selection: $date, in: ...Date.now, displayedComponents: .date)
-                    numberRow("Weight", "kg", $weight)
-                } footer: {
-                    if !healthOn {
-                        Text("Sleep and steps come from Apple Health. Turn it on in Settings to add them to your check-ins.")
-                    }
-                }
-                if healthOn {
-                    // Sleep and steps are read from Apple Health only; there's no typing them in.
+                Group { // themed rows
                     Section {
-                        LabeledContent("Sleep (average a night)", value: sleep.map { String(format: "%.1f h", $0) } ?? "No data yet")
-                            .accessibilityIdentifier("checkInSleep")
-                        LabeledContent("Steps (average a day)", value: steps.map { $0.formatted() } ?? "No data yet")
-                            .accessibilityIdentifier("checkInSteps")
-                    } header: { Text("From Apple Health") }
-                }
-                if healthOn {
-                    Section {
-                        Button {
-                            Task {
-                                let steps = await HealthService.averageDailySteps()
-                                let kg = await HealthService.latestWeightKg()
-                                let workouts = await HealthService.recentWorkouts(days: 7)
-                                let sleepAverage = SleepMath.average(await HealthService.nightlySleep(days: 7))
-                                if let sleepAverage { sleep = (sleepAverage * 10).rounded() / 10 }
-                                if let steps { self.steps = steps }
-                                if let kg { weight = (kg * 10).rounded() / 10 }
-                                if !workouts.isEmpty {
-                                    workoutCount = workouts.count
-                                    activeMinutes = workouts.reduce(0) { $0 + $1.minutes }
-                                }
-                                healthNote = (steps == nil && kg == nil && workouts.isEmpty && sleepAverage == nil)
-                                    ? "Nothing found in Apple Health. Check Health > Data Access for Steady Strength."
-                                    : "Filled in from Apple Health"
-                                        + (workouts.isEmpty ? "" : " (\(workouts.count) workout\(workouts.count == 1 ? "" : "s"), \(workouts.reduce(0) { $0 + $1.minutes }) active minutes this week)")
-                                        + ". Check the numbers and edit anything."
-                            }
-                        } label: { Label("Fill from Apple Health", systemImage: "heart.text.square") }
-                        .accessibilityIdentifier("fillFromHealth")
-                        if let healthNote { Text(healthNote).font(.footnote).foregroundStyle(Color.inkMuted) }
-                    }
-                }
-                Section("How did the week feel? (1-10)") {
-                    ForEach(metrics, id: \.self) { m in
-                        Stepper(value: Binding(get: { ratings[m] ?? 5 }, set: { ratings[m] = $0 }), in: 1...10) {
-                            LabeledContent(m, value: ratings[m].map { String($0) } ?? "–")
+                        DatePicker("Date", selection: $date, in: ...Date.now, displayedComponents: .date)
+                        numberRow("Weight", "kg", $weight)
+                    } footer: {
+                        if !healthOn {
+                            Text("Sleep and steps come from Apple Health. Turn it on in Settings to add them to your check-ins.")
                         }
                     }
-                }
-                Section {
-                    ForEach(content.checkIn.measurementSites, id: \.self) { site in
-                        numberRow(site, "cm", Binding(get: { tape[site] }, set: { tape[site] = $0 }))
+                    if healthOn {
+                        // Sleep and steps are read from Apple Health only; there's no typing them in.
+                        Section {
+                            LabeledContent("Sleep (average a night)", value: sleep.map { String(format: "%.1f h", $0) } ?? "No data yet")
+                                .accessibilityIdentifier("checkInSleep")
+                            LabeledContent("Steps (average a day)", value: steps.map { $0.formatted() } ?? "No data yet")
+                                .accessibilityIdentifier("checkInSteps")
+                        } header: { Text("From Apple Health") }
                     }
-                } header: { Text("Measurements (optional)") } footer: {
-                    Text("Measure at the same spots each time, relaxed, without pulling the tape tight.")
+                    if healthOn {
+                        Section {
+                            Button {
+                                Task {
+                                    let steps = await HealthService.averageDailySteps()
+                                    let kg = await HealthService.latestWeightKg()
+                                    let workouts = await HealthService.recentWorkouts(days: 7)
+                                    let sleepAverage = SleepMath.average(await HealthService.nightlySleep(days: 7))
+                                    if let sleepAverage { sleep = (sleepAverage * 10).rounded() / 10 }
+                                    if let steps { self.steps = steps }
+                                    if let kg { weight = (kg * 10).rounded() / 10 }
+                                    if !workouts.isEmpty {
+                                        workoutCount = workouts.count
+                                        activeMinutes = workouts.reduce(0) { $0 + $1.minutes }
+                                    }
+                                    healthNote = (steps == nil && kg == nil && workouts.isEmpty && sleepAverage == nil)
+                                        ? "Nothing found in Apple Health. Check Health > Data Access for Steady Strength."
+                                        : "Filled in from Apple Health"
+                                            + (workouts.isEmpty ? "" : " (\(workouts.count) workout\(workouts.count == 1 ? "" : "s"), \(workouts.reduce(0) { $0 + $1.minutes }) active minutes this week)")
+                                            + ". Check the numbers and edit anything."
+                                }
+                            } label: { Label("Fill from Apple Health", systemImage: "heart.text.square") }
+                            .accessibilityIdentifier("fillFromHealth")
+                            if let healthNote { Text(healthNote).font(.footnote).foregroundStyle(Color.inkMuted) }
+                        }
+                    }
+                    Section("How did the week feel? (1-10)") {
+                        ForEach(metrics, id: \.self) { m in
+                            Stepper(value: Binding(get: { ratings[m] ?? 5 }, set: { ratings[m] = $0 }), in: 1...10) {
+                                LabeledContent(m, value: ratings[m].map { String($0) } ?? "–")
+                            }
+                        }
+                    }
+                    Section {
+                        ForEach(content.checkIn.measurementSites, id: \.self) { site in
+                            numberRow(site, "cm", Binding(get: { tape[site] }, set: { tape[site] = $0 }))
+                        }
+                    } header: { Text("Measurements (optional)") } footer: {
+                        Text("Measure at the same spots each time, relaxed, without pulling the tape tight.")
+                    }
+                    Section("Note") { TextField("Anything worth remembering", text: $note, axis: .vertical).lineLimit(1...4) }
                 }
-                Section("Note") { TextField("Anything worth remembering", text: $note, axis: .vertical).lineLimit(1...4) }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .navigationTitle("Check-in")

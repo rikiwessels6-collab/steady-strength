@@ -31,20 +31,25 @@ struct MainTabView: View {
             TodayView()
                 .tabItem { Label("Today", systemImage: "sun.max") }
                 .tag(AppTab.today)
+                .themedTabBar()
             TrainView()
                 .tabItem { Label("Train", systemImage: "dumbbell") }
                 .tag(AppTab.train)
+                .themedTabBar()
             if foodOn {
                 FoodView()
                     .tabItem { Label("Food", systemImage: "fork.knife") }
                     .tag(AppTab.food)
+                    .themedTabBar()
             }
             ProgressTabView()
                 .tabItem { Label("Progress", systemImage: "chart.xyaxis.line") }
                 .tag(AppTab.progress)
+                .themedTabBar()
             SettingsView()
                 .tabItem { Label("Settings", systemImage: "gearshape") }
                 .tag(AppTab.settings)
+                .themedTabBar()
         }
         .environment(\.showTab, { if $0 != .food || foodOn { tab = $0 } })
         .environment(foodNavigation)
@@ -91,6 +96,7 @@ struct TodayView: View {
     @Environment(FoodDraftNavigation.self) private var foodNavigation
     @AppStorage("upcomingWorkoutAdjustment") private var adjustmentData = Data()
     @State private var adjustingWorkout: WorkoutAdjustmentSheet.Focus?
+    @State private var changingProgram = false
 
     /// The session in progress: an open workout, or one from the program you are on now.
     private var unfinished: WorkoutLog? {
@@ -200,7 +206,7 @@ struct TodayView: View {
                             Text("BACK UP YOUR DATA").font(.caption.weight(.semibold)).tracking(1.6).foregroundStyle(Color.gold)
                             Text("Everything lives only on this phone. It has been a month or more since your last backup file.")
                                 .font(.subheadline).foregroundStyle(Color.inkMuted)
-                            Button("Go to Export my data") { showTab(.settings) }
+                            Button("Back up in Settings") { showTab(.settings) }
                                 .buttonStyle(.bordered).tint(Color.gold)
                                 .accessibilityIdentifier("backupNudge")
                         }
@@ -247,6 +253,7 @@ struct TodayView: View {
                     }
                 }
             }
+            .sheet(isPresented: $changingProgram) { ChangeProgramView() }
             .navigationDestination(item: $activeLog) { log in WorkoutLogEditor(log: log) }
             .task(id: widgetKey) { await refreshWidgets() }
         }
@@ -367,10 +374,19 @@ struct TodayView: View {
                 Label("Resume \(unfinished.workoutName)", systemImage: "play.fill")
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
-            .buttonStyle(.borderedProminent)
+            .prominentButton()
             .accessibilityIdentifier("resumeWorkout")
         } else {
-            Text("Program complete. Choose your next one in Settings.").card()
+            VStack(alignment: .leading, spacing: 10) {
+                Text("PROGRAM COMPLETE").font(.caption.weight(.semibold)).tracking(1.6).foregroundStyle(Color.gold)
+                Text("You finished \(program.name). Pick what comes next and your history stays as it is.")
+                    .font(.subheadline).foregroundStyle(Color.ink)
+                Button("Choose next program") { changingProgram = true }
+                    .prominentButton()
+                    .accessibilityIdentifier("chooseNextProgram")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .card()
         }
     }
 
@@ -821,40 +837,43 @@ struct TrainView: View {
         NavigationStack {
             if let plan = plans.first, let program = store.content?.program(plan.programId) {
                 List {
-                    Section {
-                        Button {
-                            if let existing = openLogs.first(where: { $0.isFreestyle }) { openLog = existing }
-                            else { openLog = FreeWorkout.start(in: context) }
-                        } label: {
-                            Label(openLogs.contains(where: { $0.isFreestyle }) ? "Resume open workout" : "Start an open workout", systemImage: "plus.circle")
-                        }
-                        .accessibilityIdentifier("openWorkout")
-                        Button { loggingCardio = true } label: { Label("Log cardio", systemImage: "heart.circle") }
-                            .accessibilityIdentifier("logCardio")
-                    } footer: {
-                        Text("Train off-plan: pick any exercises, including your own. It doesn't move your program on.")
-                    }
-                    MobilitySection()
-                    Section {
-                        LabeledContent("Program", value: program.name)
-                        LabeledContent("Sessions a week", value: program.sessionsPerWeekText)
-                        LabeledContent("Typical session", value: "about \(program.averageSessionMinutes) min")
-                    } footer: {
-                        Text("Preview any session here. Start your next one from Today.")
-                    }
-                    ForEach(program.weeks) { week in
+                    Group { // themed rows
                         Section {
-                            ForEach(week.workouts) { workout in
-                                NavigationLink {
-                                    WorkoutPreview(program: program, week: week, workout: workout)
-                                } label: {
-                                    LabeledContent(workout.name, value: "\(workout.estimatedMinutes) min")
-                                }
+                            Button {
+                                if let existing = openLogs.first(where: { $0.isFreestyle }) { openLog = existing }
+                                else { openLog = FreeWorkout.start(in: context) }
+                            } label: {
+                                Label(openLogs.contains(where: { $0.isFreestyle }) ? "Resume open workout" : "Start an open workout", systemImage: "plus.circle")
                             }
-                        } header: {
-                            Text(weekHeader(week))
+                            .accessibilityIdentifier("openWorkout")
+                            Button { loggingCardio = true } label: { Label("Log cardio", systemImage: "heart.circle") }
+                                .accessibilityIdentifier("logCardio")
+                        } footer: {
+                            Text("Train off-plan: pick any exercises, including your own. It doesn't move your program on.")
+                        }
+                        MobilitySection()
+                        Section {
+                            LabeledContent("Program", value: program.name)
+                            LabeledContent("Sessions a week", value: program.sessionsPerWeekText)
+                            LabeledContent("Typical session", value: "about \(program.averageSessionMinutes) min")
+                        } footer: {
+                            Text("Preview any session here. Start your next one from Today.")
+                        }
+                        ForEach(program.weeks) { week in
+                            Section {
+                                ForEach(week.workouts) { workout in
+                                    NavigationLink {
+                                        WorkoutPreview(program: program, week: week, workout: workout)
+                                    } label: {
+                                        LabeledContent(workout.name, value: "\(workout.estimatedMinutes) min")
+                                    }
+                                }
+                            } header: {
+                                Text(weekHeader(week))
+                            }
                         }
                     }
+                    .listRowBackground(Color.surface)
                 }
                 .themedList()
                 .navigationTitle("Train")
@@ -888,14 +907,17 @@ struct WorkoutPreview: View {
 
     var body: some View {
         List {
-            Section {
-                Text("About \(workout.estimatedMinutes) min including a 7 minute warm-up and 5 minute cool-down.")
-                    .font(.footnote).foregroundStyle(.secondary)
+            Group { // themed rows
+                Section {
+                    Text("About \(workout.estimatedMinutes) min including a 7 minute warm-up and 5 minute cool-down.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                ForEach(workout.slots) { slot in
+                    Button { selected = slot } label: { SlotRow(slot: slot) }
+                        .accessibilityHint("Shows form cues and swaps")
+                }
             }
-            ForEach(workout.slots) { slot in
-                Button { selected = slot } label: { SlotRow(slot: slot) }
-                    .accessibilityHint("Shows form cues and swaps")
-            }
+            .listRowBackground(Color.surface)
         }
         .themedList()
         .navigationTitle(workout.name)

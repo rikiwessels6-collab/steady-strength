@@ -44,7 +44,7 @@ struct RootView: View {
         }
         .environment(lock)
         .environment(content)
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ThemeStore.shared.palette.scheme)
         .tint(Color.gold)
         .task {
             await content.load()
@@ -104,7 +104,7 @@ struct LockScreen: View {
 
     var body: some View {
         ZStack {
-            Color("Plum").ignoresSafeArea()
+            Color.night.ignoresSafeArea()
             VStack(spacing: 24) {
                 Spacer()
                 Image(systemName: "lock.fill")
@@ -113,11 +113,11 @@ struct LockScreen: View {
                     .accessibilityHidden(true)
                 Text("Steady Strength is locked")
                     .font(.title2.bold())
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.ink)
                 if let error = lock.lastError {
                     Text(error)
                         .font(.callout)
-                        .foregroundStyle(.white.opacity(0.85))
+                        .foregroundStyle(Color.inkMuted)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)
                 }
@@ -147,10 +147,10 @@ struct LockScreen: View {
 struct PrivacyShield: View {
     var body: some View {
         ZStack {
-            Color("Plum").ignoresSafeArea()
+            Color.night.ignoresSafeArea()
             Text("Steady Strength")
                 .font(.title.bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.ink)
         }
         .accessibilityHidden(true)
     }

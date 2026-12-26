@@ -819,4 +819,17 @@ final class FeatureTests: XCTestCase {
         SettingsUpkeep.run(ctx)
         XCTAssertEqual(s.lockTimeoutSeconds, 60)
     }
+
+    func testColourThemesSaveOnThisDeviceAndOnlyDaylightIsLight() {
+        let store = ThemeStore.shared
+        let before = store.theme
+        defer { store.select(before) }
+        XCTAssertEqual(Set(AppTheme.allCases.map(\.name)).count, AppTheme.allCases.count, "every theme has its own name")
+        XCTAssertEqual(AppTheme.allCases.filter { $0.palette.scheme == .light }, [.daylight])
+        store.select(.forest)
+        XCTAssertEqual(store.theme, .forest)
+        XCTAssertEqual(UserDefaults.standard.string(forKey: ThemeStore.defaultsKey), "forest")
+        store.select(.tide)
+        XCTAssertEqual(UserDefaults.standard.string(forKey: ThemeStore.defaultsKey), "tide")
+    }
 }

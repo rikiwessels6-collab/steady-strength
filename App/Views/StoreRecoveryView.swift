@@ -23,68 +23,71 @@ struct StoreRecoveryView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    Text("Steady Strength couldn't open the data saved on this phone. Nothing has been deleted, and an update that fixes the problem will open it again as it is.")
-                }
-                if finished {
+                Group { // themed rows
                     Section {
-                        Text("Your data is back. Close Steady Strength from the app switcher, then open it again.")
-                            .accessibilityIdentifier("recoveryFinished")
+                        Text("Steady Strength couldn't open the data saved on this phone. Nothing has been deleted, and an update that fixes the problem will open it again as it is.")
                     }
-                } else if !unlocked {
-                    Section {
-                        Button {
-                            Task {
-                                lock.configure(enabled: true, timeoutSeconds: 0)
-                                lock.lockNow()
-                                await lock.unlock()
-                                unlocked = !lock.isLocked
-                            }
-                        } label: {
-                            Label("Unlock with \(AppLock.biometryName)", systemImage: AppLock.biometrySymbol)
+                    if finished {
+                        Section {
+                            Text("Your data is back. Close Steady Strength from the app switcher, then open it again.")
+                                .accessibilityIdentifier("recoveryFinished")
                         }
-                        .accessibilityIdentifier("recoveryUnlock")
-                        if let error = lock.lastError { Text(error).font(.footnote).foregroundStyle(.secondary) }
-                    } footer: { Text("Unlock to share or bring back your data.") }
-                } else {
-                    Section {
-                        if let copy = safetyCopy {
-                            ShareLink(item: copy.url) {
-                                Label("Share your safety copy (\(copy.date.formatted(date: .abbreviated, time: .shortened)))",
-                                      systemImage: "square.and.arrow.up")
-                            }
-                        }
-                        if !originalFiles.isEmpty {
-                            ShareLink(items: originalFiles) {
-                                Label("Share the original data files", systemImage: "doc.on.doc")
-                            }
-                        }
-                    } header: { Text("Keep a copy") } footer: {
-                        Text("Save these to Files so you have them whatever happens. The safety copy can be restored with Restore from a backup.")
-                    }
-                    Section {
-                        if let copy = safetyCopy {
-                            Button("Start fresh from your safety copy") { confirmCopy = true }
-                                .confirmationDialog("Start fresh from your safety copy?", isPresented: $confirmCopy, titleVisibility: .visible) {
-                                    Button("Start fresh", role: .destructive) { startFresh(fromFile: copy.url) }
-                                } message: {
-                                    Text("Brings back your data as it was on \(copy.date.formatted(date: .abbreviated, time: .shortened)). The files that couldn't be opened are kept inside the app.")
+                    } else if !unlocked {
+                        Section {
+                            Button {
+                                Task {
+                                    lock.configure(enabled: true, timeoutSeconds: 0)
+                                    lock.lockNow()
+                                    await lock.unlock()
+                                    unlocked = !lock.isLocked
                                 }
-                        }
-                        Button("Start fresh from a backup file") { picking = true }
-                            .fileImporter(isPresented: $picking, allowedContentTypes: [.json]) { picked in
-                                switch picked {
-                                case .success(let url): startFresh(fromFile: url)
-                                case .failure(let error): message = error.localizedDescription
+                            } label: {
+                                Label("Unlock with \(AppLock.biometryName)", systemImage: AppLock.biometrySymbol)
+                            }
+                            .accessibilityIdentifier("recoveryUnlock")
+                            if let error = lock.lastError { Text(error).font(.footnote).foregroundStyle(.secondary) }
+                        } footer: { Text("Unlock to share or bring back your data.") }
+                    } else {
+                        Section {
+                            if let copy = safetyCopy {
+                                ShareLink(item: copy.url) {
+                                    Label("Share your safety copy (\(copy.date.formatted(date: .abbreviated, time: .shortened)))",
+                                          systemImage: "square.and.arrow.up")
                                 }
                             }
-                    } header: { Text("Start fresh") } footer: {
-                        Text("Starting fresh moves the files that couldn't be opened into a separate folder inside the app; they are not deleted.")
+                            if !originalFiles.isEmpty {
+                                ShareLink(items: originalFiles) {
+                                    Label("Share the original data files", systemImage: "doc.on.doc")
+                                }
+                            }
+                        } header: { Text("Keep a copy") } footer: {
+                            Text("Save these to Files so you have them whatever happens. The safety copy can be restored with Restore from a backup.")
+                        }
+                        Section {
+                            if let copy = safetyCopy {
+                                Button("Start fresh from your safety copy") { confirmCopy = true }
+                                    .confirmationDialog("Start fresh from your safety copy?", isPresented: $confirmCopy, titleVisibility: .visible) {
+                                        Button("Start fresh", role: .destructive) { startFresh(fromFile: copy.url) }
+                                    } message: {
+                                        Text("Brings back your data as it was on \(copy.date.formatted(date: .abbreviated, time: .shortened)). The files that couldn't be opened are kept inside the app.")
+                                    }
+                            }
+                            Button("Start fresh from a backup file") { picking = true }
+                                .fileImporter(isPresented: $picking, allowedContentTypes: [.json]) { picked in
+                                    switch picked {
+                                    case .success(let url): startFresh(fromFile: url)
+                                    case .failure(let error): message = error.localizedDescription
+                                    }
+                                }
+                        } header: { Text("Start fresh") } footer: {
+                            Text("Starting fresh moves the files that couldn't be opened into a separate folder inside the app; they are not deleted.")
+                        }
+                    }
+                    Section("Details") {
+                        Text(problem).font(.footnote.monospaced()).foregroundStyle(.secondary).textSelection(.enabled)
                     }
                 }
-                Section("Details") {
-                    Text(problem).font(.footnote.monospaced()).foregroundStyle(.secondary).textSelection(.enabled)
-                }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .navigationTitle("Your data couldn't be opened")
@@ -93,7 +96,7 @@ struct StoreRecoveryView: View {
                 Button("OK") { message = nil }
             } message: { Text(message ?? "") }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ThemeStore.shared.palette.scheme)
         .tint(Color.gold)
     }
 
