@@ -19,6 +19,11 @@ REVIEW_FLAGS = {
 }
 
 
+# Core programs written for the owner that they haven't reviewed yet: listed with the core programs, but marked
+# draft, so they show only while unreviewed content is shown (owner-only test builds).
+DRAFT_CORE = {"ss-stronger-leaner-12wk"}
+
+
 def catalogue_of(pid: str) -> str:
     if pid.startswith("ss-"):
         return "core"
@@ -36,7 +41,9 @@ def annotate(programs, library, issues):
         p["catalogue"] = cat
         p["contentStatus"] = {"core": "reviewed", "coach": "coach-authored", "personal": "owner-supplied"}.get(cat, "legacy")
         p["reviewed"] = True if cat == "core" else None
-        if cat == "core":
+        if p["id"] in DRAFT_CORE:
+            p["contentStatus"], p["reviewed"] = "draft", None
+        elif cat == "core":
             p["reviewedBy"] = "App owner, qualified personal trainer (marked reviewed at their request)"
         p.setdefault("masterName", p["name"])
         for w in p["weeks"]:
