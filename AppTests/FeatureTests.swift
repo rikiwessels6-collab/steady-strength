@@ -783,13 +783,15 @@ final class FeatureTests: XCTestCase {
     // MARK: - Extra trackers and the lock
 
     func testExtraTrackersStayOnForAnyoneWhoAlreadyLoggedOne() throws {
-        let fresh = try container().mainContext
+        let freshStore = try container()   // keep the store alive while its context is used
+        let fresh = freshStore.mainContext
         fresh.insert(AppSettings())
         try fresh.save()
         SettingsUpkeep.run(fresh)
         XCTAssertEqual(try fresh.fetch(FetchDescriptor<AppSettings>()).first?.showExtraTrackers, false)
 
-        let used = try container().mainContext
+        let usedStore = try container()
+        let used = usedStore.mainContext
         used.insert(AppSettings())
         used.insert(FastingSession(targetHours: 16))
         try used.save()
@@ -805,7 +807,8 @@ final class FeatureTests: XCTestCase {
     }
 
     func testTheOldOneMinuteLockMovesToFiveMinutesOnce() throws {
-        let ctx = try container().mainContext
+        let store = try container()   // keep the store alive while its context is used
+        let ctx = store.mainContext
         let s = AppSettings()
         XCTAssertEqual(s.lockTimeoutSeconds, 300, "New installs start at 5 minutes")
         s.lockTimeoutSeconds = 60
