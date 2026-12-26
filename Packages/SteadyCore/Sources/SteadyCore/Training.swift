@@ -96,6 +96,24 @@ public struct LockPolicy: Equatable, Sendable {
         return now.timeIntervalSince(b) >= timeout
     }
 
+    /// The same, but never while a workout is in progress, so the lock can't get in the way between sets.
+    public func shouldLock(backgroundedAt: Date?, now: Date, workoutInProgress: Bool) -> Bool {
+        !workoutInProgress && shouldLock(backgroundedAt: backgroundedAt, now: now)
+    }
+
+    /// What new installs start with: lock after 5 minutes away.
+    public static let defaultTimeoutSeconds = 300
+
+    /// The old default was 1 minute. A phone still on it moves up to 5 minutes once; any other choice is kept.
+    public static func upgradedTimeout(_ seconds: Int) -> Int { seconds == 60 ? defaultTimeoutSeconds : seconds }
+
+    /// A workout counts as in progress while it is unfinished and it started, or had a set logged, in the last
+    /// 3 hours. `lastActivity` holds that latest time for each unfinished workout. An open session left for longer
+    /// doesn't keep the app unlocked.
+    public static func workoutInProgress(lastActivity: [Date], now: Date, window: TimeInterval = 3 * 3600) -> Bool {
+        lastActivity.contains { now.timeIntervalSince($0) < window }
+    }
+
     public static let timeoutChoices: [(seconds: Int, label: String)] = [
         (0, "Immediately"), (60, "After 1 minute"), (300, "After 5 minutes"), (900, "After 15 minutes"),
     ]

@@ -46,7 +46,7 @@ struct ExerciseSheet: View {
                         Text("Opens a search for this exercise's technique on YouTube. Nothing is downloaded.")
                     }
                     Section("How to do it") {
-                        Text(ex.cues.isEmpty ? "No written cues for this exercise yet. Use the video above, or add your own clip below." : ex.cues)
+                        Text(ex.shownCues.isEmpty ? "No checked tips for this exercise yet. Use the video above, or add your own clip below." : ex.shownCues)
                         if let note = slot?.notes, !note.isEmpty, note != ex.cues {
                             Text(note).foregroundStyle(.secondary)
                         }
@@ -87,7 +87,7 @@ struct ExerciseSheet: View {
                                                      maxDifficulty: maxDifficulty)) { alt in
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(alt.name)
-                                Text(alt.cues).font(.footnote).foregroundStyle(.secondary)
+                                if !alt.shownCues.isEmpty { Text(alt.shownCues).font(.footnote).foregroundStyle(.secondary) }
                             }
                         }
                         if let text = ex.swapText {

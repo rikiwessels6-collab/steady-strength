@@ -7,10 +7,17 @@ struct RootView: View {
     @Query private var settings: [AppSettings]
     @Query private var customExercises: [CustomExercise]
     @Query private var customPrograms: [CustomProgram]
+    @Query(filter: #Predicate<WorkoutLog> { $0.finishedAt == nil }) private var openWorkouts: [WorkoutLog]
     @State private var lock = AppLock()
     @State private var content = ContentStore()
 
     private var current: AppSettings? { settings.first }
+
+    /// True while a workout is unfinished and was started, or had a set logged, in the last 3 hours.
+    private var workoutInProgress: Bool {
+        let latest = openWorkouts.map { log in ([log.startedAt] + log.sets.map(\.completedAt)).max() ?? log.startedAt }
+        return LockPolicy.workoutInProgress(lastActivity: latest, now: .now)
+    }
 
     var body: some View {
         ZStack {
@@ -47,8 +54,9 @@ struct RootView: View {
                 context.insert(AppSettings())
                 try? context.save()
             }
+            SettingsUpkeep.run(context)
             syncLock()
-            lock.lockNow()
+            lock.lockNow(workoutInProgress: workoutInProgress)
             backupIfDue()
             if ProcessInfo.processInfo.arguments.contains("-UITestForceLock") {
                 lock.configure(enabled: true, timeoutSeconds: 0)
@@ -68,7 +76,7 @@ struct RootView: View {
             switch phase {
             case .background: lock.didEnterBackground()
             case .active:
-                lock.willEnterForeground()
+                lock.willEnterForeground(workoutInProgress: workoutInProgress)
                 backupIfDue()
             default: break
             }
