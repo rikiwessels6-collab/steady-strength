@@ -27,20 +27,14 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(accept.waitForExistence(timeout: 5))
         accept.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
         next(app)                                               // Health
-        next(app)                                               // Privacy
-        next(app)                                               // Lock
+        next(app)                                               // Goals
+        next(app)                                               // Equipment
+        next(app)                                               // Training days (3 preselected)
         let name = app.textFields["nameField"]
         XCTAssertTrue(name.waitForExistence(timeout: 5))
         name.tap()
         name.typeText("Sam")
         next(app)                                               // Profile
-        next(app)                                               // Goals
-        next(app)                                               // Experience
-        next(app)                                               // Equipment
-        next(app)                                               // Schedule
-        next(app)                                               // Program (Option B preselected)
-        next(app)                                               // Check-in
-        next(app)                                               // Nutrition
         next(app)                                               // Review -> Start my plan
         let nextSession = app.buttons["nextSession"]
         XCTAssertTrue(nextSession.waitForExistence(timeout: 10))

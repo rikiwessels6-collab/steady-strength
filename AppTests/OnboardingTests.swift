@@ -21,7 +21,7 @@ final class OnboardingTests: XCTestCase {
 
     func testBundledContentShipsWithTheApp() throws {
         let c = try bundledContent()
-        XCTAssertEqual(c.programs.count, 17)
+        XCTAssertEqual(c.programs.count, 13)
         XCTAssertNotNil(c.program("ss-full-body-hypertrophy-2day"))
         XCTAssertGreaterThan(c.library.count, 150)
     }
@@ -32,11 +32,13 @@ final class OnboardingTests: XCTestCase {
         let context = store.mainContext
         let draft = OnboardingDraft()
         draft.applyDefaults(from: content)
-        draft.beginQuickStart()
+        XCTAssertEqual(draft.steps.count, 7)
+        draft.next(content)
+        XCTAssertEqual(draft.step, .health)
         XCTAssertFalse(draft.canContinue)
         draft.acceptedDisclaimer = true
         for expected in [OnboardingDraft.Step.goals, .equipment, .schedule, .profile, .review] {
-            if expected == .profile { draft.toggleQuickDay(7) }
+            if expected == .profile { draft.toggleDay(7) }
             if expected == .review { draft.name = "Sam" }
             draft.next(content)
             XCTAssertEqual(draft.step, expected)

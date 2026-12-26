@@ -26,11 +26,11 @@ final class ProgramSwitchUITests: XCTestCase {
         let accept = app.switches["acceptDisclaimer"]
         XCTAssertTrue(accept.waitForExistence(timeout: 5))
         accept.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
-        for _ in 0..<3 { tapNext() }                            // Health, Privacy, Lock
+        for _ in 0..<4 { tapNext() }                            // Health, Goals, Equipment, Training days
         let name = app.textFields["nameField"]
         XCTAssertTrue(name.waitForExistence(timeout: 5))
         name.tap(); name.typeText("Sam")
-        for _ in 0..<9 { tapNext() }                            // Profile ... Review -> Start my plan
+        for _ in 0..<2 { tapNext() }                            // Profile, Review -> Start my plan
 
         let nextSession = app.buttons["nextSession"]
         XCTAssertTrue(nextSession.waitForExistence(timeout: 10))

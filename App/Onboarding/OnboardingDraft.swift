@@ -8,43 +8,29 @@ import SteadyCore
 @Observable
 @MainActor
 final class OnboardingDraft {
+    /// One short path for everyone. Lock, check-in, food targets, program and Apple Health all start from
+    /// sensible defaults and can be changed later in Settings and Progress.
     enum Step: Int, CaseIterable {
-        case welcome, health, privacy, lock, profile, goals, experience, equipment, schedule, program, strengths,
-             checkIn, nutrition, review
+        case welcome, health, goals, equipment, schedule, profile, review
 
         var title: String {
             switch self {
             case .welcome: return "Welcome"
             case .health: return "Before you start"
-            case .privacy: return "Your data"
-            case .lock: return "Keep it private"
-            case .profile: return "About you"
             case .goals: return "Your goal"
-            case .experience: return "Experience"
             case .equipment: return "Where you train"
             case .schedule: return "Your week"
-            case .program: return "Your program"
-            case .strengths: return "Starting strengths"
-            case .checkIn: return "Weekly check-in"
-            case .nutrition: return "Food targets"
+            case .profile: return "About you"
             case .review: return "Your plan"
             }
         }
     }
 
     var step: Step = .welcome
-    var quickStart = false
 
-    var steps: [Step] {
-        quickStart ? [.welcome, .health, .goals, .equipment, .schedule, .profile, .review] : Step.allCases
-    }
+    var steps: [Step] { Step.allCases }
 
-    func beginQuickStart() {
-        quickStart = true
-        step = .health
-    }
-
-    func toggleQuickDay(_ weekday: Int) {
+    func toggleDay(_ weekday: Int) {
         if preferredWeekdays.contains(weekday) {
             preferredWeekdays.remove(weekday)
         } else if preferredWeekdays.count < 6 {
@@ -53,7 +39,7 @@ final class OnboardingDraft {
         daysPerWeek = preferredWeekdays.count
     }
 
-    private func chooseQuickProgram(_ content: BundledContent) {
+    private func chooseProgram(_ content: BundledContent) {
         let programmes = content.catalogue(showDraft: AppConfig.showDraft)
             .filter { !$0.requiresOneRepMax }
         programId = ProgramAdvisor.recommend(experience: experience, daysPerWeek: daysPerWeek, programs: programmes, goal: goal)
@@ -161,32 +147,23 @@ final class OnboardingDraft {
     var canContinue: Bool {
         switch step {
         case .health: return acceptedDisclaimer
-        case .privacy: return consents.contains(.profile) && consents.contains(.training)
         case .profile: return !name.trimmingCharacters(in: .whitespaces).isEmpty && heightCm > 100 && weightKg > 30
-        case .schedule: return quickStart ? (2...6).contains(preferredWeekdays.count) : !preferredWeekdays.isEmpty
-        case .program, .review: return programId != nil
+        case .schedule: return (2...6).contains(preferredWeekdays.count)
+        case .review: return programId != nil
         default: return true
         }
     }
 
     func next(_ content: BundledContent) {
         guard let i = steps.firstIndex(of: step), i + 1 < steps.count else { return }
-        var n = steps[i + 1]
-        if n == .strengths && !needsStrengths(content) { n = .checkIn }
-        if quickStart && n == .review { chooseQuickProgram(content) }
+        let n = steps[i + 1]
+        if n == .review { chooseProgram(content) }
         step = n
     }
 
     func back(_ content: BundledContent) {
         guard let i = steps.firstIndex(of: step), i > 0 else { return }
-        var p = steps[i - 1]
-        if p == .strengths && !needsStrengths(content) { p = .program }
-        if p == .welcome && quickStart {
-            quickStart = false
-            programId = nil
-            daysPerWeek = max(2, preferredWeekdays.count)
-        }
-        step = p
+        step = steps[i - 1]
     }
 
     /// Writes everything to the store and marks onboarding complete.
