@@ -32,7 +32,7 @@ struct LogUsualMealIntent: AppIntents.AppIntent {
     }
 }
 
-/// "Add lunch in Steady Strength": opens the app on Add for that meal (search, barcode or plate photo).
+/// "Add lunch in Steady Strength": opens the app on Add for that meal (search or barcode).
 struct AddFoodIntent: AppIntents.AppIntent {
     static var title: LocalizedStringResource = "Add food"
     static var description = IntentDescription("Opens Steady Strength ready to add food to a meal.")

@@ -66,7 +66,7 @@ public enum MealReminders {
                 if offset == 0 && loggedToday.contains(meal) { continue }
                 out.append(Planned(id: "\(idPrefix)\(meal.rawValue).\(key)", meal: meal, date: at,
                                    title: "Log \(meal.label.lowercased())?",
-                                   body: "Nothing's in \(meal.label.lowercased()) yet. Tap to add it: search, scan a barcode or take a plate photo."))
+                                   body: "Nothing's in \(meal.label.lowercased()) yet. Tap to add it: search or scan a barcode."))
             }
         }
         return out.sorted { $0.date < $1.date }

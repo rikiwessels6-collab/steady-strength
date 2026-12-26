@@ -415,7 +415,6 @@ struct AddFoodSheet: View {
     @State private var reviewItem: FoodItem?
     @State private var reviewNote: String?
     @State private var reviewedFood: FoodItem?
-    @State private var plate = false
     @State private var typingMeal = false
     @State private var tab = 0
     @State private var opened = false
@@ -559,7 +558,6 @@ struct AddFoodSheet: View {
         .sheet(isPresented: $typingMeal) {
             MealTextReviewSheet(meal: meal, day: day) { draft.append(contentsOf: $0) }
         }
-        .sheet(isPresented: $plate) { PlateFlow(meal: meal, day: day) { draft.append(contentsOf: $0) } }
         .sheet(isPresented: $quickAdding) { QuickAddSheet(meal: meal, day: day) { draft.append($0) } }
         .sheet(isPresented: $browsingRestaurants) {
             RestaurantBrowser { item in
@@ -605,8 +603,6 @@ struct AddFoodSheet: View {
                 actionButton("Scan barcode", "barcode.viewfinder") { scannedCode = nil; scanning = true }
                     .accessibilityIdentifier("scanBarcode")
                     .disabled(lookingUp)
-                actionButton("Plate photo", "camera.viewfinder") { plate = true }
-                    .accessibilityIdentifier("platePhoto")
                 actionButton("Create food", "square.and.pencil") { startReview() }
                     .accessibilityIdentifier("createFood")
             }
@@ -1555,7 +1551,7 @@ struct RestaurantBrowser: View {
                             }
                         }
                         Section {
-                            Text("Values come from each chain's own Australian nutrition guide. Menus change, so a recent item may be missing; use Quick add or Plate photo for those.")
+                            Text("Values come from each chain's own Australian nutrition guide. Menus change, so a recent item may be missing; use Quick add or Create food for those.")
                                 .font(.footnote).foregroundStyle(Color.inkMuted)
                         }
                     } else {
