@@ -943,7 +943,7 @@ def write_report(path, programs, issues, date_repairs, library, merges, duration
     add("| Specialisation modules | 10 | **0** | **Blocked:** the module sessions are only in `catalogue_draft.json`, which wasn't supplied |")
     add(f"| Canonical exercises | 90 | {len(library)} | **Blocked:** the 90-exercise draft wasn't supplied; the existing 185-entry library is used |")
     add("| Strong Through Midlife pathway | schema only | 0 | **Blocked:** waiting for the .docx; nothing invented |")
-    add("| Beginner Options A-D | retired | hidden (`catalogue: legacy`) | data kept; cue library and the Learn-phase rule kept as the beginner on-ramp |")
+    add("| Beginner Options A-D | retired | removed | no longer bundled; the workbook's cues still feed the exercise library, and saved plans on them move to a current program |")
     add("| RW programs | Coach Series | 5 | unchanged |")
     add("| Exercise videos approved | 0 | 0 | every exercise is `video.status = none_approved`; search fallback only |")
     add("| Per-exercise load increments | null | null | settings default 2.5 kg upper / 5 kg lower, editable |")
@@ -1099,8 +1099,9 @@ def main():
         import_twelve(src_dir / FILES["twelve"], issues, date_repairs),
         import_eighteen(src_dir / FILES["eighteen"], issues),
     ]
-    beginner, cues = import_beginner(src_dir / FILES["beginner"], issues)
-    programs += beginner
+    # The Beginner Options A-D were retired (Dec 2026) and are no longer bundled; the workbook is still read
+    # for its coaching cues, which feed the exercise library.
+    _retired, cues = import_beginner(src_dir / FILES["beginner"], issues)
     # Questions the importer raised are answered in coach_decisions.json.
     for i in issues.items:
         if i["severity"] == "confirm":

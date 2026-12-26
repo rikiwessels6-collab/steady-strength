@@ -9,9 +9,9 @@ final class ProgressionTests: XCTestCase {
         return ContentTests.content
     }
 
-    /// Beginner B, week 1, Full Body A, goblet squat: 2 x 10-12 at RPE 6.
+    /// Beginner B (retired), week 1, Full Body A, goblet squat: 2 x 10-12 at RPE 6.
     var goblet: PlannedExercise {
-        PlannedExercise(slot: content.program("beginner-12wk-option-b")!.weeks[0].workouts[0].slots[0])
+        PlannedExercise(slot: RetiredBeginnerFixture.gobletSlot)
     }
 
     func h(_ w: Double, _ reps: [Int], rpe: Double? = nil, sets: Int = 2) -> ExerciseHistory {
@@ -111,7 +111,7 @@ final class ProgressionTests: XCTestCase {
     }
 
     func testSessionVersions() throws {
-        let wo = content.program("beginner-12wk-option-b")!.weeks[4].workouts[0]
+        let wo = RetiredBeginnerFixture.week5FullBodyA
         let lib = content.library
         let std = SessionBuilder.build(wo, version: .standard, library: lib)
         XCTAssertEqual(std.count, wo.slots.count)

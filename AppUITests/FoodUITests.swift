@@ -24,10 +24,10 @@ final class FoodUITests: XCTestCase {
         accept.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
         let name = app.textFields["nameField"]
         var taps = 0
-        while !name.waitForExistence(timeout: 3) && taps < 6 { tapNext(); taps += 1 }   // Health, Privacy, Lock
+        while !name.waitForExistence(timeout: 3) && taps < 6 { tapNext(); taps += 1 }   // Health, Goals, Equipment, Days
         XCTAssertTrue(name.exists, "the profile step should appear")
         name.tap(); name.typeText("Sam")
-        for _ in 0..<9 { tapNext() }                            // Profile ... Review -> Start my plan
+        for _ in 0..<2 { tapNext() }                            // Profile, Review -> Start my plan
         XCTAssertTrue(app.buttons["nextSession"].waitForExistence(timeout: 10))
     }
 

@@ -18,9 +18,9 @@ final class ContentTests: XCTestCase {
     var content: BundledContent { Self.content }
 
     func testAllProgramsDecode() {
-        XCTAssertEqual(content.programs.count, 17)
+        XCTAssertEqual(content.programs.count, 13)
         let slots = content.programs.flatMap { $0.weeks.flatMap { $0.workouts.flatMap(\.slots) } }
-        XCTAssertEqual(slots.count, 4588)
+        XCTAssertEqual(slots.count, 3412)
         XCTAssertFalse(slots.contains { if case .unknown = $0.reps.scheme { return true } else { return false } })
     }
 
@@ -33,7 +33,7 @@ final class ContentTests: XCTestCase {
     }
 
     func testProgramShapes() throws {
-        let b = try XCTUnwrap(content.program("beginner-12wk-option-b"))
+        let b = try XCTUnwrap(content.program("ss-strength-foundations"))
         XCTAssertEqual(b.sessionsPerWeek, 3...3)
         XCTAssertEqual(b.weeks.first?.workouts.map(\.name), ["Full Body A", "Full Body B", "Full Body C"])
         let twelve = try XCTUnwrap(content.program("rw-12-week"))
@@ -62,6 +62,17 @@ final class ContentTests: XCTestCase {
         XCTAssertEqual(grow.weeks[3].lowFatigueOptional, true)
         XCTAssertEqual(grow.weeks[0].workouts[0].slots.first?.exerciseId, "bench_press")
         XCTAssertEqual(grow.weeks[0].workouts[0].slots.first?.isMainLift, true)
+    }
+
+    func testRetiredProgramsMoveToCurrentOnes() throws {
+        XCTAssertEqual(RetiredPrograms.replacement(for: "beginner-12wk-option-a", in: content)?.id, "ss-strength-foundations")
+        XCTAssertEqual(RetiredPrograms.replacement(for: "beginner-12wk-option-b", in: content)?.id, "ss-strength-foundations")
+        XCTAssertEqual(RetiredPrograms.replacement(for: "beginner-12wk-option-c", in: content)?.id, "ss-build-and-grow")
+        XCTAssertEqual(RetiredPrograms.replacement(for: "beginner-12wk-option-d", in: content)?.id, "ss-build-and-grow")
+        // Current programs and ones the person built are left alone.
+        XCTAssertNil(RetiredPrograms.replacement(for: "ss-strength-foundations", in: content))
+        XCTAssertNil(RetiredPrograms.replacement(for: "mine-123", in: content))
+        for id in RetiredPrograms.replacements.values { XCTAssertNotNil(content.program(id), id) }
     }
 
     func testRightShoulderProgram() throws {
@@ -140,8 +151,9 @@ final class ContentTests: XCTestCase {
         XCTAssertEqual(squat.pct1RM?.lift, "squat")
         XCTAssertEqual(squat.effort?.display, "RPE 7")
         XCTAssertEqual(squat.rest?.display, "3-4 min")
-        let b = try XCTUnwrap(content.program("beginner-12wk-option-b"))
-        XCTAssertEqual(b.weeks[0].workouts[1].slots[3].reps.display, "8-10 each side")
+        let foundations = try XCTUnwrap(content.program("ss-strength-foundations"))
+        XCTAssertEqual(foundations.weeks[0].workouts[2].slots[0].reps.display, "8-10 each side")
+        XCTAssertNil(content.program("beginner-12wk-option-b"))   // retired Dec 2026
     }
 
     func testEquipmentProfilesAndCheckInDefaults() {

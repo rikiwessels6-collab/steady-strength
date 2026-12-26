@@ -58,7 +58,7 @@ targets:
           UIImageName: LaunchLogo
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIApplicationSupportsIndirectInputEvents: true
-        NSCameraUsageDescription: Steady Strength uses the camera to scan food barcodes and read nutrition labels (on your phone, the photo is not kept) and, if you choose, to photograph your plate or take progress photos that stay in the app.
+        NSCameraUsageDescription: Steady Strength uses the camera to scan food barcodes and read nutrition labels (on your phone, the photo is not kept) and, if you choose, to take progress photos that stay in the app.
         NSHealthUpdateUsageDescription: If you switch it on in Settings, Steady Strength saves each finished workout to Apple Health as strength training (start and end time). Nothing else is written.
         NSHealthShareUsageDescription: Steady Strength reads your steps, workouts, active energy, sleep and body weight from Apple Health to fill in your weekly check-in and show your week. Nothing is shared.
         NSFaceIDUsageDescription: Steady Strength uses Face ID to keep your health and training data private on this iPhone.
@@ -66,8 +66,6 @@ targets:
         NSSupportsLiveActivities: true
         HideUnreviewedContent: false
         NutritionCatalogueURL: $(NUTRITION_CATALOGUE_URL)
-        PlateRelayURL: $(PLATE_RELAY_URL)
-        PlateRelayToken: $(PLATE_RELAY_TOKEN)
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: au.com.rwfitness.steadystrength
