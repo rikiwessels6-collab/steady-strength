@@ -8,7 +8,7 @@ import SteadyCore
 @Observable
 @MainActor
 final class OnboardingDraft {
-    /// One short path for everyone. Lock, check-in, food targets, program and Apple Health all start from
+    /// One short path for everyone. Lock, check-in, program and Apple Health all start from
     /// sensible defaults and can be changed later in Settings and Progress.
     enum Step: Int, CaseIterable {
         case welcome, health, goals, equipment, schedule, profile, review
@@ -48,7 +48,7 @@ final class OnboardingDraft {
 
     // health + privacy
     var acceptedDisclaimer = false
-    var consents: Set<DataType> = [.profile, .training, .nutrition, .checkIns]
+    var consents: Set<DataType> = [.profile, .training, .checkIns]
     // lock
     var lockEnabled = true
     var lockTimeoutSeconds = LockPolicy.defaultTimeoutSeconds

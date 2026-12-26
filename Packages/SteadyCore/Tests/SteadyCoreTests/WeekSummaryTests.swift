@@ -24,34 +24,25 @@ final class WeekSummaryTests: XCTestCase {
         XCTAssertEqual(WeekSummary.headline(f), "2 sessions this week")
     }
 
-    func testNotesCoverTrainingFoodAndWeight() {
+    func testNotesCoverTrainingAndWeight() {
         var f = WeekFacts()
         f.plannedSessions = 4; f.sessions = 3
         f.records = ["Bench press"]
         f.cardioMinutes = 45; f.cardioSessions = 2
-        f.foodDays = 5; f.avgProtein = 140; f.proteinTarget = 150; f.daysProteinHit = 3
-        f.avgKcal = 2200; f.kcalTarget = 2000
         f.goal = .fatLoss
         f.weightThisWeek = 79.4; f.weightPrevious = 79.9
         let notes = WeekSummary.notes(f)
         XCTAssertTrue(notes.contains { $0.contains("3 of 4") })
         XCTAssertTrue(notes.contains("New best on Bench press."))
         XCTAssertTrue(notes.contains("Cardio: 45 min across 2 sessions."))
-        XCTAssertTrue(notes.contains { $0.contains("Protein averaged 140") && $0.contains("on target for 3 of 5") })
-        XCTAssertTrue(notes.contains { $0.contains("200 over") })
+        XCTAssertFalse(notes.contains { $0.localizedCaseInsensitiveContains("protein") || $0.localizedCaseInsensitiveContains("calories") })
         XCTAssertTrue(notes.contains { $0.contains("down 0.5 kg") && $0.contains("aiming for") })
-    }
-
-    func testLowProteinSuggestsAGap() {
-        var f = WeekFacts()
-        f.foodDays = 6; f.avgProtein = 90; f.proteinTarget = 150
-        XCTAssertTrue(WeekSummary.notes(f).contains { $0.contains("easiest gap") })
     }
 
     func testEmptyWeekIsGentle() {
         let notes = WeekSummary.notes(WeekFacts())
         XCTAssertTrue(notes.contains { $0.contains("No sessions logged") })
-        XCTAssertTrue(notes.contains("No food logged this week."))
+        XCTAssertFalse(notes.contains { $0.localizedCaseInsensitiveContains("food") })
         XCTAssertFalse(notes.isEmpty)
     }
 }

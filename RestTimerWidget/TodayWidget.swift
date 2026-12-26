@@ -27,14 +27,14 @@ struct SnapshotProvider: TimelineProvider {
     }
 }
 
-/// Home screen: next session, calories left, water and sleep. Lock screen: calories left or the next session.
+/// Home screen: next session, water and sleep. Lock screen: the next session.
 struct TodayWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "SteadyToday", provider: SnapshotProvider()) { entry in
             TodayWidgetView(entry: entry)
         }
         .configurationDisplayName("Steady Strength today")
-        .description("Your next session, calories left, water and sleep.")
+        .description("Your next session, water and sleep.")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular, .accessoryInline])
     }
 }
@@ -54,7 +54,7 @@ struct TodayWidgetView: View {
                 switch family {
                 case .accessoryCircular: circular(s)
                 case .accessoryRectangular: rectangular(s)
-                case .accessoryInline: Text(kcalLeftText(s)).privacySensitive()
+                case .accessoryInline: Text(s.nextSession.map { "Next: \($0)" } ?? "Rest day")
                 case .systemMedium: medium(s)
                 default: small(s)
                 }
@@ -69,11 +69,6 @@ struct TodayWidgetView: View {
         .widgetURL(URL(string: "steadystrength://today"))
     }
 
-    private func kcalLeft(_ s: WidgetSnapshot) -> Int { stale ? s.kcalTarget : s.kcalTarget - s.kcalEaten }
-    private func kcalLeftText(_ s: WidgetSnapshot) -> String {
-        let left = kcalLeft(s)
-        return left >= 0 ? "\(left.formatted()) kcal left" : "\((-left).formatted()) kcal over"
-    }
     private func share(_ value: Int, _ target: Int) -> Double { target > 0 ? min(1, max(0, Double(value) / Double(target))) : 0 }
 
     private func small(_ s: WidgetSnapshot) -> some View {
@@ -81,9 +76,14 @@ struct TodayWidgetView: View {
             Text("NEXT").font(.caption2.weight(.bold)).foregroundStyle(Tide.coral)
             Text(s.nextSession ?? "Rest day").font(.headline).foregroundStyle(Tide.ink).lineLimit(2).minimumScaleFactor(0.8)
             Spacer(minLength: 0)
-            Gauge(value: stale ? 0 : share(s.kcalEaten, s.kcalTarget)) { EmptyView() }
-                .gaugeStyle(.accessoryLinearCapacity).tint(Tide.aqua)
-            Text(kcalLeftText(s)).font(.caption.monospacedDigit()).foregroundStyle(Tide.muted).privacySensitive()
+            if let m = s.sessionMinutes, s.nextSession != nil {
+                Text("About \(m) min").font(.caption.monospacedDigit()).foregroundStyle(Tide.muted)
+            }
+            if s.streakWeeks >= 2 {
+                Label("\(s.streakWeeks) weeks in a row", systemImage: "flame.fill").font(.caption2).foregroundStyle(Tide.coral)
+            } else if let w = s.weekLabel {
+                Text(w).font(.caption2).foregroundStyle(Tide.muted)
+            }
         }
     }
 
@@ -100,8 +100,9 @@ struct TodayWidgetView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             VStack(alignment: .leading, spacing: 8) {
-                row("Food", kcalLeftText(s), stale ? 0 : share(s.kcalEaten, s.kcalTarget))
-                row("Protein", "\(stale ? 0 : s.proteinEaten) / \(s.proteinTarget) g", stale ? 0 : share(s.proteinEaten, s.proteinTarget))
+                if let m = s.sessionMinutes, s.nextSession != nil {
+                    Label("About \(m) min", systemImage: "timer").font(.caption2).foregroundStyle(Tide.muted)
+                }
                 if s.showWater != false {
                     row("Water", String(format: "%.1f / %.1f L", stale ? 0 : Double(s.waterMl) / 1000, Double(s.waterGoalMl) / 1000),
                         stale ? 0 : share(s.waterMl, s.waterGoalMl))
@@ -127,18 +128,20 @@ struct TodayWidgetView: View {
     }
 
     private func circular(_ s: WidgetSnapshot) -> some View {
-        Gauge(value: stale ? 0 : share(s.kcalEaten, s.kcalTarget)) {
-            Image(systemName: "fork.knife")
-        } currentValueLabel: {
-            Text("\(max(0, kcalLeft(s)))").privacySensitive()
+        ZStack {
+            AccessoryWidgetBackground()
+            VStack(spacing: 1) {
+                Image(systemName: "dumbbell.fill")
+                Text(s.streakWeeks >= 2 ? "\(s.streakWeeks) wk" : (s.nextSession == nil ? "Rest" : "Next"))
+                    .font(.caption2.weight(.semibold))
+            }
         }
-        .gaugeStyle(.accessoryCircularCapacity)
     }
 
     private func rectangular(_ s: WidgetSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(s.nextSession.map { "Next: \($0)" } ?? "Rest day").font(.headline).lineLimit(1)
-            Text(kcalLeftText(s)).font(.caption).privacySensitive()
+            if let w = s.weekLabel { Text(w).font(.caption) }
             if let h = s.sleepHours, !stale { Text(String(format: "Slept %.1f h", h)).font(.caption).privacySensitive() }
         }
     }

@@ -1,5 +1,4 @@
 import Foundation
-import SwiftData
 import UserNotifications
 import SteadyCore
 
@@ -35,52 +34,17 @@ enum ReminderService {
     }
 }
 
-/// "Log lunch?" nudges. One-off notifications for the coming week, rebuilt whenever the app opens or food
-/// is logged, so a meal already logged today is never nagged about.
+/// Meal reminders were removed with food logging (Dec 2026). Anyone who had them on may still have the
+/// week ahead scheduled, so this clears every pending or delivered meal nudge. The saved times stay in
+/// AppSettings (and backups) untouched.
 enum MealReminderService {
-    @MainActor
-    static func refresh(_ context: ModelContext) async {
+    static func clearAll() async {
         let center = UNUserNotificationCenter.current()
-        let settings = try? context.fetch(FetchDescriptor<AppSettings>()).first
-        var times: [MealSlot: Int] = [:]
-        for (key, minutes) in settings?.mealReminderMinutes ?? [:] {
-            if let meal = MealSlot(rawValue: key) { times[meal] = minutes }
-        }
-        let (start, end) = Calendar.current.dayRange(.now)
-        let today = (try? context.fetch(FetchDescriptor<FoodEntry>(predicate: #Predicate { $0.eatenAt >= start && $0.eatenAt < end }))) ?? []
-        let logged = Set(today.map(\.meal))
-        // No "did you log it?" nudges while food tracking is switched off; the chosen times are kept for later.
-        let foodOn = settings?.showFoodTracking ?? true
-        let plan = times.isEmpty || !foodOn ? [] : MealReminders.plan(times: times, loggedToday: logged)
-
         let pending = await center.pendingNotificationRequests()
         center.removePendingNotificationRequests(withIdentifiers: pending.map(\.identifier).filter { $0.hasPrefix(MealReminders.idPrefix) })
-        // Clear a nudge still sitting on the lock screen once that meal is logged.
         let delivered = await center.deliveredNotifications()
-        center.removeDeliveredNotifications(withIdentifiers: delivered.map(\.request.identifier).filter {
-            guard let meal = MealReminders.meal(fromId: $0) else { return false }
-            return logged.contains(meal)
-        })
-        guard !plan.isEmpty else { return }
-        let status = await center.notificationSettings().authorizationStatus
-        guard status == .authorized || status == .provisional || status == .ephemeral else { return }
-        for p in plan {
-            let content = UNMutableNotificationContent()
-            content.title = p.title
-            content.body = p.body
-            content.sound = .default
-            let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: p.date)
-            let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
-            try? await center.add(UNNotificationRequest(identifier: p.id, content: content, trigger: trigger))
-        }
+        center.removeDeliveredNotifications(withIdentifiers: delivered.map(\.request.identifier).filter { $0.hasPrefix(MealReminders.idPrefix) })
     }
-}
-
-/// Where a tapped notification should take you. Tapping a meal nudge opens Food with Add for that meal.
-@Observable
-final class NotificationRouter {
-    static let shared = NotificationRouter()
-    var openMeal: MealSlot?
 }
 
 final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
@@ -88,17 +52,12 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
-        let meal = MealReminders.meal(fromId: response.notification.request.identifier)
-        DispatchQueue.main.async {
-            if let meal { NotificationRouter.shared.openMeal = meal }
-            completionHandler()
-        }
+        completionHandler()
     }
 
-    /// Meal nudges still show while the app is open; other alerts (like the rest timer) stay quiet as before.
+    /// Alerts (like the rest timer) stay quiet while the app is open.
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
-        let isMeal = notification.request.identifier.hasPrefix(MealReminders.idPrefix)
-        completionHandler(isMeal ? [.banner, .list, .sound] : [])
+        completionHandler([])
     }
 }

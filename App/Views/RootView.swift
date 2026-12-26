@@ -89,7 +89,7 @@ struct RootView: View {
         guard case .ready = content.state, current?.onboardingComplete == true, !Persistence.isUITest else { return }
         SafetyCopies.saveDailyIfDue(context)
         AutoBackup.runIfDue(context)
-        Task { await MealReminderService.refresh(context) }
+        Task { await MealReminderService.clearAll() }
     }
 
     /// The lock only applies once onboarding is finished and it's switched on.

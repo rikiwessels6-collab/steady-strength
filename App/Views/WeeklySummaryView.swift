@@ -2,38 +2,15 @@ import SwiftUI
 import SwiftData
 import SteadyCore
 
-/// The week in one page: training, food, weight, and a few plain observations.
+/// The week in one page: training, weight, and a few plain observations.
 struct WeeklySummaryView: View {
     @Environment(ContentStore.self) private var store
     @Query private var logs: [WorkoutLog]
-    @Query private var foods: [FoodEntry]
     @Query(sort: \CheckInEntry.date) private var checkIns: [CheckInEntry]
-    @Query private var nutrition: [NutritionPlan]
     @Query private var plans: [TrainingPlan]
     @Query private var profiles: [UserProfile]
     @Query private var cardio: [CardioSession]
-    @Environment(\.modelContext) private var context
     @State private var weeksBack = 0
-
-    /// A calorie suggestion from the last four weeks of weigh-ins and two weeks of food logs.
-    private func advice() -> CalorieAdvice? {
-        guard let p = profiles.first, let n = nutrition.first else { return nil }
-        let now = Date.now
-        let points = checkIns.compactMap { e in e.weightKg.map { WeightPoint(date: e.date, kg: $0) } }
-        let recent = points.filter { $0.date >= now.addingTimeInterval(-28 * 86_400) }.sorted { $0.date < $1.date }
-        let span = (recent.last?.date.timeIntervalSince(recent.first?.date ?? now) ?? 0) / 86_400
-        let cal = Calendar.current
-        let since = now.addingTimeInterval(-14 * 86_400)
-        let byDay = Dictionary(grouping: foods.filter { $0.eatenAt >= since && $0.eatenAt <= now }) { cal.startOfDay(for: $0.eatenAt) }
-        let intake: Double? = byDay.isEmpty ? nil
-            : byDay.values.map { $0.reduce(0) { $0 + $1.kcal } }.reduce(0, +) / Double(byDay.count)
-        let lastChange = [n.lastCoachAdjustAt, p.goalChangedAt].compactMap { $0 }.max()
-        return CalorieCoach.advise(goal: p.goal, currentCalories: n.calories, floor: Int(Nutrition.safeFloor(p.sex)),
-                                   bodyWeightKg: recent.last?.kg ?? p.weightKg,
-                                   weeklyChangeKg: WeightTrend.weeklyChange(points, now: now), spanDays: span,
-                                   loggedDays: byDay.count, averageIntake: intake, easingIn: n.startAtMaintenance,
-                                   daysSinceLastChange: lastChange.map { now.timeIntervalSince($0) / 86_400 })
-    }
 
     private var range: (start: Date, end: Date) { VolumeReport.weekRange(containing: .now, weeksBack: weeksBack) }
 
@@ -69,22 +46,6 @@ struct WeeklySummaryView: View {
             if better, let name = library[id]?.name { names.append(name) }
         }
         f.records = Array(names.sorted().prefix(5))
-
-        // Food
-        let weekFood = foods.filter { $0.eatenAt >= start && $0.eatenAt < end }
-        let byDay = Dictionary(grouping: weekFood) { cal.startOfDay(for: $0.eatenAt) }
-        f.foodDays = byDay.count
-        if let n = nutrition.first {
-            f.kcalTarget = n.calories
-            f.proteinTarget = n.protein
-            f.daysProteinHit = byDay.values.filter { day in
-                day.reduce(0) { $0 + $1.protein } >= Double(n.protein) * WeekSummary.proteinHitShare
-            }.count
-        }
-        if !byDay.isEmpty {
-            f.avgKcal = byDay.values.map { $0.reduce(0) { $0 + $1.kcal } }.reduce(0, +) / Double(byDay.count)
-            f.avgProtein = byDay.values.map { $0.reduce(0) { $0 + $1.protein } }.reduce(0, +) / Double(byDay.count)
-        }
 
         // Weight, from check-ins
         func average(_ from: Date, _ to: Date) -> Double? {
@@ -124,26 +85,8 @@ struct WeeklySummaryView: View {
                     stat("Volume lifted", f.volumeKg > 0 ? "\(Int(f.volumeKg.rounded()).formatted()) kg" : "-")
                     if f.cardioSessions > 0 { stat("Cardio", "\(f.cardioMinutes) min") }
                 }
-                Section("Food") {
-                    stat("Days logged", "\(f.foodDays) of 7")
-                    stat("Average calories", f.avgKcal.map { "\(Int($0.rounded()))" + (f.kcalTarget.map { " / \($0)" } ?? "") } ?? "-")
-                    stat("Average protein", f.avgProtein.map { "\(Int($0.rounded())) g" + (f.proteinTarget.map { " / \($0) g" } ?? "") } ?? "-")
-                    if let w = f.weightThisWeek { stat("Average weight", String(format: "%.1f kg", w)) }
-                }
-                if weeksBack == 0, let a = advice() {
-                    Section {
-                        Text(a.message).font(.callout)
-                        if a.kind == .adjust, let p = profiles.first, let n = nutrition.first {
-                            Button("Change my target to \(a.newCalories.formatted()) kcal") {
-                                GoalSwitch.applyCalories(a.newCalories, profile: p, nutrition: n)
-                                try? context.save()
-                            }
-                            .fontWeight(.semibold)
-                            .accessibilityIdentifier("applyCalories")
-                        }
-                    } header: { Text("Calorie target") } footer: {
-                        Text("A suggestion from your weight trend and food logs, never applied without your tap. Your protein target stays the same.")
-                    }
+                if let w = f.weightThisWeek {
+                    Section("Weight") { stat("Average weight", String(format: "%.1f kg", w)) }
                 }
                 Section {
                     ForEach(WeekSummary.notes(f), id: \.self) { Text($0).font(.callout) }

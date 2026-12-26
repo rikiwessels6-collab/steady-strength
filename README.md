@@ -1,6 +1,6 @@
 # Steady Strength
 
-A private iOS app for strength training, food and weekly check-ins, built around
+A private iOS app for strength training and weekly check-ins, built around
 RW Fitness programs. One app, installed on each person's own iPhone; all health
 data stays on that phone.
 

@@ -230,7 +230,7 @@ enum DataType: String, CaseIterable, Identifiable {
 
     var detail: String {
         switch self {
-        case .profile: return "Age, sex, height, weight and goals, used to set your plan and targets."
+        case .profile: return "Age, sex, height, weight and goals, used to set your plan."
         case .training: return "Sets, reps and weights, used to progress your program."
         case .nutrition: return "What you eat and your targets. Barcode lookups send only the barcode to Open Food Facts."
         case .checkIns: return "Weekly check-ins and optional daily notes. Private to this phone."
@@ -238,6 +238,10 @@ enum DataType: String, CaseIterable, Identifiable {
         case .appleHealth: return "Reads your steps, workouts, sleep and body weight to fill in check-ins. Saves your finished workouts to Health only if you switch that on. Turn it on in Settings > Apple Health."
         }
     }
+
+    /// The kinds listed in Settings. Food logging was removed (Dec 2026); `nutrition` stays only so older
+    /// consents and backups still read.
+    static var shown: [DataType] { allCases.filter { $0 != .nutrition } }
 
     /// The app can't work without these two.
     var required: Bool { self == .profile || self == .training }

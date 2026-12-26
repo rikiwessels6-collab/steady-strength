@@ -18,6 +18,6 @@
 2. Workout logging, progressive overload, supersets, rest timer, swaps and session versions in a workout, video sheet and "Add my video".
 3. Scheduling: rotation, missed sessions, days off, calendar sync.
 4. Apple Health, steps, runs, Strava.
-5. Nutrition: barcode scanner, food log, adaptive targets, macro timing.
+5. Nutrition: barcode scanner, food log, adaptive targets, macro timing. (Built, then removed from the app in Dec 2026: Steady Strength is workouts only. Logged food is kept in the store and in backups.)
 6. Weekly check-in, measurements, photos, weight trend, summaries, notifications.
 7. Polish, accessibility pass, App Store / TestFlight readiness.

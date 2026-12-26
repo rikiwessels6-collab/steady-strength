@@ -90,10 +90,10 @@ struct WelcomeStep: View {
                     .accessibilityHidden(true)
                 Text("Steady Strength")
                     .font(.largeTitle.bold())
-                Text("Strength training that adapts to your week, your energy and your gym, with food and weekly check-ins in one place.")
+                Text("Strength training that adapts to your week, your energy and your gym, with weekly check-ins in one place.")
                     .font(.title3)
                     .foregroundStyle(.secondary)
-                Text("A few quick questions: your goal, where you train, your days and a little about you. Apple Health, reminders and food targets can be changed later in Settings.")
+                Text("A few quick questions: your goal, where you train, your days and a little about you. Apple Health and reminders can be changed later in Settings.")
                     .font(.subheadline).foregroundStyle(.secondary)
                 VStack(alignment: .leading, spacing: 12) {
                     Label("Programs that progress your weights for you", systemImage: "chart.line.uptrend.xyaxis")
@@ -116,8 +116,8 @@ struct HealthStep: View {
         Form {
             Group { // themed rows
                 Section {
-                    Text("Check with your doctor before starting a new exercise or nutrition program, especially if you have a medical condition, an injury, are pregnant, or haven't exercised for a while.")
-                    Text("Steady Strength gives general training and nutrition guidance. It isn't medical advice and doesn't diagnose anything.")
+                    Text("Check with your doctor before starting a new exercise program, especially if you have a medical condition, an injury, are pregnant, or haven't exercised for a while.")
+                    Text("Steady Strength gives general training guidance. It isn't medical advice and doesn't diagnose anything.")
                 }
                 Section("Stop and get checked if you have") {
                     Text("Chest pain, fainting or severe dizziness, unusual breathlessness, palpitations, sharp or lasting joint pain, pelvic heaviness or leaking, or unusually heavy bleeding.")
@@ -168,7 +168,7 @@ struct ProfileStep: View {
                         Toggle("I'm perimenopausal or menopausal", isOn: $draft.perimenopause)
                             .onChange(of: draft.perimenopause) { _, on in if on { draft.applyPerimenopauseDefaults() } }
                     } footer: {
-                        Text("Optional. Turns on defaults suited to this stage: heavier strength work, higher protein, a trend line for weight, and private daily check-ins for energy, sleep and symptoms. You can change any of them.")
+                        Text("Optional. Turns on defaults suited to this stage: heavier strength work, a trend line for weight, and private daily check-ins for energy, sleep and symptoms. You can change any of them.")
                     }
                 }
             }
@@ -278,7 +278,6 @@ struct ReviewStep: View {
     @Bindable var draft: OnboardingDraft
     let content: BundledContent
     var body: some View {
-        let t = draft.targets()
         let program = draft.programId.flatMap { content.program($0) }
         Form {
             Group { // themed rows
@@ -292,10 +291,6 @@ struct ReviewStep: View {
                     ForEach(draft.commitments) { c in
                         LabeledContent(c.name, value: weekdayNames[c.weekday - 1])
                     }
-                }
-                Section("Food") {
-                    LabeledContent("Calories", value: "\(t.calories) kcal")
-                    LabeledContent("Protein", value: "\(t.protein) g")
                 }
                 Section("Check-in") {
                     LabeledContent("Day", value: weekdayNames[draft.checkInWeekday - 1])

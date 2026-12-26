@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 import SteadyCore
 
-/// Changing your goal. Your history is kept; calorie and macro targets are worked out again for the new goal.
+/// Changing your goal. Your history is kept. The stored (no longer shown) food targets follow the new goal.
 enum GoalSwitch {
     static let easeInDays = 14
 
@@ -81,17 +81,7 @@ struct GoalChangeView: View {
     @Environment(\.dismiss) private var dismiss
     @Query private var profiles: [UserProfile]
     @Query private var nutrition: [NutritionPlan]
-    @Query(sort: \CheckInEntry.date, order: .reverse) private var checkIns: [CheckInEntry]
     @State private var chosen: Goal?
-    @State private var easeIn = true
-    @State private var useCheckInWeight = true
-
-    /// The latest check-in weight, if it differs from the weight on your profile.
-    private func newerWeight(_ p: UserProfile) -> CheckInEntry? {
-        guard let e = checkIns.first(where: { $0.weightKg != nil }), let w = e.weightKg,
-              (30...300).contains(w), abs(w - p.weightKg) >= 0.1 else { return nil }
-        return e
-    }
 
     var body: some View {
         NavigationStack {
@@ -120,44 +110,6 @@ struct GoalChangeView: View {
                             Text("You can change this any time. Your history is kept.")
                         }
                     }
-                    if goal != p.goal, let n = nutrition.first {
-                        let entry = newerWeight(p)
-                        let weight = (useCheckInWeight ? entry?.weightKg : nil)
-                        let easing = easeIn && GoalSwitch.canEaseIn(goal)
-                        let goalTargets = GoalSwitch.targets(for: goal, profile: p, nutrition: n, weightKg: weight)
-                        let now = easing ? GoalSwitch.targets(for: .maintain, profile: p, nutrition: n, weightKg: weight) : goalTargets
-                        if let entry, let w = entry.weightKg {
-                            Section {
-                                Toggle("Use my latest check-in weight", isOn: $useCheckInWeight)
-                            } footer: {
-                                Text("Your profile says \(NumberText.format(p.weightKg)) kg. Your check-in on \(entry.date.formatted(date: .abbreviated, time: .omitted)) says \(NumberText.format(w)) kg. Targets are worked out from the weight you choose.")
-                            }
-                        }
-                        if GoalSwitch.canEaseIn(goal) {
-                            Section {
-                                Toggle("Ease in: two weeks at maintenance first", isOn: $easeIn)
-                                    .accessibilityIdentifier("easeIn")
-                            } footer: {
-                                Text("Starts at your maintenance calories for two weeks, then steps up to the \(goal.label.lowercased()) targets automatically. Switch it off to start the new targets today.")
-                            }
-                        }
-                        Section {
-                            compare("Calories", old: n.calories, new: now.calories, unit: "kcal")
-                            compare("Protein", old: n.protein, new: now.protein, unit: "g")
-                            compare("Carbs", old: n.carbs, new: now.carbs, unit: "g")
-                            compare("Fat", old: n.fat, new: now.fat, unit: "g")
-                            if easing {
-                                Text("After two weeks: \(goalTargets.calories.formatted()) kcal a day.")
-                                    .font(.footnote).foregroundStyle(.secondary)
-                            }
-                            if goalTargets.warnings.contains(where: { if case .raisedToFloor = $0 { return true } else { return false } }) {
-                                Text("Your target was raised to the lowest daily amount this app sets (\(Int(Nutrition.safeFloor(p.sex))) kcal).")
-                                    .font(.footnote).foregroundStyle(Color.gold)
-                            }
-                        } header: { Text(easing ? "Your daily targets from today" : "Your new daily targets") } footer: {
-                            Text("These come from your weight, height, age and activity level. They are a starting point; adjust them from your check-ins.")
-                        }
-                    }
                     if let content = store.content {
                         let fits = GoalSwitch.programs(for: goal, in: content.catalogue(showDraft: AppConfig.showDraft))
                         if !fits.isEmpty {
@@ -171,8 +123,8 @@ struct GoalChangeView: View {
                     if goal != p.goal {
                         Section {
                             Button("Save my goal") {
-                                GoalSwitch.apply(goal, profile: p, nutrition: nutrition.first, easeIn: easeIn,
-                                                 weightKg: useCheckInWeight ? newerWeight(p)?.weightKg : nil)
+                                // Food targets are no longer shown, but the stored plan still follows the goal.
+                                GoalSwitch.apply(goal, profile: p, nutrition: nutrition.first)
                                 try? context.save()
                                 dismiss()
                             }
@@ -188,15 +140,5 @@ struct GoalChangeView: View {
                 ProgressView()
             }
         }
-    }
-
-    private func compare(_ label: String, old: Int, new: Int, unit: String) -> some View {
-        HStack {
-            Text(label)
-            Spacer()
-            Text("\(old.formatted()) → \(new.formatted()) \(unit)")
-                .monospacedDigit().foregroundStyle(old == new ? Color.secondary : Color.gold)
-        }
-        .accessibilityElement(children: .combine)
     }
 }
