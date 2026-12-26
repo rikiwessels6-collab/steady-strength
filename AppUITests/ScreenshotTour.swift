@@ -72,5 +72,26 @@ final class ScreenshotTour: XCTestCase {
         app.tabBars.buttons["Progress"].firstMatch.tap(); sleep(1); shot(app, "progress")
         app.tabBars.buttons["Today"].firstMatch.tap(); sleep(1); shot(app, "today-after-workout")
         app.tabBars.buttons["Settings"].firstMatch.tap(); sleep(1); shot(app, "settings")
+
+        // Colour themes: pick Daylight and Forest, look at Today in each, then go back to Tide.
+        func pickTheme(_ id: String) -> Bool {
+            let swatch = app.descendants(matching: .any)["theme-\(id)"].firstMatch
+            var tries = 0
+            while !(swatch.exists && swatch.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }
+            guard swatch.exists && swatch.isHittable else { return false }
+            swatch.tap(); sleep(1)
+            return true
+        }
+        if pickTheme("daylight") {
+            shot(app, "settings-daylight")
+            app.tabBars.buttons["Today"].firstMatch.tap(); sleep(1); shot(app, "today-daylight")
+            app.tabBars.buttons["Train"].firstMatch.tap(); sleep(1); shot(app, "train-daylight")
+            app.tabBars.buttons["Settings"].firstMatch.tap(); sleep(1)
+        }
+        if pickTheme("forest") {
+            app.tabBars.buttons["Today"].firstMatch.tap(); sleep(1); shot(app, "today-forest")
+            app.tabBars.buttons["Settings"].firstMatch.tap(); sleep(1)
+        }
+        _ = pickTheme("tide")
     }
 }

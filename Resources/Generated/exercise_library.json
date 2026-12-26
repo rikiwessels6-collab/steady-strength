@@ -168,7 +168,8 @@
     "ss-build-and-grow",
     "ss-full-body-hypertrophy-2day",
     "ss-lower-body-focus",
-    "ss-muscle-builder-pro"
+    "ss-muscle-builder-pro",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -850,7 +851,8 @@
     "ss-lower-body-focus",
     "ss-muscle-builder-pro",
     "ss-strength-foundations",
-    "ss-strong-for-life"
+    "ss-strong-for-life",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -1598,7 +1600,8 @@
     "rw-full-body-3day-8wk",
     "rw-intermediate-18wk",
     "ss-muscle-builder-pro",
-    "ss-strength-foundations"
+    "ss-strength-foundations",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -2963,7 +2966,8 @@
     "ss-build-and-grow",
     "ss-full-body-hypertrophy-2day",
     "ss-lower-body-focus",
-    "ss-muscle-builder-pro"
+    "ss-muscle-builder-pro",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -4083,7 +4087,8 @@
     "ss-full-body-hypertrophy-2day",
     "ss-lower-body-focus",
     "ss-muscle-builder-pro",
-    "ss-strong-for-life"
+    "ss-strong-for-life",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -4634,7 +4639,8 @@
     "ss-lower-body-focus",
     "ss-muscle-builder-pro",
     "ss-strength-foundations",
-    "ss-strong-for-life"
+    "ss-strong-for-life",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -6141,7 +6147,8 @@
     "rw-upper-lower-4day-8wk",
     "ss-build-and-grow",
     "ss-full-body-hypertrophy-2day",
-    "ss-muscle-builder-pro"
+    "ss-muscle-builder-pro",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -7131,7 +7138,8 @@
     "ss-build-and-grow",
     "ss-lower-body-focus",
     "ss-muscle-builder-pro",
-    "ss-strong-for-life"
+    "ss-strong-for-life",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -7903,7 +7911,8 @@
     "ss-full-body-hypertrophy-2day",
     "ss-lower-body-focus",
     "ss-muscle-builder-pro",
-    "ss-strength-foundations"
+    "ss-strength-foundations",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -10002,7 +10011,8 @@
     "ss-lower-body-focus",
     "ss-muscle-builder-pro",
     "ss-strength-foundations",
-    "ss-strong-for-life"
+    "ss-strong-for-life",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -10126,7 +10136,8 @@
     "ss-full-body-hypertrophy-2day",
     "ss-lower-body-focus",
     "ss-muscle-builder-pro",
-    "ss-strength-foundations"
+    "ss-strength-foundations",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -11466,7 +11477,8 @@
     "ss-lower-body-focus",
     "ss-muscle-builder-pro",
     "ss-strength-foundations",
-    "ss-strong-for-life"
+    "ss-strong-for-life",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -15550,7 +15562,8 @@
     "ss-full-body-hypertrophy-2day",
     "ss-lower-body-focus",
     "ss-muscle-builder-pro",
-    "ss-strength-foundations"
+    "ss-strength-foundations",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -15673,7 +15686,8 @@
     "rw-body-part-split-5day-8wk",
     "rw-full-body-3day-8wk",
     "rw-intermediate-18wk",
-    "rw-upper-lower-4day-8wk"
+    "rw-upper-lower-4day-8wk",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -15877,7 +15891,8 @@
     "rw-full-body-3day-8wk",
     "rw-intermediate-18wk",
     "rw-upper-lower-4day-8wk",
-    "ss-right-shoulder-3wk"
+    "ss-right-shoulder-3wk",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -15970,7 +15985,8 @@
     "rw-upper-lower-4day-8wk",
     "ss-build-and-grow",
     "ss-lower-body-focus",
-    "ss-muscle-builder-pro"
+    "ss-muscle-builder-pro",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -16310,7 +16326,8 @@
    ],
    "usedIn": [
     "rw-12-week",
-    "ss-right-shoulder-3wk"
+    "ss-right-shoulder-3wk",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -16806,7 +16823,8 @@
     }
    ],
    "usedIn": [
-    "ss-right-shoulder-3wk"
+    "ss-right-shoulder-3wk",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"
@@ -18780,7 +18798,8 @@
    ],
    "usedIn": [
     "rw-intermediate-18wk",
-    "ss-strong-for-life"
+    "ss-strong-for-life",
+    "ss-stronger-leaner-12wk"
    ],
    "video": {
     "status": "none_approved"

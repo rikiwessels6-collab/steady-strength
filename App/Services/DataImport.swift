@@ -232,10 +232,14 @@ enum DataImport {
             if let x = st.restAlerts { settings.restAlerts = x }
             if let x = st.saveWorkoutsToHealth { settings.saveWorkoutsToHealth = x }
             if let x = st.backupIncludesPhotos { settings.backupIncludesPhotos = x }
+            // An older backup has no choice saved: SettingsUpkeep decides it from the restored entries.
+            settings.showExtraTrackers = st.showExtraTrackers
+            if let x = st.showFoodTracking { settings.showFoodTracking = x }
         }
         if settings.disclaimerAcceptedAt == nil { settings.disclaimerAcceptedAt = .now }
         settings.onboardingComplete = true
         try context.save()
+        SettingsUpkeep.run(context)
         return summary
     }
 

@@ -26,39 +26,42 @@ struct WeeklyVolumeView: View {
         let untrained = rows.filter { $0.direct == 0 && $0.indirect == 0 }
         let focus = weeklyFocus(rows: trained)
         List {
-            Section {
-                Picker("Week", selection: $weeksBack) {
-                    Text("This week").tag(0)
-                    Text("Last week").tag(1)
-                    Text("2 weeks ago").tag(2)
-                    Text("3 weeks ago").tag(3)
-                }
-                .pickerStyle(.segmented)
-                .accessibilityIdentifier("volumeWeek")
-                Text("\(range.start.formatted(.dateTime.day().month(.abbreviated))) to \(range.end.addingTimeInterval(-1).formatted(.dateTime.day().month(.abbreviated))) · \(counts.values.reduce(0, +)) sets logged")
-                    .font(.footnote).foregroundStyle(.secondary)
-            }
-            if trained.isEmpty {
-                Section { Text("No sets logged this week yet.").foregroundStyle(.secondary) }
-            } else {
-                if let focus {
-                    Section("Next week") {
-                        Label(focus, systemImage: "sparkles")
-                            .font(.callout).foregroundStyle(Color.ink)
-                    }
-                }
+            Group { // themed rows
                 Section {
-                    ForEach(trained) { row in MuscleRow(row: row) }
-                } header: { Text("Sets per muscle") } footer: {
-                    Text("Direct sets are the main muscle an exercise works. Indirect is half credit for the helpers, such as triceps on a bench press. Warm-ups are not counted. About 10 to 20 direct sets a week suits many people for building muscle; it is a guide, not a rule. Do not add sets simply to reach a number — consider a small increase only after 2 to 4 consistent weeks if progress has stalled and recovery is good.")
-                }
-            }
-            if !untrained.isEmpty && !trained.isEmpty {
-                Section("Not trained this week") {
-                    Text(untrained.map { VolumeReport.prettyName($0.muscle) }.joined(separator: ", "))
+                    Picker("Week", selection: $weeksBack) {
+                        Text("This week").tag(0)
+                        Text("Last week").tag(1)
+                        Text("2 weeks ago").tag(2)
+                        Text("3 weeks ago").tag(3)
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("volumeWeek")
+                    Text("\(range.start.formatted(.dateTime.day().month(.abbreviated))) to \(range.end.addingTimeInterval(-1).formatted(.dateTime.day().month(.abbreviated))) · \(counts.values.reduce(0, +)) sets logged")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
+                if trained.isEmpty {
+                    Section { Text("No sets logged this week yet.").foregroundStyle(.secondary) }
+                } else {
+                    if let focus {
+                        Section("Next week") {
+                            Label(focus, systemImage: "sparkles")
+                                .font(.callout).foregroundStyle(Color.ink)
+                        }
+                    }
+                    Section {
+                        ForEach(trained) { row in MuscleRow(row: row) }
+                    } header: { Text("Sets per muscle") } footer: {
+                        Text("Direct sets are the main muscle an exercise works. Indirect is half credit for the helpers, such as triceps on a bench press. Warm-ups are not counted. About 10 to 20 direct sets a week suits many people for building muscle; it is a guide, not a rule. Do not add sets simply to reach a number — consider a small increase only after 2 to 4 consistent weeks if progress has stalled and recovery is good.")
+                    }
+                }
+                if !untrained.isEmpty && !trained.isEmpty {
+                    Section("Not trained this week") {
+                        Text(untrained.map { VolumeReport.prettyName($0.muscle) }.joined(separator: ", "))
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
             }
+            .listRowBackground(Color.surface)
         }
         .themedList()
         .navigationTitle("Weekly volume")

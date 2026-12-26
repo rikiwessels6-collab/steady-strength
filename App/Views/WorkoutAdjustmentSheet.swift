@@ -46,35 +46,38 @@ struct WorkoutAdjustmentSheet: View {
                 let plan = WorkoutPlanner.plan(program: program, workout: workout, version: adjustment.version,
                                                content: content, equipment: equipment, chosenSwaps: adjustment.swaps, week: week.number)
                 Form {
-                    switch focus {
-                    case .shorter:
-                        Picker("Session length", selection: $adjustment.version) {
-                            ForEach(SessionVersion.allCases) { version in Text(version.label).tag(version) }
+                    Group { // themed rows
+                        switch focus {
+                        case .shorter:
+                            Picker("Session length", selection: $adjustment.version) {
+                                ForEach(SessionVersion.allCases) { version in Text(version.label).tag(version) }
+                            }
+                            Text(adjustment.version.detail).font(.footnote).foregroundStyle(.secondary)
+                        case .move:
+                            DatePicker("New day", selection: moveDate, in: Calendar.current.startOfDay(for: .now)..., displayedComponents: .date)
+                                .accessibilityIdentifier("moveWorkoutDate")
+                            if adjustment.movedTo != nil {
+                                Button("Use usual schedule") { adjustment.movedFrom = nil; adjustment.movedTo = nil }
+                            }
+                        case .swap:
+                            EmptyView()
                         }
-                        Text(adjustment.version.detail).font(.footnote).foregroundStyle(.secondary)
-                    case .move:
-                        DatePicker("New day", selection: moveDate, in: Calendar.current.startOfDay(for: .now)..., displayedComponents: .date)
-                            .accessibilityIdentifier("moveWorkoutDate")
-                        if adjustment.movedTo != nil {
-                            Button("Use usual schedule") { adjustment.movedFrom = nil; adjustment.movedTo = nil }
-                        }
-                    case .swap:
-                        EmptyView()
-                    }
-                    Section("Revised session") {
-                        LabeledContent("Day", value: (adjustment.movedTo ?? preferredDay).formatted(date: .complete, time: .omitted))
-                        LabeledContent("Version", value: adjustment.version.label)
-                        ForEach(plan.plan) { item in
-                            if focus == .swap {
-                                Button { changing = item } label: {
-                                    Label("\(item.name) · \(item.sets) sets", systemImage: "arrow.triangle.swap")
+                        Section("Revised session") {
+                            LabeledContent("Day", value: (adjustment.movedTo ?? preferredDay).formatted(date: .complete, time: .omitted))
+                            LabeledContent("Version", value: adjustment.version.label)
+                            ForEach(plan.plan) { item in
+                                if focus == .swap {
+                                    Button { changing = item } label: {
+                                        Label("\(item.name) · \(item.sets) sets", systemImage: "arrow.triangle.swap")
+                                    }
+                                    .accessibilityHint("Choose an alternative exercise")
+                                } else {
+                                    LabeledContent(item.name, value: "\(item.sets) sets")
                                 }
-                                .accessibilityHint("Choose an alternative exercise")
-                            } else {
-                                LabeledContent(item.name, value: "\(item.sets) sets")
                             }
                         }
                     }
+                    .listRowBackground(Color.surface)
                 }
                 .sheet(item: $changing) { item in
                     SwapSheet(item: item, content: content, equipment: equipment,

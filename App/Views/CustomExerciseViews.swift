@@ -24,31 +24,34 @@ struct CustomExerciseForm: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Name") {
-                    TextField("For example, Cable crunch", text: $name)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.sentences)
-                        .accessibilityIdentifier("customName")
-                }
-                Section {
-                    Picker("Main muscle", selection: $primary) {
-                        ForEach(muscles, id: \.self) { Text(VolumeReport.prettyName($0)).tag($0) }
+                Group { // themed rows
+                    Section("Name") {
+                        TextField("For example, Cable crunch", text: $name)
+                            .autocorrectionDisabled()
+                            .textInputAutocapitalization(.sentences)
+                            .accessibilityIdentifier("customName")
                     }
-                    Picker("Also works", selection: $secondary) {
-                        Text("Nothing in particular").tag("")
-                        ForEach(muscles.filter { $0 != primary }, id: \.self) { Text(VolumeReport.prettyName($0)).tag($0) }
+                    Section {
+                        Picker("Main muscle", selection: $primary) {
+                            ForEach(muscles, id: \.self) { Text(VolumeReport.prettyName($0)).tag($0) }
+                        }
+                        Picker("Also works", selection: $secondary) {
+                            Text("Nothing in particular").tag("")
+                            ForEach(muscles.filter { $0 != primary }, id: \.self) { Text(VolumeReport.prettyName($0)).tag($0) }
+                        }
+                    } header: { Text("Muscles") } footer: {
+                        Text("Used for your weekly volume. The main muscle gets full credit for each set, the other half.")
                     }
-                } header: { Text("Muscles") } footer: {
-                    Text("Used for your weekly volume. The main muscle gets full credit for each set, the other half.")
-                }
-                Section("Done with") {
-                    Picker("Equipment", selection: $kind) {
-                        ForEach(CustomExercise.kinds, id: \.id) { Text($0.label).tag($0.id) }
+                    Section("Done with") {
+                        Picker("Equipment", selection: $kind) {
+                            ForEach(CustomExercise.kinds, id: \.id) { Text($0.label).tag($0.id) }
+                        }
+                        Toggle("Track weight", isOn: $loadable)
+                        Toggle("One side at a time", isOn: $unilateral)
+                        Toggle("Timed hold (not counted as volume)", isOn: $timed)
                     }
-                    Toggle("Track weight", isOn: $loadable)
-                    Toggle("One side at a time", isOn: $unilateral)
-                    Toggle("Timed hold (not counted as volume)", isOn: $timed)
                 }
+                .listRowBackground(Color.surface)
             }
             .navigationTitle(editing == nil ? "New exercise" : "Edit exercise")
             .navigationBarTitleDisplayMode(.inline)
@@ -115,29 +118,32 @@ struct ExercisePicker: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    Button { creating = true } label: { Label("Create my own exercise", systemImage: "plus.circle") }
-                        .accessibilityIdentifier("createCustom")
-                    Picker("Muscle", selection: $muscle) {
-                        Text("All muscles").tag("")
-                        ForEach(store.content?.muscleIds ?? [], id: \.self) { Text(VolumeReport.prettyName($0)).tag($0) }
-                    }
-                }
-                Section {
-                    ForEach(results) { e in
-                        Button { onPick(e.id); dismiss() } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                HStack {
-                                    Text(e.name).foregroundStyle(.primary)
-                                    if e.isCustom { Chip(text: "MINE", prominent: false) }
-                                }
-                                Text(e.primaryMuscles.map(VolumeReport.prettyName).joined(separator: ", "))
-                                    .font(.footnote).foregroundStyle(.secondary)
-                            }
+                Group { // themed rows
+                    Section {
+                        Button { creating = true } label: { Label("Create my own exercise", systemImage: "plus.circle") }
+                            .accessibilityIdentifier("createCustom")
+                        Picker("Muscle", selection: $muscle) {
+                            Text("All muscles").tag("")
+                            ForEach(store.content?.muscleIds ?? [], id: \.self) { Text(VolumeReport.prettyName($0)).tag($0) }
                         }
-                        .accessibilityIdentifier("pick-\(e.id)")
+                    }
+                    Section {
+                        ForEach(results) { e in
+                            Button { onPick(e.id); dismiss() } label: {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    HStack {
+                                        Text(e.name).foregroundStyle(.primary)
+                                        if e.isCustom { Chip(text: "MINE", prominent: false) }
+                                    }
+                                    Text(e.primaryMuscles.map(VolumeReport.prettyName).joined(separator: ", "))
+                                        .font(.footnote).foregroundStyle(.secondary)
+                                }
+                            }
+                            .accessibilityIdentifier("pick-\(e.id)")
+                        }
                     }
                 }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .searchable(text: $search, prompt: "Search exercises")
@@ -162,25 +168,28 @@ struct MyExercisesView: View {
 
     var body: some View {
         List {
-            Section {
-                if mine.isEmpty {
-                    Text("Exercises you add yourself appear here. Add one from an open workout, or tap New exercise.")
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
-                ForEach(mine) { e in
-                    Button { editing = e } label: {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(e.name).foregroundStyle(.primary)
-                            Text(VolumeReport.prettyName(e.primaryMuscle)).font(.footnote).foregroundStyle(.secondary)
+            Group { // themed rows
+                Section {
+                    if mine.isEmpty {
+                        Text("Exercises you add yourself appear here. Add one from an open workout, or tap New exercise.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                    ForEach(mine) { e in
+                        Button { editing = e } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(e.name).foregroundStyle(.primary)
+                                Text(VolumeReport.prettyName(e.primaryMuscle)).font(.footnote).foregroundStyle(.secondary)
+                            }
                         }
                     }
+                    .onDelete { offsets in
+                        for i in offsets { remove(mine[i]) }
+                    }
+                } footer: {
+                    if let message { Text(message) } else { Text("An exercise you have already used in a workout can't be deleted, so your history stays complete. You can rename it.") }
                 }
-                .onDelete { offsets in
-                    for i in offsets { remove(mine[i]) }
-                }
-            } footer: {
-                if let message { Text(message) } else { Text("An exercise you have already used in a workout can't be deleted, so your history stays complete. You can rename it.") }
             }
+            .listRowBackground(Color.surface)
         }
         .themedList()
         .navigationTitle("My exercises")

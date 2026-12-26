@@ -194,11 +194,20 @@ final class AppSettings {
     var mealReminderMinutes: [String: Int] = [:]
     /// Put the progress photos themselves in backup files (Export my data and the weekly backup).
     var backupIncludesPhotos: Bool = true
+    /// "Extra trackers" in Settings: daily habits (water and the habit ticks), fasting and supplements on Progress.
+    /// nil until SettingsUpkeep decides it on this phone (on if any of them already holds entries, off otherwise).
+    /// Hiding them never deletes entries.
+    var showExtraTrackers: Bool? = nil
+    /// Set once the old 1-minute lock default has been moved to 5 minutes on this phone.
+    var lockTimeoutUpgraded: Bool = false
+    /// "Track food" in Settings. Off hides the Food tab, the food card and shortcuts on Today, and meal reminders.
+    /// Food entries, saved foods, meals and recipes are kept, and stay in backups.
+    var showFoodTracking: Bool = true
 
     init() {
         onboardingComplete = false
         lockEnabled = true
-        lockTimeoutSeconds = 60
+        lockTimeoutSeconds = LockPolicy.defaultTimeoutSeconds
         consents = [:]
     }
 }

@@ -39,6 +39,12 @@ public struct Exercise: Decodable, Identifiable, Sendable {
 
     public var isMainLift: Bool { tier == "main" }
 
+    /// True while the cue text is still a draft waiting for a coach ("drafted - coach to review").
+    public var cuesAwaitingReview: Bool { cueSource.hasPrefix("drafted") }
+
+    /// The cue text the app shows: empty while it is a draft waiting for a coach, so only checked tips appear.
+    public var shownCues: String { cuesAwaitingReview ? "" : cues }
+
     /// An exercise the user adds themselves. It has no form cues, video or curated swaps.
     public static func custom(id: String, name: String, primaryMuscle: String, secondaryMuscle: String?,
                               equipment: [String], loadable: Bool, unilateral: Bool, timed: Bool) -> Exercise {

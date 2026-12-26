@@ -28,76 +28,79 @@ struct ExerciseSheet: View {
                 let choice = Substitution.choose(exerciseId, library: content.library, available: available,
                                                  maxDifficulty: maxDifficulty, slotAlternatives: slot?.alternativeIds ?? [])
                 List {
-                    Section {
-                        Button {
-                            showSearch = true
-                        } label: {
-                            Label(channel.isEmpty ? "Watch how to do it" : "Watch how to do it (\(channel))", systemImage: "play.rectangle.fill")
-                                .font(.headline).foregroundStyle(Color.night)
-                                .frame(maxWidth: .infinity, minHeight: 48)
-                                .background(LinearGradient.brand, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    Group { // themed rows
+                        Section {
+                            Button {
+                                showSearch = true
+                            } label: {
+                                Label(channel.isEmpty ? "Watch how to do it" : "Watch how to do it (\(channel))", systemImage: "play.rectangle.fill")
+                                    .font(.headline).foregroundStyle(Color.night)
+                                    .frame(maxWidth: .infinity, minHeight: 48)
+                                    .background(LinearGradient.brand, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            }
+                            .buttonStyle(.plain)
+                            .listRowInsets(EdgeInsets())
+                            .listRowBackground(Color.clear)
+                            .accessibilityHint("Opens technique videos for this exercise from YouTube, inside the app")
+                            .accessibilityIdentifier("watchHowTo")
+                        } footer: {
+                            Text("Opens a search for this exercise's technique on YouTube. Nothing is downloaded.")
                         }
-                        .buttonStyle(.plain)
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                        .accessibilityHint("Opens technique videos for this exercise from YouTube, inside the app")
-                        .accessibilityIdentifier("watchHowTo")
-                    } footer: {
-                        Text("Opens a search for this exercise's technique on YouTube. Nothing is downloaded.")
-                    }
-                    Section("How to do it") {
-                        Text(ex.cues.isEmpty ? "No written cues for this exercise yet. Use the video above, or add your own clip below." : ex.cues)
-                        if let note = slot?.notes, !note.isEmpty, note != ex.cues {
-                            Text(note).foregroundStyle(.secondary)
-                        }
-                        if ex.contraindicationReviewFlag == true {
-                            Label("Advanced movement. Check with a qualified coach if you have any pain or past injury. Stop if anything hurts, and use an easier option.",
-                                  systemImage: "exclamationmark.shield")
-                                .font(.footnote).foregroundStyle(Color.gold)
-                        }
-                        if let tip = ex.advancedTip {
-                            Label(tip, systemImage: "arrow.left.and.right")
-                                .font(.footnote).foregroundStyle(Color.inkMuted)
-                        }
-                    }
-                    MyClipSection(exerciseId: exerciseId)
-                    MyNoteSection(exerciseId: exerciseId)
-                    Section("Works") {
-                        Text(ex.primaryMuscles.map(Self.muscleName).joined(separator: ", "))
-                        if !ex.secondaryMuscles.isEmpty {
-                            Text("Also: " + ex.secondaryMuscles.map(Self.muscleName).joined(separator: ", "))
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                    Section("Needs") {
-                        if ex.equipment.isEmpty {
-                            Text("No equipment")
-                        } else {
-                            ForEach(ex.equipment, id: \.self) { item in
-                                Text(item.split(separator: "/").map { content.equipment.equipment[String($0)] ?? String($0) }
-                                    .joined(separator: " or "))
+                        Section("How to do it") {
+                            Text(ex.shownCues.isEmpty ? "No checked tips for this exercise yet. Use the video above, or add your own clip below." : ex.shownCues)
+                            if let note = slot?.notes, !note.isEmpty, note != ex.cues {
+                                Text(note).foregroundStyle(.secondary)
+                            }
+                            if ex.contraindicationReviewFlag == true {
+                                Label("Advanced movement. Check with a qualified coach if you have any pain or past injury. Stop if anything hurts, and use an easier option.",
+                                      systemImage: "exclamationmark.shield")
+                                    .font(.footnote).foregroundStyle(Color.gold)
+                            }
+                            if let tip = ex.advancedTip {
+                                Label(tip, systemImage: "arrow.left.and.right")
+                                    .font(.footnote).foregroundStyle(Color.inkMuted)
                             }
                         }
-                    }
-                    Section {
-                        if choice.id != exerciseId, let swapId = choice.id, let swap = content.library[swapId] {
-                            Label("Not available with your equipment. Today: \(swap.name)", systemImage: "arrow.triangle.swap")
-                        }
-                        ForEach(Substitution.options(exerciseId, library: content.library, available: available,
-                                                     maxDifficulty: maxDifficulty)) { alt in
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(alt.name)
-                                Text(alt.cues).font(.footnote).foregroundStyle(.secondary)
+                        MyClipSection(exerciseId: exerciseId)
+                        MyNoteSection(exerciseId: exerciseId)
+                        Section("Works") {
+                            Text(ex.primaryMuscles.map(Self.muscleName).joined(separator: ", "))
+                            if !ex.secondaryMuscles.isEmpty {
+                                Text("Also: " + ex.secondaryMuscles.map(Self.muscleName).joined(separator: ", "))
+                                    .foregroundStyle(.secondary)
                             }
                         }
-                        if let text = ex.swapText {
-                            Text("Coach's note: \(text)").font(.footnote).foregroundStyle(.secondary)
+                        Section("Needs") {
+                            if ex.equipment.isEmpty {
+                                Text("No equipment")
+                            } else {
+                                ForEach(ex.equipment, id: \.self) { item in
+                                    Text(item.split(separator: "/").map { content.equipment.equipment[String($0)] ?? String($0) }
+                                        .joined(separator: " or "))
+                                }
+                            }
                         }
-                    } header: {
-                        Text("Swaps with your equipment")
-                    } footer: {
-                        Text("Picking a swap during a workout arrives with workout logging. Each exercise keeps its own weight history.")
+                        Section {
+                            if choice.id != exerciseId, let swapId = choice.id, let swap = content.library[swapId] {
+                                Label("Not available with your equipment. Today: \(swap.name)", systemImage: "arrow.triangle.swap")
+                            }
+                            ForEach(Substitution.options(exerciseId, library: content.library, available: available,
+                                                         maxDifficulty: maxDifficulty)) { alt in
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(alt.name)
+                                    if !alt.shownCues.isEmpty { Text(alt.shownCues).font(.footnote).foregroundStyle(.secondary) }
+                                }
+                            }
+                            if let text = ex.swapText {
+                                Text("Coach's note: \(text)").font(.footnote).foregroundStyle(.secondary)
+                            }
+                        } header: {
+                            Text("Swaps with your equipment")
+                        } footer: {
+                            Text("Picking a swap during a workout arrives with workout logging. Each exercise keeps its own weight history.")
+                        }
                     }
+                    .listRowBackground(Color.surface)
                 }
                 .themedList()
                 .navigationTitle(ex.name)

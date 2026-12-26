@@ -18,9 +18,9 @@ final class ContentTests: XCTestCase {
     var content: BundledContent { Self.content }
 
     func testAllProgramsDecode() {
-        XCTAssertEqual(content.programs.count, 13)
+        XCTAssertEqual(content.programs.count, 14)
         let slots = content.programs.flatMap { $0.weeks.flatMap { $0.workouts.flatMap(\.slots) } }
-        XCTAssertEqual(slots.count, 3412)
+        XCTAssertEqual(slots.count, 3652)
         XCTAssertFalse(slots.contains { if case .unknown = $0.reps.scheme { return true } else { return false } })
     }
 
@@ -140,6 +140,10 @@ final class ContentTests: XCTestCase {
         XCTAssertEqual(ids, ["ss-strength-foundations", "ss-build-and-grow", "ss-lower-body-focus", "ss-muscle-builder-pro", "ss-strong-for-life", "ss-full-body-hypertrophy-2day", "ss-right-shoulder-3wk"])
         // The older source programmes remain available to resolve an existing plan.
         XCTAssertNotNil(content.program("rw-12-week"))
+        // A core program written for the owner but not reviewed yet shows only while drafts are shown.
+        let draft = try! XCTUnwrap(content.program("ss-stronger-leaner-12wk"))
+        XCTAssertTrue(draft.isDraft)
+        XCTAssertEqual(Set(content.catalogue(showDraft: true).map(\.id)), ids.union(["ss-stronger-leaner-12wk"]))
     }
 
     func testRepSchemesAndDisplay() throws {
@@ -162,6 +166,22 @@ final class ContentTests: XCTestCase {
         XCTAssertEqual(content.checkIn.checkInDay, "Tuesday")
         XCTAssertEqual(content.checkIn.dailyStepsGoal, 10500)
         XCTAssertEqual(content.checkIn.measurementSites.count, 8)
+    }
+
+    func testDraftCuesAreHiddenAndCheckedOnesShow() throws {
+        let drafts = content.library.values.filter { !$0.isCustom && $0.cuesAwaitingReview }
+        XCTAssertFalse(drafts.isEmpty)
+        XCTAssertTrue(drafts.allSatisfy { $0.shownCues.isEmpty })
+        let checked = content.library.values.filter { !$0.isCustom && !$0.cuesAwaitingReview && !$0.cues.isEmpty }
+        XCTAssertFalse(checked.isEmpty)
+        XCTAssertTrue(checked.allSatisfy { $0.shownCues == $0.cues })
+    }
+
+    func testIntermediate18IsNotOfferedButStillLoadsForAnyoneOnIt() throws {
+        XCTAssertNotNil(content.program("rw-intermediate-18wk"))
+        for showDraft in [true, false] {
+            XCTAssertFalse(content.catalogue(showDraft: showDraft).contains { $0.id == "rw-intermediate-18wk" })
+        }
     }
 }
 
@@ -285,5 +305,29 @@ final class TrainingTests: XCTestCase {
         XCTAssertFalse(p.shouldLock(backgroundedAt: t0, now: t0.addingTimeInterval(59)))
         XCTAssertTrue(p.shouldLock(backgroundedAt: t0, now: t0.addingTimeInterval(60)))
         XCTAssertTrue(LockPolicy(timeout: 0).shouldLock(backgroundedAt: t0, now: t0))
+    }
+
+    func testLockWaitsForAWorkoutAndDefaultsToFiveMinutes() {
+        let t0 = Date(timeIntervalSince1970: 0)
+        let p = LockPolicy(timeout: 300)
+        XCTAssertFalse(p.shouldLock(backgroundedAt: t0, now: t0.addingTimeInterval(3600), workoutInProgress: true))
+        XCTAssertTrue(p.shouldLock(backgroundedAt: t0, now: t0.addingTimeInterval(300), workoutInProgress: false))
+        XCTAssertFalse(p.shouldLock(backgroundedAt: t0, now: t0.addingTimeInterval(299), workoutInProgress: false))
+        // A set an hour ago keeps the workout in progress; a session untouched for 3 hours doesn't.
+        let now = t0.addingTimeInterval(10 * 3600)
+        XCTAssertTrue(LockPolicy.workoutInProgress(lastActivity: [now.addingTimeInterval(-3600)], now: now))
+        XCTAssertFalse(LockPolicy.workoutInProgress(lastActivity: [now.addingTimeInterval(-3 * 3600)], now: now))
+        XCTAssertFalse(LockPolicy.workoutInProgress(lastActivity: [], now: now))
+        // The old 1-minute default moves to 5 minutes; other choices stay.
+        XCTAssertEqual(LockPolicy.defaultTimeoutSeconds, 300)
+        XCTAssertEqual(LockPolicy.upgradedTimeout(60), 300)
+        for kept in [0, 300, 900] { XCTAssertEqual(LockPolicy.upgradedTimeout(kept), kept) }
+    }
+
+    func testExtraTrackersStartOffUnlessSomethingWasLogged() {
+        XCTAssertFalse(ExtraTrackers.initialSetting(waterEntries: 0, fastingSessions: 0, supplements: 0))
+        XCTAssertTrue(ExtraTrackers.initialSetting(waterEntries: 1, fastingSessions: 0, supplements: 0))
+        XCTAssertTrue(ExtraTrackers.initialSetting(waterEntries: 0, fastingSessions: 2, supplements: 0))
+        XCTAssertTrue(ExtraTrackers.initialSetting(waterEntries: 0, fastingSessions: 0, supplements: 1))
     }
 }

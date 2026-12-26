@@ -74,38 +74,41 @@ struct ChangeProgramView: View {
                     let recIds = recs.map(\.programId)
                     let mineIds = Set(mine.map(\.programId))
                     List {
-                        Section {
-                            ForEach(mine) { cp in
-                                if let p = content.program(cp.programId) {
-                                    row(p, plan: plan, reason: nil)
-                                        .swipeActions {
-                                            Button("Delete", role: .destructive) {
-                                                if plan.programId == cp.programId {
-                                                    blocked = "You're on this program now. Switch to another one first, then delete it."
-                                                } else { deleting = cp }
+                        Group { // themed rows
+                            Section {
+                                ForEach(mine) { cp in
+                                    if let p = content.program(cp.programId) {
+                                        row(p, plan: plan, reason: nil)
+                                            .swipeActions {
+                                                Button("Delete", role: .destructive) {
+                                                    if plan.programId == cp.programId {
+                                                        blocked = "You're on this program now. Switch to another one first, then delete it."
+                                                    } else { deleting = cp }
+                                                }
+                                                Button("Edit") { if let d = cp.draft { building = BuildRequest(draft: d, isNew: false) } }
+                                                    .tint(Color.gold)
                                             }
-                                            Button("Edit") { if let d = cp.draft { building = BuildRequest(draft: d, isNew: false) } }
-                                                .tint(Color.gold)
-                                        }
+                                    }
+                                }
+                                Button { building = BuildRequest(draft: ProgramDraft(), isNew: true) } label: {
+                                    Label("Build a program", systemImage: "plus.circle")
+                                }
+                                .accessibilityIdentifier("buildProgram")
+                            } header: { Text("Your programs") } footer: {
+                                Text("Build your own, or press and hold any program below and choose Copy and edit. Swipe left on one of yours to edit or delete it.")
+                            }
+                            if !recs.isEmpty {
+                                Section("Suggested for you") {
+                                    ForEach(recs, id: \.programId) { rec in
+                                        if let p = content.program(rec.programId) { row(p, plan: plan, reason: rec.reason) }
+                                    }
                                 }
                             }
-                            Button { building = BuildRequest(draft: ProgramDraft(), isNew: true) } label: {
-                                Label("Build a program", systemImage: "plus.circle")
-                            }
-                            .accessibilityIdentifier("buildProgram")
-                        } header: { Text("Your programs") } footer: {
-                            Text("Build your own, or press and hold any program below and choose Copy and edit. Swipe left on one of yours to edit or delete it.")
-                        }
-                        if !recs.isEmpty {
-                            Section("Suggested for you") {
-                                ForEach(recs, id: \.programId) { rec in
-                                    if let p = content.program(rec.programId) { row(p, plan: plan, reason: rec.reason) }
-                                }
+                            Section("Other reviewed programs") {
+                                ForEach(all.filter { !recIds.contains($0.id) && !mineIds.contains($0.id) }) { row($0, plan: plan, reason: nil) }
                             }
                         }
-                        Section("Other reviewed programs") {
-                            ForEach(all.filter { !recIds.contains($0.id) && !mineIds.contains($0.id) }) { row($0, plan: plan, reason: nil) }
-                        }
+                        .listRowBackground(Color.surface)
                     }
                     .themedList()
                 } else {
@@ -192,49 +195,52 @@ private struct SwitchConfirmSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    Text(program.name).font(.title3.weight(.semibold))
-                    if let week = resumeWeek {
-                        Picker("Where to start", selection: $pickUp) {
-                            Text("Pick up at week \(week)").tag(true)
-                            Text("Start again at week 1").tag(false)
-                        }
-                        .pickerStyle(.inline)
-                        .labelsHidden()
-                        .accessibilityIdentifier("resumeChoice")
-                        Text("You've used this program before. Everything you've logged so far is kept either way.")
-                            .font(.footnote).foregroundStyle(.secondary)
-                    } else {
-                        Text("You'll start at week 1. Everything you've logged so far is kept.")
-                            .font(.footnote).foregroundStyle(.secondary)
-                    }
-                }
-                if program.requiresOneRepMax {
+                Group { // themed rows
                     Section {
-                        ForEach(Strength.oneRepMaxLifts, id: \.id) { lift in
-                            HStack {
-                                Text(lift.name)
-                                TextField("kg", value: Binding(get: { oneRepMaxes[lift.id] }, set: { oneRepMaxes[lift.id] = $0 }), format: .number)
-                                    .keyboardType(.decimalPad).multilineTextAlignment(.trailing)
-                                Text("kg").foregroundStyle(.secondary)
+                        Text(program.name).font(.title3.weight(.semibold))
+                        if let week = resumeWeek {
+                            Picker("Where to start", selection: $pickUp) {
+                                Text("Pick up at week \(week)").tag(true)
+                                Text("Start again at week 1").tag(false)
                             }
+                            .pickerStyle(.inline)
+                            .labelsHidden()
+                            .accessibilityIdentifier("resumeChoice")
+                            Text("You've used this program before. Everything you've logged so far is kept either way.")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        } else {
+                            Text("You'll start at week 1. Everything you've logged so far is kept.")
+                                .font(.footnote).foregroundStyle(.secondary)
                         }
-                    } header: { Text("Your best single lift (1RM)") } footer: {
-                        Text("This program sets weights from a percentage of your 1RM. Leave a lift blank to test it in week 1, or keep the number you entered before.")
+                    }
+                    if program.requiresOneRepMax {
+                        Section {
+                            ForEach(Strength.oneRepMaxLifts, id: \.id) { lift in
+                                HStack {
+                                    Text(lift.name)
+                                    TextField("kg", value: Binding(get: { oneRepMaxes[lift.id] }, set: { oneRepMaxes[lift.id] = $0 }), format: .number)
+                                        .keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                                    Text("kg").foregroundStyle(.secondary)
+                                }
+                            }
+                        } header: { Text("Your best single lift (1RM)") } footer: {
+                            Text("This program sets weights from a percentage of your 1RM. Leave a lift blank to test it in week 1, or keep the number you entered before.")
+                        }
+                    }
+                    Section {
+                        Button { onConfirm(resumeWeek != nil && pickUp) } label: {
+                            Text("Switch to \(program.name)").font(.headline).frame(maxWidth: .infinity, minHeight: 44)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .foregroundStyle(Color.night)
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                        .accessibilityIdentifier("confirmSwitch")
+                    } footer: {
+                        Text("Tap the button to make the change. Closing this screen keeps your current program.")
                     }
                 }
-                Section {
-                    Button { onConfirm(resumeWeek != nil && pickUp) } label: {
-                        Text("Switch to \(program.name)").font(.headline).frame(maxWidth: .infinity, minHeight: 44)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .foregroundStyle(Color.night)
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
-                    .accessibilityIdentifier("confirmSwitch")
-                } footer: {
-                    Text("Tap the button to make the change. Closing this screen keeps your current program.")
-                }
+                .listRowBackground(Color.surface)
             }
             .navigationTitle("Switch program")
             .navigationBarTitleDisplayMode(.inline)

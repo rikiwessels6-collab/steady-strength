@@ -500,7 +500,8 @@ final class FeatureTests: XCTestCase {
             "CheckInSettings": ["weekday", "sleepGoalHours", "stepsGoal", "waterGoalMl", "metrics", "dailyCheckIns"],
             "AppSettings": ["lockEnabled", "lockTimeoutSeconds", "consents", "remindersEnabled", "reminderHour", "reminderMinute",
                             "barWeightKg", "plateStock", "warmupStyleRaw", "videoChannel", "restAlerts", "saveWorkoutsToHealth",
-                            "hardDayExtraKcal", "hardDays", "healthAddBackPercent", "mealReminderMinutes", "backupIncludesPhotos"],
+                            "hardDayExtraKcal", "hardDays", "healthAddBackPercent", "mealReminderMinutes", "backupIncludesPhotos",
+                            "showExtraTrackers", "showFoodTracking"],
             "WorkoutLog": ["programId", "weekNumber", "workoutPosition", "workoutName", "versionRaw", "swaps", "startedAt",
                            "finishedAt", "notes", "loadFactor", "readinessChoiceRaw", "readinessCode", "acceptedSuggestions",
                            "declinedSuggestions", "isFreestyle", "freeExerciseIds", "extraSets", "savedToHealth", "sets"],
@@ -525,7 +526,7 @@ final class FeatureTests: XCTestCase {
         ]
         let leftOut: [String: Set<String>] = [
             // Set by the restore itself, or only about this phone.
-            "AppSettings": ["onboardingComplete", "disclaimerAcceptedAt", "lastBackupAt"],
+            "AppSettings": ["onboardingComplete", "disclaimerAcceptedAt", "lastBackupAt", "lockTimeoutUpgraded"],
             // Re-stamped when the program is rebuilt on restore.
             "CustomProgram": ["createdAt", "updatedAt"],
             // Unsaved meal drafts, not food you logged.
@@ -570,7 +571,9 @@ final class FeatureTests: XCTestCase {
         plan.smallIncrement = 0.5
         ctx.insert(plan)
         let settings = AppSettings()
-        settings.lockTimeoutSeconds = 300
+        settings.lockTimeoutSeconds = 900
+        settings.showExtraTrackers = false   // hidden on purpose, though the backup holds water, fasting and supplements
+        settings.showFoodTracking = false    // food switched off; the food entries below must still come back
         settings.videoChannel = "Steady"
         settings.restAlerts = true
         settings.saveWorkoutsToHealth = true
@@ -643,7 +646,10 @@ final class FeatureTests: XCTestCase {
         XCTAssertEqual(try o.fetch(FetchDescriptor<CardioSession>()).first?.savedToHealth, true)
         XCTAssertEqual(try o.fetch(FetchDescriptor<CustomExercise>()).first?.createdAt, custom.createdAt)
         let restoredSettings = try XCTUnwrap(o.fetch(FetchDescriptor<AppSettings>()).first)
-        XCTAssertEqual(restoredSettings.lockTimeoutSeconds, 300)
+        XCTAssertEqual(restoredSettings.lockTimeoutSeconds, 900)
+        XCTAssertEqual(restoredSettings.showExtraTrackers, false)
+        XCTAssertFalse(restoredSettings.showFoodTracking)
+        XCTAssertEqual(try o.fetchCount(FetchDescriptor<FoodEntry>()), 1)
         XCTAssertEqual(restoredSettings.videoChannel, "Steady")
         XCTAssertTrue(restoredSettings.restAlerts)
         XCTAssertTrue(restoredSettings.saveWorkoutsToHealth)
@@ -772,5 +778,58 @@ final class FeatureTests: XCTestCase {
         XCTAssertEqual(try store.mainContext.fetch(FetchDescriptor<FoodEntry>()).first?.name, "Egg")
         XCTAssertEqual(try store.mainContext.fetchCount(FetchDescriptor<UserProfile>()), 1)
         XCTAssertEqual(try store.mainContext.fetchCount(FetchDescriptor<FastingSession>()), 0)
+    }
+
+    // MARK: - Extra trackers and the lock
+
+    func testExtraTrackersStayOnForAnyoneWhoAlreadyLoggedOne() throws {
+        let fresh = try container().mainContext
+        fresh.insert(AppSettings())
+        try fresh.save()
+        SettingsUpkeep.run(fresh)
+        XCTAssertEqual(try fresh.fetch(FetchDescriptor<AppSettings>()).first?.showExtraTrackers, false)
+
+        let used = try container().mainContext
+        used.insert(AppSettings())
+        used.insert(FastingSession(targetHours: 16))
+        try used.save()
+        SettingsUpkeep.run(used)
+        XCTAssertEqual(try used.fetch(FetchDescriptor<AppSettings>()).first?.showExtraTrackers, true)
+        XCTAssertEqual(try used.fetchCount(FetchDescriptor<FastingSession>()), 1, "Nothing logged is touched")
+
+        // A choice already made is kept.
+        let s = try XCTUnwrap(used.fetch(FetchDescriptor<AppSettings>()).first)
+        s.showExtraTrackers = false
+        SettingsUpkeep.run(used)
+        XCTAssertEqual(s.showExtraTrackers, false)
+    }
+
+    func testTheOldOneMinuteLockMovesToFiveMinutesOnce() throws {
+        let ctx = try container().mainContext
+        let s = AppSettings()
+        XCTAssertEqual(s.lockTimeoutSeconds, 300, "New installs start at 5 minutes")
+        s.lockTimeoutSeconds = 60
+        ctx.insert(s)
+        try ctx.save()
+        SettingsUpkeep.run(ctx)
+        XCTAssertEqual(s.lockTimeoutSeconds, 300)
+        XCTAssertTrue(s.lockEnabled)
+        // Picking 1 minute again afterwards sticks.
+        s.lockTimeoutSeconds = 60
+        SettingsUpkeep.run(ctx)
+        XCTAssertEqual(s.lockTimeoutSeconds, 60)
+    }
+
+    func testColourThemesSaveOnThisDeviceAndOnlyDaylightIsLight() {
+        let store = ThemeStore.shared
+        let before = store.theme
+        defer { store.select(before) }
+        XCTAssertEqual(Set(AppTheme.allCases.map(\.name)).count, AppTheme.allCases.count, "every theme has its own name")
+        XCTAssertEqual(AppTheme.allCases.filter { $0.palette.scheme == .light }, [.daylight])
+        store.select(.forest)
+        XCTAssertEqual(store.theme, .forest)
+        XCTAssertEqual(UserDefaults.standard.string(forKey: ThemeStore.defaultsKey), "forest")
+        store.select(.tide)
+        XCTAssertEqual(UserDefaults.standard.string(forKey: ThemeStore.defaultsKey), "tide")
     }
 }
