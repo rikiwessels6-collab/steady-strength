@@ -18,9 +18,9 @@ final class ContentTests: XCTestCase {
     var content: BundledContent { Self.content }
 
     func testAllProgramsDecode() {
-        XCTAssertEqual(content.programs.count, 13)
+        XCTAssertEqual(content.programs.count, 14)
         let slots = content.programs.flatMap { $0.weeks.flatMap { $0.workouts.flatMap(\.slots) } }
-        XCTAssertEqual(slots.count, 3412)
+        XCTAssertEqual(slots.count, 3652)
         XCTAssertFalse(slots.contains { if case .unknown = $0.reps.scheme { return true } else { return false } })
     }
 
@@ -140,6 +140,10 @@ final class ContentTests: XCTestCase {
         XCTAssertEqual(ids, ["ss-strength-foundations", "ss-build-and-grow", "ss-lower-body-focus", "ss-muscle-builder-pro", "ss-strong-for-life", "ss-full-body-hypertrophy-2day", "ss-right-shoulder-3wk"])
         // The older source programmes remain available to resolve an existing plan.
         XCTAssertNotNil(content.program("rw-12-week"))
+        // A core program written for the owner but not reviewed yet shows only while drafts are shown.
+        let draft = try! XCTUnwrap(content.program("ss-stronger-leaner-12wk"))
+        XCTAssertTrue(draft.isDraft)
+        XCTAssertEqual(Set(content.catalogue(showDraft: true).map(\.id)), ids.union(["ss-stronger-leaner-12wk"]))
     }
 
     func testRepSchemesAndDisplay() throws {

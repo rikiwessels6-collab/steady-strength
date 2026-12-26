@@ -233,6 +233,40 @@ class GuidePrograms(unittest.TestCase):
                 self.assertEqual([(s["exerciseId"], s["sets"]["count"], s["reps"]["raw"]) for s in wo["slots"]],
                                  [(s["exerciseId"], s["sets"]["count"], s["reps"]["raw"]) for s in slots])
 
+    def test_stronger_leaner_plan(self):
+        p = self.programs["ss-stronger-leaner-12wk"]
+        self.assertEqual((p["durationWeeks"], len(p["weeks"]), p["defaultDaysPerWeek"]), (12, 12, 3))
+        self.assertEqual({len(w["workouts"]) for w in p["weeks"]}, {3})
+        lib = {e["id"]: e for e in json.loads((GEN / "exercise_library.json").read_text())["exercises"]}
+        hotel = set(next(x for x in json.loads((GEN / "equipment.json").read_text())["profiles"] if x["id"] == "hotel_gym")["equipment"])
+        hotel |= {"bodyweight", "mat", "towel"}
+        fits = lambda eid: all(any(o in hotel for o in req.split("/")) for req in lib[eid]["equipment"])
+        first = p["weeks"][0]["workouts"]
+        for wo in first:
+            # About an hour a session, as asked.
+            self.assertLessEqual(wo["estimatedMinutes"], 62, wo["name"])
+            for s in wo["slots"]:
+                # Every exercise works in a hotel gym as written or through its own first swap that fits.
+                self.assertTrue(fits(s["exerciseId"]) or any(fits(a) for a in s["alternativeIds"]), s["exercise"])
+            # Every session ends with light right-shoulder work at shorter rest, the same every week.
+            shoulder = [s for s in wo["slots"] if (s["notes"] or "").startswith("Shoulder block")]
+            self.assertTrue(shoulder, wo["name"])
+            for s in shoulder:
+                self.assertEqual((s["effort"]["raw"], s["rest"]["raw"]), ("3-4", "45-60sec"))
+        # Same sessions every week; the shared weekly plan sets the effort of everything else; weeks 4 and 8 lighter.
+        grow = self.programs["ss-build-and-grow"]
+        for w, g in zip(p["weeks"], grow["weeks"]):
+            self.assertEqual([[s["exerciseId"] for s in wo["slots"]] for wo in w["workouts"]],
+                             [[s["exerciseId"] for s in wo["slots"]] for wo in first])
+            self.assertEqual((w["phase"], w["lowFatigueOptional"], w["isDeload"]), (g["phase"], g["lowFatigueOptional"], False))
+            self.assertEqual(w["workouts"][0]["slots"][0]["effort"]["raw"], g["workouts"][0]["slots"][0]["effort"]["raw"])
+        self.assertEqual(p["progression"], grow["progression"])
+        # Balanced week: chest and back each get 9 hard sets, side delts 5.
+        sets = lambda pattern_ids: sum(s["sets"]["count"] for wo in first for s in wo["slots"] if lib[s["exerciseId"]]["pattern"] in pattern_ids)
+        self.assertEqual(sets({"horizontal_push", "incline_push"}), 9)
+        self.assertEqual(sets({"horizontal_pull", "vertical_pull"}), 9)
+        self.assertEqual(sets({"lateral_raise"}), 5)
+
     def test_week_modifiers_change_effort_not_exercises(self):
         p = self.programs["ss-build-and-grow"]
         first = [s["exerciseId"] for s in p["weeks"][0]["workouts"][0]["slots"]]
@@ -287,12 +321,16 @@ class ChangeRequestV5(unittest.TestCase):
         self.assertTrue(catalogue_meta.names_errors([], dup))
 
     def test_catalogues_and_review_flags(self):
+        import catalogue_meta
         cats = {pid: p["catalogue"] for pid, p in self.programs.items()}
         self.assertEqual(sorted(k for k, v in cats.items() if v == "core"),
-                         ["ss-build-and-grow", "ss-full-body-hypertrophy-2day", "ss-lower-body-focus", "ss-muscle-builder-pro", "ss-right-shoulder-3wk", "ss-strength-foundations", "ss-strong-for-life"])
+                         ["ss-build-and-grow", "ss-full-body-hypertrophy-2day", "ss-lower-body-focus", "ss-muscle-builder-pro", "ss-right-shoulder-3wk", "ss-strength-foundations", "ss-strong-for-life", "ss-stronger-leaner-12wk"])
         self.assertEqual(len([v for v in cats.values() if v == "legacy"]), 0)
         for pid, p in self.programs.items():
-            if cats[pid] == "core":
+            if pid in catalogue_meta.DRAFT_CORE:
+                # Written for the owner and not reviewed yet: shown only while unreviewed content is shown.
+                self.assertEqual((p["contentStatus"], p["reviewed"]), ("draft", None), pid)
+            elif cats[pid] == "core":
                 self.assertEqual((p["contentStatus"], p["reviewed"]), ("reviewed", True), pid)
 
     def test_template_display_names_are_unique(self):
