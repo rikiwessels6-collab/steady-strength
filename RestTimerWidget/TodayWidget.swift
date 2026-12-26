@@ -102,8 +102,10 @@ struct TodayWidgetView: View {
             VStack(alignment: .leading, spacing: 8) {
                 row("Food", kcalLeftText(s), stale ? 0 : share(s.kcalEaten, s.kcalTarget))
                 row("Protein", "\(stale ? 0 : s.proteinEaten) / \(s.proteinTarget) g", stale ? 0 : share(s.proteinEaten, s.proteinTarget))
-                row("Water", String(format: "%.1f / %.1f L", stale ? 0 : Double(s.waterMl) / 1000, Double(s.waterGoalMl) / 1000),
-                    stale ? 0 : share(s.waterMl, s.waterGoalMl))
+                if s.showWater != false {
+                    row("Water", String(format: "%.1f / %.1f L", stale ? 0 : Double(s.waterMl) / 1000, Double(s.waterGoalMl) / 1000),
+                        stale ? 0 : share(s.waterMl, s.waterGoalMl))
+                }
                 if let h = s.sleepHours, !stale {
                     Label(String(format: "%.1f h sleep", h), systemImage: "moon.fill").font(.caption2).foregroundStyle(Tide.muted)
                 }

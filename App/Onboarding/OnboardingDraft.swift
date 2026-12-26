@@ -51,7 +51,7 @@ final class OnboardingDraft {
     var consents: Set<DataType> = [.profile, .training, .nutrition, .checkIns]
     // lock
     var lockEnabled = true
-    var lockTimeoutSeconds = 60
+    var lockTimeoutSeconds = LockPolicy.defaultTimeoutSeconds
     // profile
     var name = ""
     var birthYear = Calendar.current.component(.year, from: .now) - 40

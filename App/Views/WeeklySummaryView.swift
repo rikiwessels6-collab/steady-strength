@@ -100,55 +100,58 @@ struct WeeklySummaryView: View {
     var body: some View {
         let f = facts()
         List {
-            Section {
-                Picker("Week", selection: $weeksBack) {
-                    Text("This week").tag(0)
-                    Text("Last week").tag(1)
-                    Text("2 weeks ago").tag(2)
-                    Text("3 weeks ago").tag(3)
-                }
-                .pickerStyle(.segmented)
-                .accessibilityIdentifier("summaryWeek")
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("\(range.start.formatted(.dateTime.day().month(.abbreviated))) to \(range.end.addingTimeInterval(-1).formatted(.dateTime.day().month(.abbreviated)))")
-                        .font(.caption.weight(.semibold)).tracking(1.2).foregroundStyle(Color.gold)
-                    Text(WeekSummary.headline(f)).font(.title2.weight(.bold))
-                }
-                .padding(.vertical, 4)
-                .accessibilityElement(children: .combine)
-            }
-            Section("Training") {
-                stat("Sessions", f.plannedSessions > 0 ? "\(f.sessions) of \(f.plannedSessions)" : "\(f.sessions)")
-                stat("Sets logged", "\(f.sets)")
-                stat("Volume lifted", f.volumeKg > 0 ? "\(Int(f.volumeKg.rounded()).formatted()) kg" : "-")
-                if f.cardioSessions > 0 { stat("Cardio", "\(f.cardioMinutes) min") }
-            }
-            Section("Food") {
-                stat("Days logged", "\(f.foodDays) of 7")
-                stat("Average calories", f.avgKcal.map { "\(Int($0.rounded()))" + (f.kcalTarget.map { " / \($0)" } ?? "") } ?? "-")
-                stat("Average protein", f.avgProtein.map { "\(Int($0.rounded())) g" + (f.proteinTarget.map { " / \($0) g" } ?? "") } ?? "-")
-                if let w = f.weightThisWeek { stat("Average weight", String(format: "%.1f kg", w)) }
-            }
-            if weeksBack == 0, let a = advice() {
+            Group { // themed rows
                 Section {
-                    Text(a.message).font(.callout)
-                    if a.kind == .adjust, let p = profiles.first, let n = nutrition.first {
-                        Button("Change my target to \(a.newCalories.formatted()) kcal") {
-                            GoalSwitch.applyCalories(a.newCalories, profile: p, nutrition: n)
-                            try? context.save()
-                        }
-                        .fontWeight(.semibold)
-                        .accessibilityIdentifier("applyCalories")
+                    Picker("Week", selection: $weeksBack) {
+                        Text("This week").tag(0)
+                        Text("Last week").tag(1)
+                        Text("2 weeks ago").tag(2)
+                        Text("3 weeks ago").tag(3)
                     }
-                } header: { Text("Calorie target") } footer: {
-                    Text("A suggestion from your weight trend and food logs, never applied without your tap. Your protein target stays the same.")
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("summaryWeek")
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("\(range.start.formatted(.dateTime.day().month(.abbreviated))) to \(range.end.addingTimeInterval(-1).formatted(.dateTime.day().month(.abbreviated)))")
+                            .font(.caption.weight(.semibold)).tracking(1.2).foregroundStyle(Color.gold)
+                        Text(WeekSummary.headline(f)).font(.title2.weight(.bold))
+                    }
+                    .padding(.vertical, 4)
+                    .accessibilityElement(children: .combine)
+                }
+                Section("Training") {
+                    stat("Sessions", f.plannedSessions > 0 ? "\(f.sessions) of \(f.plannedSessions)" : "\(f.sessions)")
+                    stat("Sets logged", "\(f.sets)")
+                    stat("Volume lifted", f.volumeKg > 0 ? "\(Int(f.volumeKg.rounded()).formatted()) kg" : "-")
+                    if f.cardioSessions > 0 { stat("Cardio", "\(f.cardioMinutes) min") }
+                }
+                Section("Food") {
+                    stat("Days logged", "\(f.foodDays) of 7")
+                    stat("Average calories", f.avgKcal.map { "\(Int($0.rounded()))" + (f.kcalTarget.map { " / \($0)" } ?? "") } ?? "-")
+                    stat("Average protein", f.avgProtein.map { "\(Int($0.rounded())) g" + (f.proteinTarget.map { " / \($0) g" } ?? "") } ?? "-")
+                    if let w = f.weightThisWeek { stat("Average weight", String(format: "%.1f kg", w)) }
+                }
+                if weeksBack == 0, let a = advice() {
+                    Section {
+                        Text(a.message).font(.callout)
+                        if a.kind == .adjust, let p = profiles.first, let n = nutrition.first {
+                            Button("Change my target to \(a.newCalories.formatted()) kcal") {
+                                GoalSwitch.applyCalories(a.newCalories, profile: p, nutrition: n)
+                                try? context.save()
+                            }
+                            .fontWeight(.semibold)
+                            .accessibilityIdentifier("applyCalories")
+                        }
+                    } header: { Text("Calorie target") } footer: {
+                        Text("A suggestion from your weight trend and food logs, never applied without your tap. Your protein target stays the same.")
+                    }
+                }
+                Section {
+                    ForEach(WeekSummary.notes(f), id: \.self) { Text($0).font(.callout) }
+                } header: { Text("What stands out") } footer: {
+                    Text("Observations from your own logs, not medical advice. One week is a small sample, so look for patterns over several weeks.")
                 }
             }
-            Section {
-                ForEach(WeekSummary.notes(f), id: \.self) { Text($0).font(.callout) }
-            } header: { Text("What stands out") } footer: {
-                Text("Observations from your own logs, not medical advice. One week is a small sample, so look for patterns over several weeks.")
-            }
+            .listRowBackground(Color.surface)
         }
         .themedList()
         .navigationTitle("Weekly summary")

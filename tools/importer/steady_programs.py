@@ -164,6 +164,68 @@ PROGRAMS.append({
     "workouts": [(f"Session {n}", False, RIGHT_SHOULDER_SESSION) for n in range(1, 5)],
 })
 
+# The owner's 12-week "stronger and leaner" plan (asked for in chat, December 2026; written by Claude, a draft
+# until the owner reviews it). Three full-body gym days of about an hour, the same sessions every week, so the
+# shared weekly plan (PHASES) sets the effort and the weight rules progress from what is logged: weeks 4 and 8
+# are the lighter weeks. Each day ends with a short block from the Right Shoulder plan, kept light (its own
+# reps in reserve) with shorter rest. A row's optional fifth item holds per-slot settings:
+#   alts  - the slot's own swaps, first one that fits wins; the first is the hotel-gym version
+#           (Settings > Equipment > Hotel gym has dumbbells, cables, bands, benches and a box)
+#   rest  - rest for this slot instead of the guide's rule
+#   rir   - reps in reserve for this slot every week, instead of the week's target
+SHOULDER = {"rest": "45-60sec", "rir": "3-4"}
+STRONGER_LEANER_WORKOUTS = [
+    ("Day A - Squat and bench", False, [
+        ("Back squat", 3, "5-8", None, {"alts": ["goblet_squat", "leg_press"]}),
+        ("Barbell bench press", 3, "5-8", None, {"alts": ["db_bench_press", "machine_chest_press"]}),
+        ("Chest-supported row", 3, "8-12", None, {"alts": ["db_row", "seated_cable_row"]}),
+        ("Seated leg curl", 2, "10-15", None, {"alts": ["single_leg_rdl", "sliding_leg_curl"]}),
+        ("Cable lateral raise", 3, "12-15", None, {"alts": ["lateral_raise"]}),
+        ("Face pull", 2, "15", "Shoulder block: light and smooth, pull to your forehead with elbows high.",
+         {**SHOULDER, "alts": ["band_pull_apart", "reverse_db_fly"]}),
+        ("Side-lying external rotation", 2, "12 each side",
+         "Shoulder block: a light dumbbell, slow and controlled. Stop if it hurts.", SHOULDER),
+    ]),
+    ("Day B - Hinge and pull", False, [
+        ("Romanian deadlift", 3, "6-10", None, {"alts": ["db_rdl", "single_leg_rdl"]}),
+        ("Lat pulldown", 3, "6-10", None, {"alts": ["single_arm_pulldown", "assisted_pull_up"]}),
+        ("Incline dumbbell press", 3, "8-12", None, {"alts": ["machine_incline_press", "db_bench_press"]}),
+        ("Leg press", 2, "10-15", None, {"alts": ["bulgarian_split_squat", "goblet_squat"]}),
+        ("Reverse pec deck", 2, "12-15", None, {"alts": ["reverse_db_fly", "cable_reverse_fly"]}),
+        ("Prone Y raise", 2, "10", "Shoulder block: thumbs up, lift with your shoulder blades, no shrugging.",
+         {**SHOULDER, "alts": ["wall_slide"]}),
+        ("Pallof press", 2, "10 each side", None, {"rest": "45-60sec", "alts": ["dead_bug"]}),
+    ]),
+    ("Day C - Hips and back", False, [
+        ("Barbell hip thrust", 3, "8-10", None, {"alts": ["db_glute_bridge", "machine_hip_thrust"]}),
+        ("Machine chest press", 3, "8-12", None, {"alts": ["db_bench_press", "push_up"]}),
+        ("Seated cable row", 3, "8-12", None, {"alts": ["db_row", "chest_supported_row"]}),
+        ("Dumbbell split squat", 2, "8-10 each side", None, {"alts": ["bulgarian_split_squat", "goblet_squat"]}),
+        ("Lateral raise", 2, "12-15", None, {"alts": ["cable_lateral_raise"]}),
+        ("Side-lying external rotation", 2, "12 each side",
+         "Shoulder block: a light dumbbell, slow and controlled. Stop if it hurts.", SHOULDER),
+    ]),
+]
+PROGRAMS.append({
+    "id": "ss-stronger-leaner-12wk", "name": "Stronger and Leaner", "level": "intermediate",
+    "days": 3, "split": "Full body, three gym days", "goals": ["strength", "muscle"],
+    "description": "Twelve weeks of three full-body gym days, about an hour each, to get stronger and leaner, with "
+                   "a short right-shoulder block in every session. Weeks 4 and 8 are the lighter weeks: choose the "
+                   "Low-energy version. Away from home, set Equipment to Hotel gym in Settings and the lifts swap to "
+                   "dumbbell and cable versions. Keep runs easy, and not the day before Day A. Check the shoulder "
+                   "work and pressing with your physio, and stop any exercise that causes pain.",
+    "notes": [
+        "Same three sessions every week. The week sets the effort; weights go up after two good sessions in a row.",
+        "Weeks 4 and 8 are lighter weeks: choose the Low-energy version (2 sets, same weights).",
+        "Short on time while travelling: choose Express for the main lifts only.",
+        "The shoulder block stays light all 12 weeks (3-4 reps in reserve).",
+        "Leaner comes mostly from steady easy runs, daily steps and food. Logging food is optional.",
+    ],
+    "author": "Written for the app owner (draft, to review)",
+    "source": "Owner request in chat, December 2026",
+    "workouts": STRONGER_LEANER_WORKOUTS,
+})
+
 # Guide name -> catalogue id, where the name isn't already a catalogue alias.
 NAME_TO_ID = {
     "squat": "back_squat", "bench press": "bench_press", "overhead press": "ohp",
@@ -240,15 +302,21 @@ def build(index, by_id):
                     if eid is None or eid not in by_id:
                         raise ValueError(f"{spec['id']}: '{ex_name}' is not in the exercise catalogue")
                     ex = by_id[eid]
-                    rest = rest_for(ex["tier"], ex["pattern"])
+                    slot_note = extra[0] if extra else None
+                    opts = extra[1] if len(extra) > 1 else {}
+                    alts = opts.get("alts", SLOT_ALTERNATIVES.get(key, []))
+                    unknown = [a for a in alts if a not in by_id]
+                    if unknown:
+                        raise ValueError(f"{spec['id']}: swaps {unknown} for '{ex_name}' are not in the exercise catalogue")
+                    rest = opts.get("rest") or rest_for(ex["tier"], ex["pattern"])
                     slots.append({
                         "exercise": ex["name"], "exerciseKey": exercise_key(ex["name"]), "label": ex_name,
                         "sets": parse_sets(sets), "reps": parse_reps(reps),
-                        "effort": parse_effort(rir, "rir"), "rest": parse_rest(rest),
+                        "effort": parse_effort(opts.get("rir", rir), "rir"), "rest": parse_rest(rest),
                         "notes": " ".join(x for x in [note if (order == 1 and pos == 1) else None,
-                                                      extra[0] if extra else None] if x) or None,
+                                                      slot_note] if x) or None,
                         "source": {"sheet": spec.get("source", GUIDE), "row": order},
-                        "exerciseId": eid, "alternativeIds": SLOT_ALTERNATIVES.get(key, []),
+                        "exerciseId": eid, "alternativeIds": alts,
                         "order": order,
                         **({"needsCoachConfirmation": True} if key in AMBIGUOUS_NAMES else {}),
                     })
@@ -257,7 +325,7 @@ def build(index, by_id):
                           "lowFatigueOptional": w in low_fatigue, "phaseNote": note, "workouts": workouts})
         programs.append({
             "id": spec["id"], "name": spec["name"], "masterName": spec["master"] if "master" in spec else spec["name"],
-            "author": "Steady Strength", "family": "steady-strength",
+            "author": spec.get("author", "Steady Strength"), "family": "steady-strength",
             "intensityType": "rir", "unit": "kg", "weeks": weeks, "status": "complete",
             "experienceLevel": spec["level"], "defaultDaysPerWeek": spec["days"], "split": spec["split"],
             "goalTags": spec["goals"], "description": spec["description"], "durationWeeks": n_weeks,
@@ -265,5 +333,6 @@ def build(index, by_id):
             "progression": spec.get("progression", "double progression: reach the top of the rep range on every set at the "
                                                    "target RIR, then add the smallest practical load"),
             "source": {"file": spec.get("source", GUIDE), "sheet": "section 3" if "source" not in spec else "chat"},
+            **({"programNotes": spec["notes"]} if "notes" in spec else {}),
         })
     return programs

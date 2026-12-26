@@ -97,6 +97,9 @@ enum DataExport {
             // Build 37.
             var lockEnabled: Bool? = nil, lockTimeoutSeconds: Int? = nil, videoChannel: String? = nil
             var restAlerts: Bool? = nil, saveWorkoutsToHealth: Bool? = nil, backupIncludesPhotos: Bool? = nil
+            // Build 51.
+            var showExtraTrackers: Bool? = nil
+            var showFoodTracking: Bool? = nil
         }
         struct NoteRecord: Codable { let exerciseId: String, text: String }
         /// A progress photo. From build 37 the picture itself is included (as JPEG bytes) unless you switch that off.
@@ -227,7 +230,9 @@ enum DataExport {
                                                       lockEnabled: $0.lockEnabled, lockTimeoutSeconds: $0.lockTimeoutSeconds,
                                                       videoChannel: $0.videoChannel, restAlerts: $0.restAlerts,
                                                       saveWorkoutsToHealth: $0.saveWorkoutsToHealth,
-                                                      backupIncludesPhotos: $0.backupIncludesPhotos) },
+                                                      backupIncludesPhotos: $0.backupIncludesPhotos,
+                                                      showExtraTrackers: $0.showExtraTrackers,
+                                                      showFoodTracking: $0.showFoodTracking) },
             savedMeals: meals.map { Snapshot.SavedMealRecord(name: $0.name, itemsData: $0.itemsData, createdAt: $0.createdAt, lastUsed: $0.lastUsed) },
             recipes: recipes.map { Snapshot.RecipeRecord(name: $0.name, ingredients: $0.ingredients, servings: $0.servings,
                                                          cookedWeightGrams: $0.cookedWeightGrams, createdAt: $0.createdAt, lastUsed: $0.lastUsed) },

@@ -20,42 +20,45 @@ struct ProgressPhotosView: View {
 
     var body: some View {
         List {
-            Section {
-                Toggle("Keep progress photos in this app", isOn: Binding(
-                    get: { consented },
-                    set: { on in settings.first?.consents[DataType.photos.rawValue] = on ? .now : nil }))
-                    .accessibilityIdentifier("photosConsent")
-            } footer: {
-                Text("Photos are stored only inside Steady Strength, locked when your phone is locked. They aren't added to your Photos library, aren't analysed and never leave your phone.")
-            }
-            if consented {
+            Group { // themed rows
                 Section {
-                    Button { adding = true } label: { Label("Add photos", systemImage: "camera") }
-                        .accessibilityIdentifier("addPhotos")
-                    if days.count >= 2 {
-                        Button { comparing = true } label: { Label("Compare two dates", systemImage: "rectangle.split.2x1") }
+                    Toggle("Keep progress photos in this app", isOn: Binding(
+                        get: { consented },
+                        set: { on in settings.first?.consents[DataType.photos.rawValue] = on ? .now : nil }))
+                        .accessibilityIdentifier("photosConsent")
+                } footer: {
+                    Text("Photos are stored only inside Steady Strength, locked when your phone is locked. They aren't added to your Photos library, aren't analysed and never leave your phone.")
+                }
+                if consented {
+                    Section {
+                        Button { adding = true } label: { Label("Add photos", systemImage: "camera") }
+                            .accessibilityIdentifier("addPhotos")
+                        if days.count >= 2 {
+                            Button { comparing = true } label: { Label("Compare two dates", systemImage: "rectangle.split.2x1") }
+                        }
                     }
-                }
-                if photos.isEmpty {
-                    Section { Text("Take front, side and rear photos in the same spot, light and clothing each time. Every few weeks is plenty.")
-                        .font(.footnote).foregroundStyle(Color.inkMuted) }
-                }
-                ForEach(days, id: \.self) { day in
-                    let dayPhotos = photos.filter { Calendar.current.isDate($0.date, inSameDayAs: day) }
-                    Section(day.formatted(date: .long, time: .omitted)) {
-                        HStack(spacing: 10) {
-                            ForEach(PhotoAngle.allCases) { angle in
-                                if let photo = dayPhotos.first(where: { $0.angle == angle }) {
-                                    Button { viewing = photo } label: { PhotoThumb(fileName: photo.fileName, label: angle.label) }
-                                        .buttonStyle(.plain)
-                                } else {
-                                    Color.clear.frame(maxWidth: .infinity)
+                    if photos.isEmpty {
+                        Section { Text("Take front, side and rear photos in the same spot, light and clothing each time. Every few weeks is plenty.")
+                            .font(.footnote).foregroundStyle(Color.inkMuted) }
+                    }
+                    ForEach(days, id: \.self) { day in
+                        let dayPhotos = photos.filter { Calendar.current.isDate($0.date, inSameDayAs: day) }
+                        Section(day.formatted(date: .long, time: .omitted)) {
+                            HStack(spacing: 10) {
+                                ForEach(PhotoAngle.allCases) { angle in
+                                    if let photo = dayPhotos.first(where: { $0.angle == angle }) {
+                                        Button { viewing = photo } label: { PhotoThumb(fileName: photo.fileName, label: angle.label) }
+                                            .buttonStyle(.plain)
+                                    } else {
+                                        Color.clear.frame(maxWidth: .infinity)
+                                    }
                                 }
                             }
                         }
                     }
                 }
             }
+            .listRowBackground(Color.surface)
         }
         .themedList()
         .navigationTitle("Progress photos")
@@ -96,13 +99,16 @@ struct AddPhotosSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section { DatePicker("Date", selection: $date, in: ...Date.now, displayedComponents: .date) }
-                ForEach(PhotoAngle.allCases) { angle in
-                    Section {
-                        PhotoSlot(angle: angle, image: Binding(get: { images[angle] }, set: { images[angle] = $0 }))
+                Group { // themed rows
+                    Section { DatePicker("Date", selection: $date, in: ...Date.now, displayedComponents: .date) }
+                    ForEach(PhotoAngle.allCases) { angle in
+                        Section {
+                            PhotoSlot(angle: angle, image: Binding(get: { images[angle] }, set: { images[angle] = $0 }))
+                        }
                     }
+                    if failed { Section { Text("Couldn't save one of the photos. Try again.").foregroundStyle(Color.gold) } }
                 }
-                if failed { Section { Text("Couldn't save one of the photos. Try again.").foregroundStyle(Color.gold) } }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .navigationTitle("Add photos")
@@ -231,24 +237,27 @@ struct PhotoCompareView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    Picker("Before", selection: $before) {
-                        ForEach(days, id: \.self) { Text($0.formatted(date: .abbreviated, time: .omitted)).tag($0) }
+                Group { // themed rows
+                    Section {
+                        Picker("Before", selection: $before) {
+                            ForEach(days, id: \.self) { Text($0.formatted(date: .abbreviated, time: .omitted)).tag($0) }
+                        }
+                        Picker("After", selection: $after) {
+                            ForEach(days, id: \.self) { Text($0.formatted(date: .abbreviated, time: .omitted)).tag($0) }
+                        }
                     }
-                    Picker("After", selection: $after) {
-                        ForEach(days, id: \.self) { Text($0.formatted(date: .abbreviated, time: .omitted)).tag($0) }
-                    }
-                }
-                ForEach(PhotoAngle.allCases) { angle in
-                    if let b = photo(before, angle), let a = photo(after, angle) {
-                        Section(angle.label) {
-                            HStack(spacing: 10) {
-                                PhotoThumb(fileName: b.fileName, label: "Before")
-                                PhotoThumb(fileName: a.fileName, label: "After")
+                    ForEach(PhotoAngle.allCases) { angle in
+                        if let b = photo(before, angle), let a = photo(after, angle) {
+                            Section(angle.label) {
+                                HStack(spacing: 10) {
+                                    PhotoThumb(fileName: b.fileName, label: "Before")
+                                    PhotoThumb(fileName: a.fileName, label: "After")
+                                }
                             }
                         }
                     }
                 }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .navigationTitle("Compare")

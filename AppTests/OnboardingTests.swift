@@ -21,7 +21,7 @@ final class OnboardingTests: XCTestCase {
 
     func testBundledContentShipsWithTheApp() throws {
         let c = try bundledContent()
-        XCTAssertEqual(c.programs.count, 13)
+        XCTAssertEqual(c.programs.count, 14)
         XCTAssertNotNil(c.program("ss-full-body-hypertrophy-2day"))
         XCTAssertGreaterThan(c.library.count, 150)
     }

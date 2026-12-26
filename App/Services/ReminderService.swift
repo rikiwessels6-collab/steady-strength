@@ -49,7 +49,9 @@ enum MealReminderService {
         let (start, end) = Calendar.current.dayRange(.now)
         let today = (try? context.fetch(FetchDescriptor<FoodEntry>(predicate: #Predicate { $0.eatenAt >= start && $0.eatenAt < end }))) ?? []
         let logged = Set(today.map(\.meal))
-        let plan = times.isEmpty ? [] : MealReminders.plan(times: times, loggedToday: logged)
+        // No "did you log it?" nudges while food tracking is switched off; the chosen times are kept for later.
+        let foodOn = settings?.showFoodTracking ?? true
+        let plan = times.isEmpty || !foodOn ? [] : MealReminders.plan(times: times, loggedToday: logged)
 
         let pending = await center.pendingNotificationRequests()
         center.removePendingNotificationRequests(withIdentifiers: pending.map(\.identifier).filter { $0.hasPrefix(MealReminders.idPrefix) })

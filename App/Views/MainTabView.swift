@@ -22,33 +22,44 @@ struct MainTabView: View {
     @Environment(\.modelContext) private var context
     @State private var tab: AppTab = .today
     @State private var foodNavigation = FoodDraftNavigation()
+    @Query private var appSettings: [AppSettings]
+    /// "Track food" in Settings; off hides the Food tab (everything logged is kept).
+    private var foodOn: Bool { appSettings.first?.showFoodTracking ?? true }
 
     var body: some View {
         TabView(selection: $tab) {
             TodayView()
                 .tabItem { Label("Today", systemImage: "sun.max") }
                 .tag(AppTab.today)
+                .themedTabBar()
             TrainView()
                 .tabItem { Label("Train", systemImage: "dumbbell") }
                 .tag(AppTab.train)
-            FoodView()
-                .tabItem { Label("Food", systemImage: "fork.knife") }
-                .tag(AppTab.food)
+                .themedTabBar()
+            if foodOn {
+                FoodView()
+                    .tabItem { Label("Food", systemImage: "fork.knife") }
+                    .tag(AppTab.food)
+                    .themedTabBar()
+            }
             ProgressTabView()
                 .tabItem { Label("Progress", systemImage: "chart.xyaxis.line") }
                 .tag(AppTab.progress)
+                .themedTabBar()
             SettingsView()
                 .tabItem { Label("Settings", systemImage: "gearshape") }
                 .tag(AppTab.settings)
+                .themedTabBar()
         }
-        .environment(\.showTab, { tab = $0 })
+        .environment(\.showTab, { if $0 != .food || foodOn { tab = $0 } })
         .environment(foodNavigation)
-        .onChange(of: foodNavigation.request?.id) { _, request in if request != nil { tab = .food } }
+        .onChange(of: foodNavigation.request?.id) { _, request in if request != nil && foodOn { tab = .food } }
         .onAppear {
             foodNavigation.load(in: context)
-            if NotificationRouter.shared.openMeal != nil { tab = .food }
+            if NotificationRouter.shared.openMeal != nil && foodOn { tab = .food }
         }
-        .onChange(of: NotificationRouter.shared.openMeal) { _, meal in if meal != nil { tab = .food } }
+        .onChange(of: NotificationRouter.shared.openMeal) { _, meal in if meal != nil && foodOn { tab = .food } }
+        .onChange(of: foodOn) { _, on in if !on && tab == .food { tab = .today } }
     }
 }
 
@@ -85,6 +96,7 @@ struct TodayView: View {
     @Environment(FoodDraftNavigation.self) private var foodNavigation
     @AppStorage("upcomingWorkoutAdjustment") private var adjustmentData = Data()
     @State private var adjustingWorkout: WorkoutAdjustmentSheet.Focus?
+    @State private var changingProgram = false
 
     /// The session in progress: an open workout, or one from the program you are on now.
     private var unfinished: WorkoutLog? {
@@ -97,7 +109,7 @@ struct TodayView: View {
         let t = totals(today)
         let w = water.filter { Calendar.current.isDateInToday($0.date) }.reduce(0) { $0 + $1.ml }
         let plan = plans.first
-        return "\(plan?.programId ?? "")-\(plan?.nextSessionIndex ?? 0)-\(Int(t.kcal))-\(Int(t.protein))-\(w)-\(food.first?.calories ?? 0)-\(scenePhase == .active)-\(logs.count)"
+        return "\(plan?.programId ?? "")-\(plan?.nextSessionIndex ?? 0)-\(Int(t.kcal))-\(Int(t.protein))-\(w)-\(food.first?.calories ?? 0)-\(scenePhase == .active)-\(logs.count)-\(appSettings.first?.showExtraTrackers == true)"
     }
 
     /// Writes what the home and lock screen widgets show, and asks them to redraw if it changed.
@@ -126,7 +138,8 @@ struct TodayView: View {
                                       kcalTarget: food.first?.calories ?? 0, kcalEaten: Int(t.kcal.rounded()),
                                       proteinTarget: food.first?.protein ?? 0, proteinEaten: Int(t.protein.rounded()),
                                       waterMl: water.filter { Calendar.current.isDateInToday($0.date) }.reduce(0) { $0 + $1.ml },
-                                      waterGoalMl: checkIns.first?.waterGoalMl ?? 2500, sleepHours: sleep, streakWeeks: streak)
+                                      waterGoalMl: checkIns.first?.waterGoalMl ?? 2500, sleepHours: sleep, streakWeeks: streak,
+                                      showWater: appSettings.first?.showExtraTrackers == true)
         if snapshot.save() { WidgetCenter.shared.reloadAllTimelines() }
     }
 
@@ -175,11 +188,13 @@ struct TodayView: View {
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("doneToday")
                     }
-                    if let n = food.first {
-                        let range = Calendar.current.dayRange(.now)
-                        FoodCard(plan: n, totals: totals(foodEntries.filter { $0.eatenAt >= range.0 && $0.eatenAt < range.1 }))
+                    if appSettings.first?.showFoodTracking ?? true {
+                        if let n = food.first {
+                            let range = Calendar.current.dayRange(.now)
+                            FoodCard(plan: n, totals: totals(foodEntries.filter { $0.eatenAt >= range.0 && $0.eatenAt < range.1 }))
+                        }
+                        foodShortcuts
                     }
-                    foodShortcuts
                     if let c = checkIns.first {
                         Button { showTab(.progress) } label: { CheckInCard(settings: c) }
                             .buttonStyle(.plain)
@@ -191,7 +206,7 @@ struct TodayView: View {
                             Text("BACK UP YOUR DATA").font(.caption.weight(.semibold)).tracking(1.6).foregroundStyle(Color.gold)
                             Text("Everything lives only on this phone. It has been a month or more since your last backup file.")
                                 .font(.subheadline).foregroundStyle(Color.inkMuted)
-                            Button("Go to Export my data") { showTab(.settings) }
+                            Button("Back up in Settings") { showTab(.settings) }
                                 .buttonStyle(.bordered).tint(Color.gold)
                                 .accessibilityIdentifier("backupNudge")
                         }
@@ -238,6 +253,7 @@ struct TodayView: View {
                     }
                 }
             }
+            .sheet(isPresented: $changingProgram) { ChangeProgramView() }
             .navigationDestination(item: $activeLog) { log in WorkoutLogEditor(log: log) }
             .task(id: widgetKey) { await refreshWidgets() }
         }
@@ -358,10 +374,19 @@ struct TodayView: View {
                 Label("Resume \(unfinished.workoutName)", systemImage: "play.fill")
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
-            .buttonStyle(.borderedProminent)
+            .prominentButton()
             .accessibilityIdentifier("resumeWorkout")
         } else {
-            Text("Program complete. Choose your next one in Settings.").card()
+            VStack(alignment: .leading, spacing: 10) {
+                Text("PROGRAM COMPLETE").font(.caption.weight(.semibold)).tracking(1.6).foregroundStyle(Color.gold)
+                Text("You finished \(program.name). Pick what comes next and your history stays as it is.")
+                    .font(.subheadline).foregroundStyle(Color.ink)
+                Button("Choose next program") { changingProgram = true }
+                    .prominentButton()
+                    .accessibilityIdentifier("chooseNextProgram")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .card()
         }
     }
 
@@ -411,10 +436,12 @@ struct DayAndWeekSection: View {
     @AppStorage("upcomingWorkoutAdjustment") private var adjustmentData = Data()
 
     private var healthOn: Bool { appSettings.first?.consents[DataType.appleHealth.rawValue] != nil }
+    /// Daily habits, fasting and supplements show only with "Extra trackers" on in Settings.
+    private var extraTrackers: Bool { appSettings.first?.showExtraTrackers == true }
 
     var body: some View {
         Section("Your day and week") {
-            if let c = checkIns.first {
+            if extraTrackers, let c = checkIns.first {
                 let range = Calendar.current.dayRange(.now)
                 HabitsCard(settings: c, proteinTarget: food.first?.protein ?? 0,
                            protein: totals(foodEntries.filter { $0.eatenAt >= range.0 && $0.eatenAt < range.1 }).protein,
@@ -438,19 +465,21 @@ struct DayAndWeekSection: View {
                 SleepCard(goalHours: c.sleepGoalHours, healthOn: healthOn)
                     .cardRow()
             }
-            NavigationLink {
-                WellnessView()
-            } label: {
-                Label {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Wellness tools")
-                        Text("Fasting and supplements").font(.footnote).foregroundStyle(Color.inkMuted)
+            if extraTrackers {
+                NavigationLink {
+                    WellnessView()
+                } label: {
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Wellness tools")
+                            Text("Fasting and supplements").font(.footnote).foregroundStyle(Color.inkMuted)
+                        }
+                    } icon: {
+                        Image(systemName: "leaf.circle.fill").foregroundStyle(Color.emerald)
                     }
-                } icon: {
-                    Image(systemName: "leaf.circle.fill").foregroundStyle(Color.emerald)
                 }
+                .accessibilityIdentifier("wellnessTools")
             }
-            .accessibilityIdentifier("wellnessTools")
         }
     }
 }
@@ -808,40 +837,43 @@ struct TrainView: View {
         NavigationStack {
             if let plan = plans.first, let program = store.content?.program(plan.programId) {
                 List {
-                    Section {
-                        Button {
-                            if let existing = openLogs.first(where: { $0.isFreestyle }) { openLog = existing }
-                            else { openLog = FreeWorkout.start(in: context) }
-                        } label: {
-                            Label(openLogs.contains(where: { $0.isFreestyle }) ? "Resume open workout" : "Start an open workout", systemImage: "plus.circle")
-                        }
-                        .accessibilityIdentifier("openWorkout")
-                        Button { loggingCardio = true } label: { Label("Log cardio", systemImage: "heart.circle") }
-                            .accessibilityIdentifier("logCardio")
-                    } footer: {
-                        Text("Train off-plan: pick any exercises, including your own. It doesn't move your program on.")
-                    }
-                    MobilitySection()
-                    Section {
-                        LabeledContent("Program", value: program.name)
-                        LabeledContent("Sessions a week", value: program.sessionsPerWeekText)
-                        LabeledContent("Typical session", value: "about \(program.averageSessionMinutes) min")
-                    } footer: {
-                        Text("Preview any session here. Start your next one from Today.")
-                    }
-                    ForEach(program.weeks) { week in
+                    Group { // themed rows
                         Section {
-                            ForEach(week.workouts) { workout in
-                                NavigationLink {
-                                    WorkoutPreview(program: program, week: week, workout: workout)
-                                } label: {
-                                    LabeledContent(workout.name, value: "\(workout.estimatedMinutes) min")
-                                }
+                            Button {
+                                if let existing = openLogs.first(where: { $0.isFreestyle }) { openLog = existing }
+                                else { openLog = FreeWorkout.start(in: context) }
+                            } label: {
+                                Label(openLogs.contains(where: { $0.isFreestyle }) ? "Resume open workout" : "Start an open workout", systemImage: "plus.circle")
                             }
-                        } header: {
-                            Text(weekHeader(week))
+                            .accessibilityIdentifier("openWorkout")
+                            Button { loggingCardio = true } label: { Label("Log cardio", systemImage: "heart.circle") }
+                                .accessibilityIdentifier("logCardio")
+                        } footer: {
+                            Text("Train off-plan: pick any exercises, including your own. It doesn't move your program on.")
+                        }
+                        MobilitySection()
+                        Section {
+                            LabeledContent("Program", value: program.name)
+                            LabeledContent("Sessions a week", value: program.sessionsPerWeekText)
+                            LabeledContent("Typical session", value: "about \(program.averageSessionMinutes) min")
+                        } footer: {
+                            Text("Preview any session here. Start your next one from Today.")
+                        }
+                        ForEach(program.weeks) { week in
+                            Section {
+                                ForEach(week.workouts) { workout in
+                                    NavigationLink {
+                                        WorkoutPreview(program: program, week: week, workout: workout)
+                                    } label: {
+                                        LabeledContent(workout.name, value: "\(workout.estimatedMinutes) min")
+                                    }
+                                }
+                            } header: {
+                                Text(weekHeader(week))
+                            }
                         }
                     }
+                    .listRowBackground(Color.surface)
                 }
                 .themedList()
                 .navigationTitle("Train")
@@ -875,14 +907,17 @@ struct WorkoutPreview: View {
 
     var body: some View {
         List {
-            Section {
-                Text("About \(workout.estimatedMinutes) min including a 7 minute warm-up and 5 minute cool-down.")
-                    .font(.footnote).foregroundStyle(.secondary)
+            Group { // themed rows
+                Section {
+                    Text("About \(workout.estimatedMinutes) min including a 7 minute warm-up and 5 minute cool-down.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                ForEach(workout.slots) { slot in
+                    Button { selected = slot } label: { SlotRow(slot: slot) }
+                        .accessibilityHint("Shows form cues and swaps")
+                }
             }
-            ForEach(workout.slots) { slot in
-                Button { selected = slot } label: { SlotRow(slot: slot) }
-                    .accessibilityHint("Shows form cues and swaps")
-            }
+            .listRowBackground(Color.surface)
         }
         .themedList()
         .navigationTitle(workout.name)

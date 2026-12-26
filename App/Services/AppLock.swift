@@ -5,6 +5,7 @@ import SteadyCore
 
 /// Locks the app after it has been in the background for the chosen time and
 /// unlocks it with Face ID / Touch ID, falling back to the device passcode.
+/// It never locks while a workout is in progress, so it can't get in the way between sets.
 /// The app never sees or stores face data: LocalAuthentication only reports
 /// whether the phone's owner authenticated.
 @Observable
@@ -13,7 +14,7 @@ final class AppLock {
     private(set) var isLocked = false
     var lastError: String?
     private(set) var enabled = false
-    private var policy = LockPolicy(timeout: 60)
+    private var policy = LockPolicy(timeout: TimeInterval(LockPolicy.defaultTimeoutSeconds))
     private var backgroundedAt: Date?
 
     /// UI tests pass -UITestBypassAuth so the lock can be exercised without a face.
@@ -25,16 +26,18 @@ final class AppLock {
         if !enabled { isLocked = false }
     }
 
-    func lockNow() {
-        if enabled { isLocked = true }
+    func lockNow(workoutInProgress: Bool = false) {
+        if enabled, !workoutInProgress { isLocked = true }
     }
 
     func didEnterBackground() {
         backgroundedAt = .now
     }
 
-    func willEnterForeground() {
-        if enabled, policy.shouldLock(backgroundedAt: backgroundedAt, now: .now) { isLocked = true }
+    func willEnterForeground(workoutInProgress: Bool = false) {
+        if enabled, policy.shouldLock(backgroundedAt: backgroundedAt, now: .now, workoutInProgress: workoutInProgress) {
+            isLocked = true
+        }
         backgroundedAt = nil
     }
 

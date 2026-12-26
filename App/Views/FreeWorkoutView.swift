@@ -161,13 +161,13 @@ struct FreeWorkoutView: View {
                             Button { try? context.save(); dismiss() } label: {
                                 Text("Save changes").font(.headline).frame(maxWidth: .infinity, minHeight: 52)
                             }
-                            .buttonStyle(.borderedProminent)
+                            .prominentButton()
                             .accessibilityIdentifier("saveChanges")
                         } else {
                             Button { if log.sets.isEmpty { confirmDiscard = true } else { confirmFinish = true } } label: {
                                 Text("Finish workout").font(.headline).frame(maxWidth: .infinity, minHeight: 52)
                             }
-                            .buttonStyle(.borderedProminent)
+                            .prominentButton()
                             .accessibilityIdentifier("finishWorkout")
                             Button("Discard workout", role: .destructive) { confirmDiscard = true }.font(.subheadline)
                         }
@@ -214,7 +214,7 @@ struct FreeWorkoutView: View {
                             Button("Undo last set", action: undoAction).frame(minHeight: 44)
                         }
                     }
-                    controls.background(.regularMaterial)
+                    controls.padding(.top, 10).themedBar()
                 }
             }
             .alert("Couldn’t update the set", isPresented: $saveError) { Button("OK", role: .cancel) {} }

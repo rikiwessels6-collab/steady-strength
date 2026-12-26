@@ -175,33 +175,36 @@ struct StartWorkoutSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                returnSection
-                readinessSection
-                if let note = week.phaseNote, week.lowFatigueOptional != true {
-                    Section("Week \(week.number) · \(week.phase ?? "")") { Text(note).font(.footnote) }
-                }
-                Section {
-                    ForEach(SessionVersion.allCases) { v in
-                        Button { version = v } label: {
-                            HStack {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(v.label).foregroundStyle(.primary)
-                                    Text("\(v.detail) About \(minutes(v)) min.").font(.footnote).foregroundStyle(.secondary)
+                Group { // themed rows
+                    returnSection
+                    readinessSection
+                    if let note = week.phaseNote, week.lowFatigueOptional != true {
+                        Section("Week \(week.number) · \(week.phase ?? "")") { Text(note).font(.footnote) }
+                    }
+                    Section {
+                        ForEach(SessionVersion.allCases) { v in
+                            Button { version = v } label: {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(v.label).foregroundStyle(.primary)
+                                        Text("\(v.detail) About \(minutes(v)) min.").font(.footnote).foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    if version == v { Image(systemName: "checkmark").foregroundStyle(.tint) }
                                 }
-                                Spacer()
-                                if version == v { Image(systemName: "checkmark").foregroundStyle(.tint) }
                             }
+                            .accessibilityAddTraits(version == v ? .isSelected : [])
+                            .accessibilityIdentifier("version-\(v.rawValue)")
                         }
-                        .accessibilityAddTraits(version == v ? .isSelected : [])
-                        .accessibilityIdentifier("version-\(v.rawValue)")
-                    }
-                } header: { Text("How much today?") } footer: {
-                    if week.lowFatigueOptional == true {
-                        Text("\(week.phase ?? "Lower-fatigue week"): \(week.phaseNote ?? "Low energy is a good choice if you're feeling run down.")")
-                    } else {
-                        Text("Short on time or energy? A shorter version keeps your progress going; the program itself doesn't change.")
+                    } header: { Text("How much today?") } footer: {
+                        if week.lowFatigueOptional == true {
+                            Text("\(week.phase ?? "Lower-fatigue week"): \(week.phaseNote ?? "Low energy is a good choice if you're feeling run down.")")
+                        } else {
+                            Text("Short on time or energy? A shorter version keeps your progress going; the program itself doesn't change.")
+                        }
                     }
                 }
+                .listRowBackground(Color.surface)
             }
             .onAppear { version = initialVersion }
             .navigationTitle(workout.name)
@@ -373,13 +376,13 @@ struct ActiveWorkoutView: View {
                             Button { try? context.save(); dismiss() } label: {
                                 Text("Save changes").font(.headline).frame(maxWidth: .infinity, minHeight: 52)
                             }
-                            .buttonStyle(.borderedProminent)
+                            .prominentButton()
                             .accessibilityIdentifier("saveChanges")
                         } else {
                             Button { confirmFinish = true } label: {
                                 Text("Finish workout").font(.headline).frame(maxWidth: .infinity, minHeight: 52)
                             }
-                            .buttonStyle(.borderedProminent)
+                            .prominentButton()
                             .accessibilityIdentifier("finishWorkout")
                             Button("Discard workout", role: .destructive) { confirmDiscard = true }
                                 .font(.subheadline)
@@ -425,7 +428,7 @@ struct ActiveWorkoutView: View {
                         } else {
                             HStack {
                                 Button("Finish workout") { confirmFinish = true }
-                                    .buttonStyle(.borderedProminent).frame(minHeight: 44)
+                                    .prominentButton().frame(minHeight: 44)
                                     .accessibilityIdentifier("quickFinishWorkout")
                                 if let undoAction {
                                     Button("Undo last set", action: undoAction).frame(minHeight: 44)
@@ -434,7 +437,9 @@ struct ActiveWorkoutView: View {
                             .padding(.horizontal)
                         }
                     }
-                    controls.background(.regularMaterial)
+                    controls
+                        .padding(.top, 10)
+                        .themedBar()
                 }
             }
             }
@@ -596,7 +601,7 @@ struct QuickSetPanel: View {
                 } label: {
                     Text("Log set").frame(maxWidth: .infinity, minHeight: 44)
                 }
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
                 .disabled(reps <= 0 || (loadable && (!(enteredWeight ?? weight).isFinite || (enteredWeight ?? weight) < 0)))
                 .accessibilityIdentifier("quickLogSet")
                 .accessibilityHint("\(item.name), \(setLabel)")
@@ -610,8 +615,11 @@ struct QuickSetPanel: View {
         .sheet(isPresented: $showDetails) {
             NavigationStack {
                 Form {
-                    Section { summary }
-                    Section { fields }
+                    Group { // themed rows
+                        Section { summary }
+                        Section { fields }
+                    }
+                    .listRowBackground(Color.surface)
                 }
                 .themedList()
                 .navigationTitle("Set details")
@@ -808,7 +816,7 @@ struct ExerciseCard: View {
                         Button("Use \(NumberText.format(WorkoutPlanner.scaled(suggestion.weight ?? 0, factor: log.loadFactor))) kg") {
                             log.acceptedSuggestions.append(item.exerciseId); try? context.save()
                         }
-                        .buttonStyle(.borderedProminent)
+                        .prominentButton()
                         .accessibilityIdentifier("acceptSuggestion")
                         Button("Keep \(NumberText.format(WorkoutPlanner.scaled(suggestion.previousWeight ?? 0, factor: log.loadFactor))) kg") {
                             log.declinedSuggestions.append(item.exerciseId); try? context.save()
@@ -1092,7 +1100,7 @@ struct RestTimerBar: View {
                 } else {
                     HStack(spacing: 10) {
                         ZStack {
-                            Circle().stroke(Color.white.opacity(0.12), lineWidth: 4)
+                            Circle().stroke(Color.hairline, lineWidth: 4)
                             Circle().trim(from: 0, to: total > 0 ? min(1, CGFloat(left) / CGFloat(total)) : 0)
                                 .stroke(LinearGradient.brand, style: StrokeStyle(lineWidth: 4, lineCap: .round))
                                 .rotationEffect(.degrees(-90))
@@ -1116,7 +1124,7 @@ struct RestTimerBar: View {
                     }
                 }
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(Color.ink)
             .padding(.horizontal, 18).padding(.vertical, 14)
             .background(Color.surfaceRaised, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Color.gold.opacity(0.35), lineWidth: 1))
@@ -1140,22 +1148,27 @@ struct SwapSheet: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    if item.exerciseId != item.originalExerciseId, let orig = content.library[item.originalExerciseId] {
-                        Button("Back to \(orig.name)") { onPick(orig.id); dismiss() }
-                    }
-                    ForEach(Substitution.options(item.originalExerciseId, library: content.library, available: equipment,
-                                                 maxDifficulty: maxDifficulty, limit: 8)) { ex in
-                        Button { onPick(ex.id); dismiss() } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(ex.name).foregroundStyle(.primary)
-                                Text(ex.cues).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
+                Group { // themed rows
+                    Section {
+                        if item.exerciseId != item.originalExerciseId, let orig = content.library[item.originalExerciseId] {
+                            Button("Back to \(orig.name)") { onPick(orig.id); dismiss() }
+                        }
+                        ForEach(Substitution.options(item.originalExerciseId, library: content.library, available: equipment,
+                                                     maxDifficulty: maxDifficulty, limit: 8)) { ex in
+                            Button { onPick(ex.id); dismiss() } label: {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(ex.name).foregroundStyle(.primary)
+                                    if !ex.shownCues.isEmpty {
+                                        Text(ex.shownCues).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
+                                    }
+                                }
                             }
                         }
+                    } footer: {
+                        Text(swapGuidance)
                     }
-                } footer: {
-                    Text(swapGuidance)
                 }
+                .listRowBackground(Color.surface)
             }
             .navigationTitle("Swap \(item.name)")
             .navigationBarTitleDisplayMode(.inline)

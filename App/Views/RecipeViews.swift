@@ -19,43 +19,46 @@ struct RecipeEditor: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    TextField("Name, for example Bolognese", text: $name)
-                        .accessibilityIdentifier("recipeName")
-                    Stepper(value: $servings, in: 1...24, step: 1) {
-                        LabeledContent("Makes", value: "\(NumberText.format(servings)) servings")
-                    }
-                    HStack {
-                        Text("Cooked weight (g, optional)")
-                        TextField("0", value: $cookedWeight, format: .number).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
-                    }
-                } footer: {
-                    Text("Weigh the finished dish if you can: cooking adds or loses water, so it makes logging by weight accurate.")
-                }
-                Section {
-                    ForEach(ingredients) { i in
+                Group { // themed rows
+                    Section {
+                        TextField("Name, for example Bolognese", text: $name)
+                            .accessibilityIdentifier("recipeName")
+                        Stepper(value: $servings, in: 1...24, step: 1) {
+                            LabeledContent("Makes", value: "\(NumberText.format(servings)) servings")
+                        }
                         HStack {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(i.name).lineLimit(2)
-                                Text("\(NumberText.format(i.grams)) g").font(.caption).foregroundStyle(.secondary)
+                            Text("Cooked weight (g, optional)")
+                            TextField("0", value: $cookedWeight, format: .number).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                        }
+                    } footer: {
+                        Text("Weigh the finished dish if you can: cooking adds or loses water, so it makes logging by weight accurate.")
+                    }
+                    Section {
+                        ForEach(ingredients) { i in
+                            HStack {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(i.name).lineLimit(2)
+                                    Text("\(NumberText.format(i.grams)) g").font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Text("\(Int(i.kcal.rounded())) kcal").font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
                             }
-                            Spacer()
-                            Text("\(Int(i.kcal.rounded())) kcal").font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
+                        }
+                        .onDelete { ingredients.remove(atOffsets: $0) }
+                        Button { adding = true } label: { Label("Add ingredient", systemImage: "plus") }
+                            .accessibilityIdentifier("addIngredient")
+                    } header: { Text("Ingredients, weighed raw") }
+                    if !ingredients.isEmpty {
+                        Section("Per serving") {
+                            let s = max(servings, 1)
+                            LabeledContent("Calories", value: "\(Int((totals.kcal / s).rounded())) kcal")
+                            LabeledContent("Protein", value: "\(Int((totals.protein / s).rounded())) g")
+                            LabeledContent("Carbs", value: "\(Int((totals.carbs / s).rounded())) g")
+                            LabeledContent("Fat", value: "\(Int((totals.fat / s).rounded())) g")
                         }
                     }
-                    .onDelete { ingredients.remove(atOffsets: $0) }
-                    Button { adding = true } label: { Label("Add ingredient", systemImage: "plus") }
-                        .accessibilityIdentifier("addIngredient")
-                } header: { Text("Ingredients, weighed raw") }
-                if !ingredients.isEmpty {
-                    Section("Per serving") {
-                        let s = max(servings, 1)
-                        LabeledContent("Calories", value: "\(Int((totals.kcal / s).rounded())) kcal")
-                        LabeledContent("Protein", value: "\(Int((totals.protein / s).rounded())) g")
-                        LabeledContent("Carbs", value: "\(Int((totals.carbs / s).rounded())) g")
-                        LabeledContent("Fat", value: "\(Int((totals.fat / s).rounded())) g")
-                    }
                 }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .navigationTitle(editing == nil ? "New recipe" : "Edit recipe")
@@ -114,19 +117,22 @@ struct IngredientPicker: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    Button { scanning = true } label: { Label("Scan a barcode", systemImage: "barcode.viewfinder") }
-                    if !query.trimmingCharacters(in: .whitespaces).isEmpty {
-                        Button { Task { await searchOnline() } } label: { Label("Search online for \"\(query)\"", systemImage: "magnifyingglass") }
+                Group { // themed rows
+                    Section {
+                        Button { scanning = true } label: { Label("Scan a barcode", systemImage: "barcode.viewfinder") }
+                        if !query.trimmingCharacters(in: .whitespaces).isEmpty {
+                            Button { Task { await searchOnline() } } label: { Label("Search online for \"\(query)\"", systemImage: "magnifyingglass") }
+                        }
+                        if let message { Text(message).font(.footnote).foregroundStyle(.secondary) }
                     }
-                    if let message { Text(message).font(.footnote).foregroundStyle(.secondary) }
+                    if !local.isEmpty {
+                        Section("Your foods") { ForEach(local) { row($0) } }
+                    }
+                    if !online.isEmpty {
+                        Section("Online") { ForEach(online) { row($0) } }
+                    }
                 }
-                if !local.isEmpty {
-                    Section("Your foods") { ForEach(local) { row($0) } }
-                }
-                if !online.isEmpty {
-                    Section("Online") { ForEach(online) { row($0) } }
-                }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .overlay { if searching { ProgressView() } }
@@ -218,34 +224,37 @@ struct RecipePortionSheet: View {
         let m = food.macros(grams: portionGrams)
         NavigationStack {
             Form {
-                Section {
-                    Picker("Portion", selection: $byWeight) {
-                        Text("Servings").tag(false)
-                        Text("Weight").tag(true)
-                    }
-                    .pickerStyle(.segmented)
-                    if byWeight {
-                        HStack {
-                            Text("Grams")
-                            TextField("0", value: $grams, format: .number).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                Group { // themed rows
+                    Section {
+                        Picker("Portion", selection: $byWeight) {
+                            Text("Servings").tag(false)
+                            Text("Weight").tag(true)
                         }
-                    } else {
-                        Stepper(value: $servings, in: 0.25...12, step: 0.25) {
-                            LabeledContent("Servings", value: NumberText.format(servings))
+                        .pickerStyle(.segmented)
+                        if byWeight {
+                            HStack {
+                                Text("Grams")
+                                TextField("0", value: $grams, format: .number).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                            }
+                        } else {
+                            Stepper(value: $servings, in: 0.25...12, step: 0.25) {
+                                LabeledContent("Servings", value: NumberText.format(servings))
+                            }
                         }
+                    } footer: {
+                        Text("The recipe makes \(NumberText.format(recipe.servings)) servings, \(Int(recipe.totalWeight.rounded())) g in all.")
                     }
-                } footer: {
-                    Text("The recipe makes \(NumberText.format(recipe.servings)) servings, \(Int(recipe.totalWeight.rounded())) g in all.")
+                    Section("This portion") {
+                        LabeledContent("Calories", value: "\(Int(m.kcal.rounded())) kcal")
+                        LabeledContent("Protein", value: "\(Int(m.protein.rounded())) g")
+                        LabeledContent("Carbs", value: "\(Int(m.carbs.rounded())) g")
+                        LabeledContent("Fat", value: "\(Int(m.fat.rounded())) g")
+                    }
+                    Section {
+                        Button("Edit recipe") { editing = true }
+                    }
                 }
-                Section("This portion") {
-                    LabeledContent("Calories", value: "\(Int(m.kcal.rounded())) kcal")
-                    LabeledContent("Protein", value: "\(Int(m.protein.rounded())) g")
-                    LabeledContent("Carbs", value: "\(Int(m.carbs.rounded())) g")
-                    LabeledContent("Fat", value: "\(Int(m.fat.rounded())) g")
-                }
-                Section {
-                    Button("Edit recipe") { editing = true }
-                }
+                .listRowBackground(Color.surface)
             }
             .themedList()
             .navigationTitle(recipe.name)

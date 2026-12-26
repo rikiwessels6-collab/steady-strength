@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import SteadyCore
 
 struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
@@ -7,10 +8,17 @@ struct RootView: View {
     @Query private var settings: [AppSettings]
     @Query private var customExercises: [CustomExercise]
     @Query private var customPrograms: [CustomProgram]
+    @Query(filter: #Predicate<WorkoutLog> { $0.finishedAt == nil }) private var openWorkouts: [WorkoutLog]
     @State private var lock = AppLock()
     @State private var content = ContentStore()
 
     private var current: AppSettings? { settings.first }
+
+    /// True while a workout is unfinished and was started, or had a set logged, in the last 3 hours.
+    private var workoutInProgress: Bool {
+        let latest = openWorkouts.map { log in ([log.startedAt] + log.sets.map(\.completedAt)).max() ?? log.startedAt }
+        return LockPolicy.workoutInProgress(lastActivity: latest, now: .now)
+    }
 
     var body: some View {
         ZStack {
@@ -37,7 +45,7 @@ struct RootView: View {
         }
         .environment(lock)
         .environment(content)
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ThemeStore.shared.palette.scheme)
         .tint(Color.gold)
         .task {
             await content.load()
@@ -47,8 +55,9 @@ struct RootView: View {
                 context.insert(AppSettings())
                 try? context.save()
             }
+            SettingsUpkeep.run(context)
             syncLock()
-            lock.lockNow()
+            lock.lockNow(workoutInProgress: workoutInProgress)
             backupIfDue()
             if ProcessInfo.processInfo.arguments.contains("-UITestForceLock") {
                 lock.configure(enabled: true, timeoutSeconds: 0)
@@ -68,7 +77,7 @@ struct RootView: View {
             switch phase {
             case .background: lock.didEnterBackground()
             case .active:
-                lock.willEnterForeground()
+                lock.willEnterForeground(workoutInProgress: workoutInProgress)
                 backupIfDue()
             default: break
             }
@@ -96,7 +105,7 @@ struct LockScreen: View {
 
     var body: some View {
         ZStack {
-            Color("Plum").ignoresSafeArea()
+            Color.night.ignoresSafeArea()
             VStack(spacing: 24) {
                 Spacer()
                 Image(systemName: "lock.fill")
@@ -105,11 +114,11 @@ struct LockScreen: View {
                     .accessibilityHidden(true)
                 Text("Steady Strength is locked")
                     .font(.title2.bold())
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.ink)
                 if let error = lock.lastError {
                     Text(error)
                         .font(.callout)
-                        .foregroundStyle(.white.opacity(0.85))
+                        .foregroundStyle(Color.inkMuted)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)
                 }
@@ -139,10 +148,10 @@ struct LockScreen: View {
 struct PrivacyShield: View {
     var body: some View {
         ZStack {
-            Color("Plum").ignoresSafeArea()
+            Color.night.ignoresSafeArea()
             Text("Steady Strength")
                 .font(.title.bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.ink)
         }
         .accessibilityHidden(true)
     }
