@@ -180,6 +180,7 @@ struct CheckInSheet: View {
     @FocusState private var focused: Bool
 
     private var metrics: [String] { settings?.metrics ?? content.checkIn.customMetricsDefault }
+    private var healthOn: Bool { appSettings.first?.consents[DataType.appleHealth.rawValue] != nil }
 
     var body: some View {
         NavigationStack {
@@ -187,14 +188,21 @@ struct CheckInSheet: View {
                 Section {
                     DatePicker("Date", selection: $date, in: ...Date.now, displayedComponents: .date)
                     numberRow("Weight", "kg", $weight)
-                    numberRow("Sleep (average a night)", "h", $sleep)
-                    HStack {
-                        Text("Steps (average a day)")
-                        TextField("steps", value: $steps, format: .number).keyboardType(.numberPad).multilineTextAlignment(.trailing)
-                            .focused($focused)
+                } footer: {
+                    if !healthOn {
+                        Text("Sleep and steps come from Apple Health. Turn it on in Settings to add them to your check-ins.")
                     }
                 }
-                if appSettings.first?.consents[DataType.appleHealth.rawValue] != nil {
+                if healthOn {
+                    // Sleep and steps are read from Apple Health only; there's no typing them in.
+                    Section {
+                        LabeledContent("Sleep (average a night)", value: sleep.map { String(format: "%.1f h", $0) } ?? "No data yet")
+                            .accessibilityIdentifier("checkInSleep")
+                        LabeledContent("Steps (average a day)", value: steps.map { $0.formatted() } ?? "No data yet")
+                            .accessibilityIdentifier("checkInSteps")
+                    } header: { Text("From Apple Health") }
+                }
+                if healthOn {
                     Section {
                         Button {
                             Task {
@@ -245,6 +253,11 @@ struct CheckInSheet: View {
                 ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Done") { focused = false } }
             }
             .onAppear { if weight == nil { weight = startWeight } }
+            .task {
+                guard healthOn else { return }
+                if let avg = SleepMath.average(await HealthService.nightlySleep(days: 7)) { sleep = (avg * 10).rounded() / 10 }
+                if let s = await HealthService.averageDailySteps() { steps = s }
+            }
         }
     }
 

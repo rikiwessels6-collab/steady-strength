@@ -1149,7 +1149,9 @@ struct SwapSheet: View {
                         Button { onPick(ex.id); dismiss() } label: {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(ex.name).foregroundStyle(.primary)
-                                Text(ex.cues).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
+                                if !ex.shownCues.isEmpty {
+                                    Text(ex.shownCues).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
+                                }
                             }
                         }
                     }

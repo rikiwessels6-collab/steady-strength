@@ -22,6 +22,9 @@ struct MainTabView: View {
     @Environment(\.modelContext) private var context
     @State private var tab: AppTab = .today
     @State private var foodNavigation = FoodDraftNavigation()
+    @Query private var appSettings: [AppSettings]
+    /// "Track food" in Settings; off hides the Food tab (everything logged is kept).
+    private var foodOn: Bool { appSettings.first?.showFoodTracking ?? true }
 
     var body: some View {
         TabView(selection: $tab) {
@@ -31,9 +34,11 @@ struct MainTabView: View {
             TrainView()
                 .tabItem { Label("Train", systemImage: "dumbbell") }
                 .tag(AppTab.train)
-            FoodView()
-                .tabItem { Label("Food", systemImage: "fork.knife") }
-                .tag(AppTab.food)
+            if foodOn {
+                FoodView()
+                    .tabItem { Label("Food", systemImage: "fork.knife") }
+                    .tag(AppTab.food)
+            }
             ProgressTabView()
                 .tabItem { Label("Progress", systemImage: "chart.xyaxis.line") }
                 .tag(AppTab.progress)
@@ -41,14 +46,15 @@ struct MainTabView: View {
                 .tabItem { Label("Settings", systemImage: "gearshape") }
                 .tag(AppTab.settings)
         }
-        .environment(\.showTab, { tab = $0 })
+        .environment(\.showTab, { if $0 != .food || foodOn { tab = $0 } })
         .environment(foodNavigation)
-        .onChange(of: foodNavigation.request?.id) { _, request in if request != nil { tab = .food } }
+        .onChange(of: foodNavigation.request?.id) { _, request in if request != nil && foodOn { tab = .food } }
         .onAppear {
             foodNavigation.load(in: context)
-            if NotificationRouter.shared.openMeal != nil { tab = .food }
+            if NotificationRouter.shared.openMeal != nil && foodOn { tab = .food }
         }
-        .onChange(of: NotificationRouter.shared.openMeal) { _, meal in if meal != nil { tab = .food } }
+        .onChange(of: NotificationRouter.shared.openMeal) { _, meal in if meal != nil && foodOn { tab = .food } }
+        .onChange(of: foodOn) { _, on in if !on && tab == .food { tab = .today } }
     }
 }
 
@@ -97,7 +103,7 @@ struct TodayView: View {
         let t = totals(today)
         let w = water.filter { Calendar.current.isDateInToday($0.date) }.reduce(0) { $0 + $1.ml }
         let plan = plans.first
-        return "\(plan?.programId ?? "")-\(plan?.nextSessionIndex ?? 0)-\(Int(t.kcal))-\(Int(t.protein))-\(w)-\(food.first?.calories ?? 0)-\(scenePhase == .active)-\(logs.count)"
+        return "\(plan?.programId ?? "")-\(plan?.nextSessionIndex ?? 0)-\(Int(t.kcal))-\(Int(t.protein))-\(w)-\(food.first?.calories ?? 0)-\(scenePhase == .active)-\(logs.count)-\(appSettings.first?.showExtraTrackers == true)"
     }
 
     /// Writes what the home and lock screen widgets show, and asks them to redraw if it changed.
@@ -126,7 +132,8 @@ struct TodayView: View {
                                       kcalTarget: food.first?.calories ?? 0, kcalEaten: Int(t.kcal.rounded()),
                                       proteinTarget: food.first?.protein ?? 0, proteinEaten: Int(t.protein.rounded()),
                                       waterMl: water.filter { Calendar.current.isDateInToday($0.date) }.reduce(0) { $0 + $1.ml },
-                                      waterGoalMl: checkIns.first?.waterGoalMl ?? 2500, sleepHours: sleep, streakWeeks: streak)
+                                      waterGoalMl: checkIns.first?.waterGoalMl ?? 2500, sleepHours: sleep, streakWeeks: streak,
+                                      showWater: appSettings.first?.showExtraTrackers == true)
         if snapshot.save() { WidgetCenter.shared.reloadAllTimelines() }
     }
 
@@ -175,11 +182,13 @@ struct TodayView: View {
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("doneToday")
                     }
-                    if let n = food.first {
-                        let range = Calendar.current.dayRange(.now)
-                        FoodCard(plan: n, totals: totals(foodEntries.filter { $0.eatenAt >= range.0 && $0.eatenAt < range.1 }))
+                    if appSettings.first?.showFoodTracking ?? true {
+                        if let n = food.first {
+                            let range = Calendar.current.dayRange(.now)
+                            FoodCard(plan: n, totals: totals(foodEntries.filter { $0.eatenAt >= range.0 && $0.eatenAt < range.1 }))
+                        }
+                        foodShortcuts
                     }
-                    foodShortcuts
                     if let c = checkIns.first {
                         Button { showTab(.progress) } label: { CheckInCard(settings: c) }
                             .buttonStyle(.plain)
@@ -411,10 +420,12 @@ struct DayAndWeekSection: View {
     @AppStorage("upcomingWorkoutAdjustment") private var adjustmentData = Data()
 
     private var healthOn: Bool { appSettings.first?.consents[DataType.appleHealth.rawValue] != nil }
+    /// Daily habits, fasting and supplements show only with "Extra trackers" on in Settings.
+    private var extraTrackers: Bool { appSettings.first?.showExtraTrackers == true }
 
     var body: some View {
         Section("Your day and week") {
-            if let c = checkIns.first {
+            if extraTrackers, let c = checkIns.first {
                 let range = Calendar.current.dayRange(.now)
                 HabitsCard(settings: c, proteinTarget: food.first?.protein ?? 0,
                            protein: totals(foodEntries.filter { $0.eatenAt >= range.0 && $0.eatenAt < range.1 }).protein,
@@ -438,19 +449,21 @@ struct DayAndWeekSection: View {
                 SleepCard(goalHours: c.sleepGoalHours, healthOn: healthOn)
                     .cardRow()
             }
-            NavigationLink {
-                WellnessView()
-            } label: {
-                Label {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Wellness tools")
-                        Text("Fasting and supplements").font(.footnote).foregroundStyle(Color.inkMuted)
+            if extraTrackers {
+                NavigationLink {
+                    WellnessView()
+                } label: {
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Wellness tools")
+                            Text("Fasting and supplements").font(.footnote).foregroundStyle(Color.inkMuted)
+                        }
+                    } icon: {
+                        Image(systemName: "leaf.circle.fill").foregroundStyle(Color.emerald)
                     }
-                } icon: {
-                    Image(systemName: "leaf.circle.fill").foregroundStyle(Color.emerald)
                 }
+                .accessibilityIdentifier("wellnessTools")
             }
-            .accessibilityIdentifier("wellnessTools")
         }
     }
 }

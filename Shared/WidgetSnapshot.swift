@@ -15,6 +15,8 @@ struct WidgetSnapshot: Codable, Equatable {
     var waterGoalMl: Int
     var sleepHours: Double?
     var streakWeeks: Int
+    /// False when "Extra trackers" is off in the app, so the widget leaves out water. Missing in older snapshots (shown).
+    var showWater: Bool? = nil
 
     static let appGroup = "group.au.com.rwfitness.steadystrength"
     private static let fileName = "widget-snapshot.json"

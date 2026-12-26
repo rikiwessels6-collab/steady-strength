@@ -145,7 +145,7 @@ struct SettingsView: View {
                         }
                         if let healthMessage { Text(healthMessage).font(.footnote).foregroundStyle(.secondary) }
                     } header: { Text("Apple Health") } footer: {
-                        Text("Reads your daily steps, workouts and body weight so your check-in can fill itself in and Progress can show your week. Finished workouts are saved to Health only if you switch that on, so they count towards your Activity rings. Nothing is shared. To change what the app can read, open the iPhone Settings app, then Health, then Data Access.")
+                        Text("Reads your daily steps, sleep, workouts and body weight so your check-in can fill itself in and Progress can show your week. Finished workouts are saved to Health only if you switch that on, so they count towards your Activity rings. Nothing is shared. To change what the app can read, open the iPhone Settings app, then Health, then Data Access.")
                     }
                     Section {
                         Toggle("Remind me", isOn: Binding(
@@ -198,7 +198,7 @@ struct SettingsView: View {
                     } header: { Text("Reminders") } footer: {
                         Text("A reminder on your training days and your check-in day, and an alert when a rest timer ends so you can lock your phone between sets. They're set on this phone only.")
                     }
-                    MealReminderSection(settings: s)
+                    if s.showFoodTracking { MealReminderSection(settings: s) }
                     Section("Security") {
                         Toggle("Lock with \(AppLock.biometryName)", isOn: Binding(get: { s.lockEnabled }, set: { s.lockEnabled = $0 }))
                             .accessibilityIdentifier("lockToggle")
@@ -208,10 +208,31 @@ struct SettingsView: View {
                         .disabled(!s.lockEnabled)
                     }
                 }
+                if let s = settings.first {
+                    Section {
+                        Toggle("Track food", isOn: Binding(get: { s.showFoodTracking }, set: { on in
+                            s.showFoodTracking = on
+                            try? context.save()
+                            Task { await MealReminderService.refresh(context) }
+                        }))
+                        .accessibilityIdentifier("foodTrackingToggle")
+                    } header: { Text("Food") } footer: {
+                        Text("Off hides the Food tab, the food card on Today and meal reminders. Your weights still go up from your training. Everything you logged, your saved meals and recipes stay on your phone and in your backups, and come back when you switch it on.")
+                    }
+                    Section {
+                        Toggle("Show extra trackers", isOn: Binding(get: { s.showExtraTrackers == true },
+                                                                    set: { s.showExtraTrackers = $0 }))
+                            .accessibilityIdentifier("extraTrackersToggle")
+                    } header: { Text("Extra trackers") } footer: {
+                        Text("Daily habits (water, protein, steps and sleep ticks), fasting and supplements, on Progress. Turning this off only hides them: anything you logged stays on your phone and in your backups.")
+                    }
+                }
                 if let c = checkInSettings.first {
                     Section {
-                        Stepper(value: Binding(get: { c.waterGoalMl }, set: { c.waterGoalMl = $0 }), in: 500...6000, step: 250) {
-                            LabeledContent("Water", value: "\(NumberText.format(Double(c.waterGoalMl) / 1000)) L")
+                        if settings.first?.showExtraTrackers == true {
+                            Stepper(value: Binding(get: { c.waterGoalMl }, set: { c.waterGoalMl = $0 }), in: 500...6000, step: 250) {
+                                LabeledContent("Water", value: "\(NumberText.format(Double(c.waterGoalMl) / 1000)) L")
+                            }
                         }
                         Stepper(value: Binding(get: { c.stepsGoal }, set: { c.stepsGoal = $0 }), in: 1000...30000, step: 500) {
                             LabeledContent("Steps", value: c.stepsGoal.formatted())
@@ -220,7 +241,7 @@ struct SettingsView: View {
                             LabeledContent("Sleep", value: "\(NumberText.format(c.sleepGoalHours)) h")
                         }
                     } header: { Text("Daily goals") } footer: {
-                        Text("Used by Daily habits on Progress. Protein comes from your food targets.")
+                        Text("Used on Progress. Steps and sleep come from Apple Health; protein comes from your food targets.")
                     }
                 }
                 if let s = settings.first {

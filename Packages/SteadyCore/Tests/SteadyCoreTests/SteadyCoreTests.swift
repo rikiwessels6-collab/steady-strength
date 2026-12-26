@@ -163,6 +163,22 @@ final class ContentTests: XCTestCase {
         XCTAssertEqual(content.checkIn.dailyStepsGoal, 10500)
         XCTAssertEqual(content.checkIn.measurementSites.count, 8)
     }
+
+    func testDraftCuesAreHiddenAndCheckedOnesShow() throws {
+        let drafts = content.library.values.filter { !$0.isCustom && $0.cuesAwaitingReview }
+        XCTAssertFalse(drafts.isEmpty)
+        XCTAssertTrue(drafts.allSatisfy { $0.shownCues.isEmpty })
+        let checked = content.library.values.filter { !$0.isCustom && !$0.cuesAwaitingReview && !$0.cues.isEmpty }
+        XCTAssertFalse(checked.isEmpty)
+        XCTAssertTrue(checked.allSatisfy { $0.shownCues == $0.cues })
+    }
+
+    func testIntermediate18IsNotOfferedButStillLoadsForAnyoneOnIt() throws {
+        XCTAssertNotNil(content.program("rw-intermediate-18wk"))
+        for showDraft in [true, false] {
+            XCTAssertFalse(content.catalogue(showDraft: showDraft).contains { $0.id == "rw-intermediate-18wk" })
+        }
+    }
 }
 
 final class SubstitutionTests: XCTestCase {
@@ -285,5 +301,29 @@ final class TrainingTests: XCTestCase {
         XCTAssertFalse(p.shouldLock(backgroundedAt: t0, now: t0.addingTimeInterval(59)))
         XCTAssertTrue(p.shouldLock(backgroundedAt: t0, now: t0.addingTimeInterval(60)))
         XCTAssertTrue(LockPolicy(timeout: 0).shouldLock(backgroundedAt: t0, now: t0))
+    }
+
+    func testLockWaitsForAWorkoutAndDefaultsToFiveMinutes() {
+        let t0 = Date(timeIntervalSince1970: 0)
+        let p = LockPolicy(timeout: 300)
+        XCTAssertFalse(p.shouldLock(backgroundedAt: t0, now: t0.addingTimeInterval(3600), workoutInProgress: true))
+        XCTAssertTrue(p.shouldLock(backgroundedAt: t0, now: t0.addingTimeInterval(300), workoutInProgress: false))
+        XCTAssertFalse(p.shouldLock(backgroundedAt: t0, now: t0.addingTimeInterval(299), workoutInProgress: false))
+        // A set an hour ago keeps the workout in progress; a session untouched for 3 hours doesn't.
+        let now = t0.addingTimeInterval(10 * 3600)
+        XCTAssertTrue(LockPolicy.workoutInProgress(lastActivity: [now.addingTimeInterval(-3600)], now: now))
+        XCTAssertFalse(LockPolicy.workoutInProgress(lastActivity: [now.addingTimeInterval(-3 * 3600)], now: now))
+        XCTAssertFalse(LockPolicy.workoutInProgress(lastActivity: [], now: now))
+        // The old 1-minute default moves to 5 minutes; other choices stay.
+        XCTAssertEqual(LockPolicy.defaultTimeoutSeconds, 300)
+        XCTAssertEqual(LockPolicy.upgradedTimeout(60), 300)
+        for kept in [0, 300, 900] { XCTAssertEqual(LockPolicy.upgradedTimeout(kept), kept) }
+    }
+
+    func testExtraTrackersStartOffUnlessSomethingWasLogged() {
+        XCTAssertFalse(ExtraTrackers.initialSetting(waterEntries: 0, fastingSessions: 0, supplements: 0))
+        XCTAssertTrue(ExtraTrackers.initialSetting(waterEntries: 1, fastingSessions: 0, supplements: 0))
+        XCTAssertTrue(ExtraTrackers.initialSetting(waterEntries: 0, fastingSessions: 2, supplements: 0))
+        XCTAssertTrue(ExtraTrackers.initialSetting(waterEntries: 0, fastingSessions: 0, supplements: 1))
     }
 }

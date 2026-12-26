@@ -40,11 +40,23 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(nextSession.waitForExistence(timeout: 10))
         XCTAssertTrue(nextSession.label.contains("Full Body A"), nextSession.label)
 
-        // Today keeps the workout, food and check-in; habits, sleep and wellness live on Progress.
+        // Today keeps the workout, food and check-in. Habits and wellness tools are extra trackers: off for a new install.
         let habits = app.staticTexts.matching(NSPredicate(format: "label == %@", "DAILY HABITS")).firstMatch
         XCTAssertTrue(app.buttons["todayCheckIn"].exists)
         XCTAssertFalse(app.buttons["wellnessTools"].exists)
         XCTAssertFalse(habits.exists)
+        app.tabBars.buttons["Progress"].firstMatch.tap()
+        XCTAssertTrue(app.tabBars.buttons["Progress"].firstMatch.isSelected)
+        sleep(1)
+        XCTAssertFalse(habits.exists)
+        XCTAssertFalse(app.buttons["wellnessTools"].exists)
+
+        // Switching them on in Settings brings them back on Progress.
+        app.tabBars.buttons["Settings"].firstMatch.tap()
+        let toggle = app.switches["extraTrackersToggle"]
+        for _ in 0..<12 where !toggle.isHittable { app.swipeUp() }
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
         app.tabBars.buttons["Progress"].firstMatch.tap()
         XCTAssertTrue(habits.waitForExistence(timeout: 5))
         let wellness = app.buttons["wellnessTools"]
