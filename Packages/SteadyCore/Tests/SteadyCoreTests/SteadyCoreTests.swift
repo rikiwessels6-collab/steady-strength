@@ -113,8 +113,9 @@ final class ContentTests: XCTestCase {
         XCTAssertEqual(ProgramRules.weekRules(from: mine), Array(rules.prefix(4)))
         let slot = try XCTUnwrap(mine.weeks[0].workouts[0].slots.first)
         let planned = PlannedExercise(slot: slot)
-        let history = [ExerciseHistory(date: .now, sets: Array(repeating: LoggedSet(weight: 10, reps: 15), count: 3),
-                                       targetSets: 3, targetTop: [15, 15, 15], targetMin: [12, 12, 12], maxRPE: nil)]
+        let good = ExerciseHistory(date: .now, sets: Array(repeating: LoggedSet(weight: 10, reps: 15), count: 3),
+                                   targetSets: 3, targetTop: [15, 15, 15], targetMin: [12, 12, 12], maxRPE: nil)
+        let history = [good, good]   // two good sessions in a row
         let next = Progression.suggest(for: planned, exercise: content.library["face_pull"], history: history, oneRepMaxes: [:])
         XCTAssertEqual(next.kind, .increase)
         XCTAssertEqual(next.weight, 11)   // face pulls are an accessory: the 1 kg step

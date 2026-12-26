@@ -56,12 +56,28 @@ enum WorkoutPlanner {
     }
 
     /// Today's suggested weight. Program sessions and open workouts both come here, so they share one set of rules.
+    /// - today: the session being logged, so an easier session holds the weight.
+    /// - plan: today's exercises, so an exercise that appears twice (a top set, then back-off sets) keeps a weight for each.
     static func suggestion(for item: PlannedExercise, exercise: Exercise?, logs: [WorkoutLog],
-                           trainingPlan: TrainingPlan?) -> LoadSuggestion {
+                           trainingPlan: TrainingPlan?, content: BundledContent? = nil,
+                           today: WorkoutLog? = nil, plan: [PlannedExercise] = []) -> LoadSuggestion {
         let steps = trainingPlan?.weightSteps ?? .standard
-        return Progression.suggest(for: item, exercise: exercise, history: history(item.exerciseId, logs: logs),
+        let same = plan.filter { $0.exerciseId == item.exerciseId }
+        let index = same.firstIndex { $0.id == item.id } ?? 0
+        return Progression.suggest(for: item, exercise: exercise,
+                                   history: history(item.exerciseId, logs: logs, content: content,
+                                                    occurrence: index, of: max(same.count, 1)),
                                    oneRepMaxes: trainingPlan?.oneRepMaxes ?? [:],
-                                   increment: steps.step(for: exercise))
+                                   increment: steps.step(for: exercise),
+                                   lightToday: today.map { isLight($0, content: content) } ?? false)
+    }
+
+    /// An easier session: an easy (deload) week in its program, the Low energy version, or a lowered load
+    /// (the readiness check or the lighter session after a break). Weights hold in it and it doesn't count towards an increase.
+    static func isLight(_ log: WorkoutLog, content: BundledContent?) -> Bool {
+        if log.version == .lowEnergy || log.loadFactor < 0.999 { return true }
+        guard !log.isFreestyle, let program = content?.program(log.programId) else { return false }
+        return program.weeks.first { $0.number == log.weekNumber }?.isDeload == true
     }
 
     static func baseWeight(for suggestion: LoadSuggestion, item: PlannedExercise,
@@ -91,11 +107,20 @@ enum WorkoutPlanner {
               !log.sets.contains(where: { $0.slotOrder == item.id && $0.setIndex == index }) else { return nil }
         let set = SetLog(exerciseId: item.exerciseId, slotOrder: item.id, setIndex: index, weight: weight, reps: reps,
                          rpe: nil, targetSets: item.sets, targetReps: item.targetReps(set: index),
-                         minReps: item.minimumReps(set: index), maxRPE: item.effortType == .rpe ? item.effortMax : nil)
+                         minReps: item.minimumReps(set: index), maxRPE: effortCeiling(item))
         context.insert(set)
         set.workout = log
         do { try context.save(); return set }
         catch { context.rollback(); throw error }
+    }
+
+    /// The planned effort ceiling on the RPE scale: the top RPE, or 10 minus the fewest reps in reserve.
+    static func effortCeiling(_ item: PlannedExercise) -> Double? {
+        switch item.effortType {
+        case .some(.rpe): return item.effortMax
+        case .some(.rir): return item.effortMin.map { max(0, 10 - $0) }
+        case .none: return nil
+        }
     }
 
     /// "Last time (12 Nov): 60 kg × 8, 8, 7", from the most recent finished session with this exercise.
@@ -107,16 +132,22 @@ enum WorkoutPlanner {
     }
 
     /// Past finished sessions of one exercise, oldest first, for progression.
-    static func history(_ exerciseId: String, logs: [WorkoutLog]) -> [ExerciseHistory] {
+    /// - occurrence / count: today's slot is number `occurrence` of `count` slots with this exercise; with more
+    ///   than one, each past session contributes only its matching slot.
+    static func history(_ exerciseId: String, logs: [WorkoutLog], content: BundledContent? = nil,
+                        occurrence: Int = 0, of count: Int = 1) -> [ExerciseHistory] {
         logs.filter { $0.finishedAt != nil }
             .sorted { $0.startedAt < $1.startedAt }
             .compactMap { log in
-                let sets = log.sets.filter { $0.exerciseId == exerciseId }.sorted { $0.setIndex < $1.setIndex }
+                let mine = log.sets.filter { $0.exerciseId == exerciseId }
+                let groups = Dictionary(grouping: mine, by: \.slotOrder).sorted { $0.key < $1.key }.map(\.value)
+                let sets = Progression.slotSets(groups, index: occurrence, count: count).sorted { $0.setIndex < $1.setIndex }
                 guard let first = sets.first else { return nil }
                 return ExerciseHistory(date: log.startedAt,
                                        sets: sets.map { LoggedSet(weight: $0.weight, reps: $0.reps, rpe: $0.rpe) },
                                        targetSets: first.targetSets, targetTop: sets.map(\.targetReps),
-                                       targetMin: sets.map(\.minReps), maxRPE: first.maxRPE)
+                                       targetMin: sets.map(\.minReps), maxRPE: first.maxRPE,
+                                       light: isLight(log, content: content))
             }
     }
 }
@@ -297,7 +328,8 @@ struct ActiveWorkoutView: View {
                         VStack(spacing: 6) {
                         ExerciseCard(item: item, log: log, exercise: ex,
                                      suggestion: WorkoutPlanner.suggestion(for: item, exercise: ex,
-                                                                           logs: previousLogs, trainingPlan: trainingPlan),
+                                                                           logs: previousLogs, trainingPlan: trainingPlan,
+                                                                           content: content, today: log, plan: all),
                                      isSwapped: item.exerciseId != item.originalExerciseId,
                                      canSwap: !isExtra,
                                      lastTime: WorkoutPlanner.lastTime(item.exerciseId, logs: logs.filter { $0 !== log }),
@@ -373,7 +405,8 @@ struct ActiveWorkoutView: View {
                             let exercise = content.library[item.exerciseId]
                             let previous = log.sets.filter { $0.slotOrder == item.id }.max { $0.setIndex < $1.setIndex }
                             let suggestion = WorkoutPlanner.suggestion(for: item, exercise: exercise,
-                                                                      logs: previousLogs, trainingPlan: trainingPlan)
+                                                                      logs: previousLogs, trainingPlan: trainingPlan,
+                                                                      content: content, today: log, plan: all)
                             QuickSetPanel(item: item, index: upcoming.setIndex,
                                           setCount: item.sets + (log.extraSets[item.id] ?? 0),
                                           loadable: exercise?.loadable ?? true,
