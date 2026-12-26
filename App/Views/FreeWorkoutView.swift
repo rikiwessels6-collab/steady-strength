@@ -132,7 +132,8 @@ struct FreeWorkoutView: View {
                         VStack(spacing: 6) {
                             ExerciseCard(item: item, log: log, exercise: ex,
                                          suggestion: WorkoutPlanner.suggestion(for: item, exercise: ex,
-                                                                               logs: logs.filter { $0 !== log }, trainingPlan: plan),
+                                                                               logs: logs.filter { $0 !== log }, trainingPlan: plan,
+                                                                               content: content, today: log, plan: items),
                                          isSwapped: false, canSwap: false,
                                          lastTime: WorkoutPlanner.lastTime(item.exerciseId, logs: logs.filter { $0 !== log }),
                                          focused: $focused,
@@ -192,7 +193,8 @@ struct FreeWorkoutView: View {
                             let exercise = content.library[item.exerciseId]
                             let history = logs.filter { $0 !== log }
                             let suggestion = WorkoutPlanner.suggestion(for: item, exercise: exercise,
-                                                                       logs: history, trainingPlan: plans.first)
+                                                                       logs: history, trainingPlan: plans.first,
+                                                                       content: content, today: log, plan: items)
                             let previous = log.sets.filter { $0.slotOrder == item.id }.max { $0.setIndex < $1.setIndex }
                             QuickSetPanel(item: item, index: upcoming.setIndex, setCount: item.sets,
                                           loadable: exercise?.loadable ?? true,

@@ -49,8 +49,8 @@ struct ProgramBuilderView: View {
                         .accessibilityIdentifier("usesProgramRules")
                 } footer: {
                     Text(draft.usesProgramRules
-                         ? "Every week repeats these sessions, with the same weekly plan as the built-in programs: each week sets the effort (reps in reserve) and offers the easier weeks. Weights go up from what you log: reach the top of the rep range on every set and the app suggests more."
-                         : "Every week repeats these sessions, with the effort you set on each exercise. Weights go up from what you log: reach the top of the rep range on every set and the app suggests more.")
+                         ? "Every week repeats these sessions, with the same weekly plan as the built-in programs: each week sets the effort (reps in reserve) and offers the easier weeks. Weights go up from what you log: reach the top of the rep range on every set in two sessions in a row and the app suggests more."
+                         : "Every week repeats these sessions, with the effort you set on each exercise. Weights go up from what you log: reach the top of the rep range on every set in two sessions in a row and the app suggests more.")
                 }
                 Section {
                     ForEach($draft.workouts) { $w in

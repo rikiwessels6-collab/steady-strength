@@ -14,9 +14,17 @@ final class ProgressionTests: XCTestCase {
         PlannedExercise(slot: RetiredBeginnerFixture.gobletSlot)
     }
 
-    func h(_ w: Double, _ reps: [Int], rpe: Double? = nil, sets: Int = 2) -> ExerciseHistory {
+    func h(_ w: Double, _ reps: [Int], rpe: Double? = nil, sets: Int = 2, top: Int = 12, min: Int = 10,
+           maxRPE: Double? = 6, light: Bool = false) -> ExerciseHistory {
         ExerciseHistory(date: .now, sets: reps.map { LoggedSet(weight: w, reps: $0, rpe: rpe) }, targetSets: sets,
-                        targetTop: Array(repeating: 12, count: sets), targetMin: Array(repeating: 10, count: sets), maxRPE: 6)
+                        targetTop: Array(repeating: top, count: sets), targetMin: Array(repeating: min, count: sets),
+                        maxRPE: maxRPE, light: light)
+    }
+
+    /// A planned exercise with fixed reps, like the RW workbooks (3 x 6, then 3 x 8 from week 5).
+    func fixed(_ reps: Int, sets: Int = 3) -> PlannedExercise {
+        PlannedExercise(moduleExerciseId: "back_squat", name: "Back squat", id: 1, sets: sets, repMin: reps, repMax: reps,
+                        restSeconds: 180)
     }
 
     func testFirstTimeIsByFeel() {
@@ -28,7 +36,12 @@ final class ProgressionTests: XCTestCase {
 
     func testIncreaseHoldRetryDeload() {
         let ex = content.library["goblet_squat"]
-        let up = Progression.suggest(for: goblet, exercise: ex, history: [h(12, [12, 12])], oneRepMaxes: [:])
+        // Every rep once: hold and do it again. Twice in a row at the same weight: add the step.
+        let once = Progression.suggest(for: goblet, exercise: ex, history: [h(12, [12, 12])], oneRepMaxes: [:])
+        XCTAssertEqual(once.kind, .hold)
+        XCTAssertEqual(once.weight, 12)
+        XCTAssertFalse(once.needsConfirmation)
+        let up = Progression.suggest(for: goblet, exercise: ex, history: [h(12, [12, 12]), h(12, [12, 12])], oneRepMaxes: [:])
         XCTAssertEqual(up.weight, 14.5)
         XCTAssertEqual(up.kind, .increase)
         XCTAssertTrue(up.needsConfirmation)
@@ -57,7 +70,7 @@ final class ProgressionTests: XCTestCase {
     func testSmallLiftsGetTheSmallStep() {
         let ex = content.library["lateral_raise"]
         XCTAssertEqual(Progression.increment(for: ex), 1)
-        let s = Progression.suggest(for: goblet, exercise: ex, history: [h(6, [12, 12])], oneRepMaxes: [:],
+        let s = Progression.suggest(for: goblet, exercise: ex, history: [h(6, [12, 12]), h(6, [12, 12])], oneRepMaxes: [:],
                                     increment: Progression.increment(for: ex))
         XCTAssertEqual(s.weight, 7)
         XCTAssertEqual(Progression.increment(for: content.library["side_lying_external_rotation"]), 1)
@@ -86,6 +99,97 @@ final class ProgressionTests: XCTestCase {
         let s = Progression.suggest(for: goblet, exercise: content.library["goblet_squat"],
                                     history: [h(12, [12, 12], rpe: 9)], oneRepMaxes: [:])
         XCTAssertEqual(s.kind, .hold)
+    }
+
+    func testTwoGoodSessionsInARowAtTheSameWeight() {
+        let ex = content.library["goblet_squat"]
+        func next(_ history: [ExerciseHistory]) -> LoadSuggestion {
+            Progression.suggest(for: goblet, exercise: ex, history: history, oneRepMaxes: [:])
+        }
+        // Just went up: a good session at the new weight is the first of two, not the second.
+        XCTAssertEqual(next([h(12, [12, 12]), h(14.5, [12, 12])]).kind, .hold)
+        // A good session after a miss at the same weight is only one in a row.
+        XCTAssertEqual(next([h(12, [9, 9]), h(12, [12, 12])]).kind, .hold)
+        // A session that fell short of the top breaks the run.
+        XCTAssertEqual(next([h(12, [12, 12]), h(12, [12, 11]), h(12, [12, 12])]).kind, .hold)
+        XCTAssertEqual(next([h(12, [12, 11]), h(12, [12, 12]), h(12, [12, 12])]).weight, 14.5)
+    }
+
+    func testEasierSessionsHoldAndAreLookedPast() {
+        let ex = content.library["goblet_squat"]
+        func next(_ history: [ExerciseHistory], light: Bool = false) -> LoadSuggestion {
+            Progression.suggest(for: goblet, exercise: ex, history: history, oneRepMaxes: [:], lightToday: light)
+        }
+        // Easy week, Low energy or a lowered load today: same weight, even after two good sessions.
+        let easy = next([h(12, [12, 12]), h(12, [12, 12])], light: true)
+        XCTAssertEqual(easy.kind, .hold)
+        XCTAssertEqual(easy.weight, 12)
+        // Two missed sessions don't drop the weight in an easy week either.
+        XCTAssertEqual(next([h(20, [9, 8]), h(20, [8, 8])], light: true).weight, 20)
+        // An easy-week session between two good ones neither counts nor breaks the run.
+        XCTAssertEqual(next([h(12, [12, 12]), h(12, [12, 12], light: true)]).kind, .hold)
+        XCTAssertEqual(next([h(12, [12, 12]), h(12, [8, 8], light: true), h(12, [12, 12])]).weight, 14.5)
+        // A lighter session (after a break, or "lower the load") doesn't set the next weight.
+        XCTAssertEqual(next([h(20, [12, 11]), h(18, [12, 12], light: true)]).weight, 20)
+        // Only easier sessions so far: go from the last one, and hold.
+        XCTAssertEqual(next([h(10, [12, 12], light: true), h(10, [12, 12], light: true)]).kind, .hold)
+    }
+
+    func testMoreRepsTodayHoldsTheWeight() {
+        let ex = content.library["back_squat"]
+        // Weeks 1-4 at 3 x 6, week 5 at 3 x 8: hold while the reps go up.
+        let six = { (w: Double) in self.h(w, [6, 6, 6], sets: 3, top: 6, min: 6, maxRPE: nil) }
+        let eight = { (w: Double) in self.h(w, [8, 8, 8], sets: 3, top: 8, min: 8, maxRPE: nil) }
+        let jump = Progression.suggest(for: fixed(8), exercise: ex, history: [six(60), six(60)], oneRepMaxes: [:])
+        XCTAssertEqual(jump.kind, .hold)
+        XCTAssertEqual(jump.weight, 60)
+        // The first session at 8 reps is one good session; the second makes two.
+        XCTAssertEqual(Progression.suggest(for: fixed(8), exercise: ex, history: [six(60), six(60), eight(60)],
+                                           oneRepMaxes: [:]).kind, .hold)
+        XCTAssertEqual(Progression.suggest(for: fixed(8), exercise: ex, history: [six(60), eight(60), eight(60)],
+                                           oneRepMaxes: [:]).weight, 65)
+        // Fewer reps today than in the good sessions: they still count.
+        XCTAssertEqual(Progression.suggest(for: fixed(6), exercise: ex, history: [eight(60), eight(60)],
+                                           oneRepMaxes: [:]).weight, 65)
+        // A pyramid (11, 9, 7, 5) compares set by set.
+        let pyramid = ExerciseHistory(date: .now, sets: [11, 9, 7, 5].map { LoggedSet(weight: 40, reps: $0) }, targetSets: 4,
+                                      targetTop: [11, 9, 7, 5], targetMin: [11, 9, 7, 5], maxRPE: nil)
+        var same = fixed(5, sets: 4)
+        same.reps = .perSet([11, 9, 7, 5])
+        XCTAssertTrue(pyramid.targetsCover(same))
+        same.reps = .perSet([12, 10, 8, 6])
+        XCTAssertFalse(pyramid.targetsCover(same))
+    }
+
+    func testEffortTapSpeedsUpOrHolds() {
+        let ex = content.library["back_squat"]
+        // Programs in reps in reserve store the ceiling as RPE: 1-2 RIR is RPE 9.
+        let easy = h(60, [8, 8, 8], rpe: 7, sets: 3, top: 8, min: 8, maxRPE: 9)
+        XCTAssertTrue(easy.feltEasy)
+        let fast = Progression.suggest(for: fixed(8), exercise: ex, history: [easy], oneRepMaxes: [:])
+        XCTAssertEqual(fast.kind, .increase)
+        XCTAssertEqual(fast.weight, 65)
+        // On plan, or not rated: wait for the second session.
+        XCTAssertFalse(h(60, [8, 8, 8], rpe: 8, sets: 3, top: 8, min: 8, maxRPE: 9).feltEasy)
+        XCTAssertFalse(h(60, [8, 8, 8], sets: 3, top: 8, min: 8, maxRPE: 9).feltEasy)
+        // An RPE 6 program can't be "clearly easier" than planned with the RPE 6-10 taps.
+        XCTAssertFalse(h(12, [12, 12], rpe: 6).feltEasy)
+        // Harder than planned holds, even after a good session before it.
+        let hard = h(60, [8, 8, 8], rpe: 10, sets: 3, top: 8, min: 8, maxRPE: 9)
+        let held = Progression.suggest(for: fixed(8), exercise: ex,
+                                       history: [h(60, [8, 8, 8], sets: 3, top: 8, min: 8, maxRPE: 9), hard], oneRepMaxes: [:])
+        XCTAssertEqual(held.kind, .hold)
+        XCTAssertEqual(held.code, .rirTooLow)
+    }
+
+    func testTopSetAndBackOffsKeepTheirOwnSlots() {
+        let top = ["top-1", "top-2"], backOff = ["back-1", "back-2", "back-3"]
+        XCTAssertEqual(Progression.slotSets([top, backOff], index: 0, count: 2), top)
+        XCTAssertEqual(Progression.slotSets([top, backOff], index: 1, count: 2), backOff)
+        // A past session without that slot doesn't count for it.
+        XCTAssertEqual(Progression.slotSets([top], index: 1, count: 2), [])
+        // One slot today: every set of that exercise, as before.
+        XCTAssertEqual(Progression.slotSets([top, backOff], index: 0, count: 1), top + backOff)
     }
 
     func testLowerBodyMainLiftsJumpFive() {

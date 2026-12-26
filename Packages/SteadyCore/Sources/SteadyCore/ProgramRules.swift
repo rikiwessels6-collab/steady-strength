@@ -25,7 +25,7 @@ public enum ProgramRules {
 
     /// The progression every Steady Strength program describes.
     public static let progressionSummary = "Each week sets the effort, in reps in reserve. Reach the top of the rep range on "
-        + "every set at that effort and the app suggests the smallest practical increase in weight."
+        + "every set at that effort in two sessions in a row and the app suggests the smallest practical increase in weight."
 
     /// Each week's rule, in order, from one program.
     public static func weekRules(from program: Program) -> [WeekRule] {
