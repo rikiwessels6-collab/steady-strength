@@ -66,7 +66,7 @@ final class OnboardingTests: XCTestCase {
         d.perimenopause = true
         d.applyPerimenopauseDefaults()
         d.goal = .fatLoss
-        d.programId = "beginner-12wk-option-b"
+        d.programId = "ss-strength-foundations"
         d.commitments = [FixedCommitment(name: "Yoga", weekday: 3, minutes: 60),
                          FixedCommitment(name: "Pilates", weekday: 4, minutes: 60)]
         try d.save(into: ctx, settings: nil)
@@ -75,7 +75,7 @@ final class OnboardingTests: XCTestCase {
         XCTAssertEqual(profile.name, "Sam")
         XCTAssertTrue(profile.perimenopause)
         let plan = try XCTUnwrap(ctx.fetch(FetchDescriptor<TrainingPlan>()).first)
-        XCTAssertEqual(plan.programId, "beginner-12wk-option-b")
+        XCTAssertEqual(plan.programId, "ss-strength-foundations")
         XCTAssertEqual(plan.fixedCommitments.count, 2)
         XCTAssertEqual(plan.nextSessionIndex, 0)
         let food = try XCTUnwrap(ctx.fetch(FetchDescriptor<NutritionPlan>()).first)
@@ -93,7 +93,7 @@ final class OnboardingTests: XCTestCase {
     func testStrengthStepOnlyForPercentPrograms() throws {
         let content = try bundledContent()
         let d = OnboardingDraft()
-        d.programId = "beginner-12wk-option-b"
+        d.programId = "ss-strength-foundations"
         XCTAssertFalse(d.needsStrengths(content))
         d.programId = "rw-12-week"
         XCTAssertTrue(d.needsStrengths(content))
@@ -104,7 +104,7 @@ final class OnboardingTests: XCTestCase {
 
     func testRotationIndexWalksAcrossWeeks() throws {
         let content = try bundledContent()
-        let b = try XCTUnwrap(content.program("beginner-12wk-option-b"))
+        let b = try XCTUnwrap(content.program("ss-strength-foundations"))
         XCTAssertEqual(b.session(at: 0)?.workout.name, "Full Body A")
         XCTAssertEqual(b.session(at: 3)?.week.number, 2)
         XCTAssertNil(b.session(at: 36))
@@ -115,7 +115,7 @@ final class OnboardingTests: XCTestCase {
         let ctx = mc.mainContext
         let d = OnboardingDraft()
         d.name = "Sam"
-        d.programId = "beginner-12wk-option-b"
+        d.programId = "ss-strength-foundations"
         try d.save(into: ctx, settings: nil)
         try Persistence.eraseAll(ctx)
         XCTAssertEqual(try ctx.fetchCount(FetchDescriptor<UserProfile>()), 0)

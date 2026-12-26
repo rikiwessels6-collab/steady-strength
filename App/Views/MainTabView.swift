@@ -209,6 +209,11 @@ struct TodayView: View {
                     try? context.save()
                 }
                 if let plan = plans.first {
+                    // A plan still on a retired program (or restored from an old backup) moves to its replacement.
+                    if let content = store.content, let replacement = RetiredPrograms.replacement(for: plan.programId, in: content) {
+                        ProgramSwitch.apply(plan, to: replacement)
+                        try? context.save()
+                    }
                     ProgramSwitch.closeStaleSessions(in: context, currentProgramId: plan.programId)
                 }
             }
