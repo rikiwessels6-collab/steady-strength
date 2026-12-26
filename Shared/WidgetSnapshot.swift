@@ -7,10 +7,6 @@ struct WidgetSnapshot: Codable, Equatable {
     var nextSession: String?
     var weekLabel: String?
     var sessionMinutes: Int?
-    var kcalTarget: Int
-    var kcalEaten: Int
-    var proteinTarget: Int
-    var proteinEaten: Int
     var waterMl: Int
     var waterGoalMl: Int
     var sleepHours: Double?
@@ -44,6 +40,5 @@ struct WidgetSnapshot: Codable, Equatable {
     }
 
     static let sample = WidgetSnapshot(updated: .now, nextSession: "Workout A (Monday)", weekLabel: "Week 1 of 12", sessionMinutes: 24,
-                                       kcalTarget: 2000, kcalEaten: 1240, proteinTarget: 140, proteinEaten: 96,
                                        waterMl: 1500, waterGoalMl: 2500, sleepHours: 7.4, streakWeeks: 3)
 }

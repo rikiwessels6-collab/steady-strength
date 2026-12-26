@@ -4,7 +4,7 @@ import SteadyCore
 import Charts
 import WidgetKit
 
-enum AppTab: Hashable { case today, train, food, progress, settings }
+enum AppTab: Hashable { case today, train, progress, settings }
 
 private struct ShowTabKey: EnvironmentKey {
     static let defaultValue: (AppTab) -> Void = { _ in }
@@ -19,12 +19,7 @@ extension EnvironmentValues {
 }
 
 struct MainTabView: View {
-    @Environment(\.modelContext) private var context
     @State private var tab: AppTab = .today
-    @State private var foodNavigation = FoodDraftNavigation()
-    @Query private var appSettings: [AppSettings]
-    /// "Track food" in Settings; off hides the Food tab (everything logged is kept).
-    private var foodOn: Bool { appSettings.first?.showFoodTracking ?? true }
 
     var body: some View {
         TabView(selection: $tab) {
@@ -36,12 +31,6 @@ struct MainTabView: View {
                 .tabItem { Label("Train", systemImage: "dumbbell") }
                 .tag(AppTab.train)
                 .themedTabBar()
-            if foodOn {
-                FoodView()
-                    .tabItem { Label("Food", systemImage: "fork.knife") }
-                    .tag(AppTab.food)
-                    .themedTabBar()
-            }
             ProgressTabView()
                 .tabItem { Label("Progress", systemImage: "chart.xyaxis.line") }
                 .tag(AppTab.progress)
@@ -51,15 +40,7 @@ struct MainTabView: View {
                 .tag(AppTab.settings)
                 .themedTabBar()
         }
-        .environment(\.showTab, { if $0 != .food || foodOn { tab = $0 } })
-        .environment(foodNavigation)
-        .onChange(of: foodNavigation.request?.id) { _, request in if request != nil && foodOn { tab = .food } }
-        .onAppear {
-            foodNavigation.load(in: context)
-            if NotificationRouter.shared.openMeal != nil && foodOn { tab = .food }
-        }
-        .onChange(of: NotificationRouter.shared.openMeal) { _, meal in if meal != nil && foodOn { tab = .food } }
-        .onChange(of: foodOn) { _, on in if !on && tab == .food { tab = .today } }
+        .environment(\.showTab, { tab = $0 })
     }
 }
 
@@ -82,10 +63,8 @@ struct TodayView: View {
     @Environment(\.modelContext) private var context
     @Query private var profiles: [UserProfile]
     @Query private var plans: [TrainingPlan]
-    @Query private var food: [NutritionPlan]
     @Query private var checkIns: [CheckInSettings]
     @Query(sort: \WorkoutLog.startedAt, order: .reverse) private var logs: [WorkoutLog]
-    @Query private var foodEntries: [FoodEntry]
     @Query private var appSettings: [AppSettings]
     @Query(sort: \WaterEntry.date, order: .reverse) private var water: [WaterEntry]
     @Environment(\.showTab) private var showTab
@@ -93,7 +72,6 @@ struct TodayView: View {
     @Environment(\.dynamicTypeSize) private var textSize
     @State private var startSheet = false
     @State private var activeLog: WorkoutLog?
-    @Environment(FoodDraftNavigation.self) private var foodNavigation
     @AppStorage("upcomingWorkoutAdjustment") private var adjustmentData = Data()
     @State private var adjustingWorkout: WorkoutAdjustmentSheet.Focus?
     @State private var changingProgram = false
@@ -105,18 +83,14 @@ struct TodayView: View {
 
     /// Everything the widgets show, as one key: when it changes, the snapshot is rewritten.
     private var widgetKey: String {
-        let today = foodEntries.filter { Calendar.current.isDateInToday($0.eatenAt) }
-        let t = totals(today)
         let w = water.filter { Calendar.current.isDateInToday($0.date) }.reduce(0) { $0 + $1.ml }
         let plan = plans.first
-        return "\(plan?.programId ?? "")-\(plan?.nextSessionIndex ?? 0)-\(Int(t.kcal))-\(Int(t.protein))-\(w)-\(food.first?.calories ?? 0)-\(scenePhase == .active)-\(logs.count)-\(appSettings.first?.showExtraTrackers == true)"
+        return "\(plan?.programId ?? "")-\(plan?.nextSessionIndex ?? 0)-\(w)-\(scenePhase == .active)-\(logs.count)-\(appSettings.first?.showExtraTrackers == true)"
     }
 
     /// Writes what the home and lock screen widgets show, and asks them to redraw if it changed.
     private func refreshWidgets() async {
         guard scenePhase == .active else { return }
-        let today = foodEntries.filter { Calendar.current.isDateInToday($0.eatenAt) }
-        let t = totals(today)
         var next: String?, week: String?, minutes: Int?
         var streak = 0
         if let plan = plans.first, let program = store.content?.program(plan.programId) {
@@ -135,8 +109,6 @@ struct TodayView: View {
             sleep = n.hours
         }
         let snapshot = WidgetSnapshot(updated: .now, nextSession: next, weekLabel: week, sessionMinutes: minutes,
-                                      kcalTarget: food.first?.calories ?? 0, kcalEaten: Int(t.kcal.rounded()),
-                                      proteinTarget: food.first?.protein ?? 0, proteinEaten: Int(t.protein.rounded()),
                                       waterMl: water.filter { Calendar.current.isDateInToday($0.date) }.reduce(0) { $0 + $1.ml },
                                       waterGoalMl: checkIns.first?.waterGoalMl ?? 2500, sleepHours: sleep, streakWeeks: streak,
                                       showWater: appSettings.first?.showExtraTrackers == true)
@@ -188,13 +160,6 @@ struct TodayView: View {
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("doneToday")
                     }
-                    if appSettings.first?.showFoodTracking ?? true {
-                        if let n = food.first {
-                            let range = Calendar.current.dayRange(.now)
-                            FoodCard(plan: n, totals: totals(foodEntries.filter { $0.eatenAt >= range.0 && $0.eatenAt < range.1 }))
-                        }
-                        foodShortcuts
-                    }
                     if let c = checkIns.first {
                         Button { showTab(.progress) } label: { CheckInCard(settings: c) }
                             .buttonStyle(.plain)
@@ -220,9 +185,6 @@ struct TodayView: View {
             .background(Color.night.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
             .task {
-                if let p = profiles.first, let n = food.first, GoalSwitch.finishEaseInIfDue(profile: p, nutrition: n) {
-                    try? context.save()
-                }
                 if let plan = plans.first {
                     // A plan still on a retired program (or restored from an old backup) moves to its replacement.
                     if let content = store.content, let replacement = RetiredPrograms.replacement(for: plan.programId, in: content) {
@@ -257,41 +219,6 @@ struct TodayView: View {
             .navigationDestination(item: $activeLog) { log in WorkoutLogEditor(log: log) }
             .task(id: widgetKey) { await refreshWidgets() }
         }
-    }
-
-    private var foodShortcuts: some View {
-        let today = FoodDraftNavigation.Meal(slot: MealSlot.suggested(for: .now))
-        let log = Button {
-            foodNavigation.request = .init(meal: today)
-            showTab(.food)
-        } label: {
-            Label("Log food", systemImage: "fork.knife").frame(maxWidth: .infinity, minHeight: 44)
-        }.accessibilityIdentifier("todayLogFood")
-        let scan = Button {
-            foodNavigation.request = .init(meal: today, scan: true)
-            showTab(.food)
-        } label: {
-            Label("Scan barcode", systemImage: "barcode.viewfinder").frame(maxWidth: .infinity, minHeight: 44)
-        }.accessibilityIdentifier("todayScanBarcode")
-
-        return VStack(spacing: 8) {
-            if let pending = foodNavigation.latest {
-                Button {
-                    foodNavigation.request = .init(meal: pending)
-                    showTab(.food)
-                } label: {
-                    Label("Continue meal", systemImage: "arrow.uturn.forward")
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                }
-                .accessibilityIdentifier("todayContinueMeal")
-                .accessibilityHint("\(pending.slot.label), \(pending.day.formatted(date: .abbreviated, time: .omitted))")
-            }
-            ViewThatFits(in: .horizontal) {
-                HStack { log; scan }
-                VStack { log; scan }
-            }
-        }
-        .buttonStyle(.bordered)
     }
 
     private func adjustment(for plan: TrainingPlan) -> SessionAdjustment {
@@ -425,12 +352,10 @@ extension SessionAdjustment {
 }
 
 /// On Progress: daily habits, this week's sessions and streak, sleep and the wellness tools.
-/// These used to sit on Today; Today now keeps only the next workout, food and the check-in.
+/// These used to sit on Today; Today now keeps only the next workout and the check-in.
 struct DayAndWeekSection: View {
     @Query private var plans: [TrainingPlan]
     @Query(sort: \WorkoutLog.startedAt, order: .reverse) private var logs: [WorkoutLog]
-    @Query private var food: [NutritionPlan]
-    @Query private var foodEntries: [FoodEntry]
     @Query private var checkIns: [CheckInSettings]
     @Query private var appSettings: [AppSettings]
     @AppStorage("upcomingWorkoutAdjustment") private var adjustmentData = Data()
@@ -442,10 +367,7 @@ struct DayAndWeekSection: View {
     var body: some View {
         Section("Your day and week") {
             if extraTrackers, let c = checkIns.first {
-                let range = Calendar.current.dayRange(.now)
-                HabitsCard(settings: c, proteinTarget: food.first?.protein ?? 0,
-                           protein: totals(foodEntries.filter { $0.eatenAt >= range.0 && $0.eatenAt < range.1 }).protein,
-                           healthOn: healthOn)
+                HabitsCard(settings: c, healthOn: healthOn)
                     .cardRow()
             }
             if let plan = plans.first {
@@ -545,95 +467,6 @@ struct WeekStrip: View {
     }
 }
 
-struct FoodCard: View {
-    let plan: NutritionPlan
-    var totals: Macros = Macros()
-    /// The day shown; a hard training day raises its targets.
-    var day: Date = .now
-    @Query private var settings: [AppSettings]
-    @Environment(\.modelContext) private var context
-    private var eaten: Int { Int(totals.kcal.rounded()) }
-    @Environment(\.scenePhase) private var scenePhase
-    @State private var health: (kcal: Int, count: Int) = (0, 0)
-    private var manual: Int { settings.first?.hardDayExtraKcal ?? 0 }
-    private var percent: Int { settings.first?.healthAddBackPercent ?? 0 }
-    private var isHard: Bool { settings.first?.hardDays.contains(HardDay.key(day)) ?? false }
-    private var healthExtra: Int { HardDay.healthExtra(burnedKcal: health.kcal, percent: percent) }
-    private var extra: Int { HardDay.extra(manualKcal: manual, isHardDay: isHard, healthKcal: healthExtra) }
-    private var target: (calories: Int, carbs: Int) {
-        HardDay.targets(calories: plan.calories, carbs: plan.carbs, extraKcal: extra, isHardDay: extra > 0)
-    }
-
-    var body: some View {
-        HStack(spacing: 18) {
-            ZStack {
-                Circle().stroke(Color.hairline, lineWidth: 10)
-                Circle().trim(from: 0, to: min(1, CGFloat(eaten) / CGFloat(max(target.calories, 1))))
-                    .stroke(LinearGradient.brand, style: StrokeStyle(lineWidth: 10, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                VStack(spacing: 0) {
-                    Text("\(abs(target.calories - eaten))").font(.title3.weight(.bold).monospacedDigit()).foregroundStyle(Color.ink)
-                    Text(eaten > target.calories ? "kcal over" : "kcal left").font(.caption2).foregroundStyle(Color.inkMuted)
-                }
-            }
-            .frame(width: 104, height: 104)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("caloriesLeft")
-            VStack(alignment: .leading, spacing: 10) {
-                Text("FOOD TODAY").font(.caption.weight(.semibold)).tracking(1.6).foregroundStyle(Color.gold)
-                MacroBar(label: "Protein", value: Int(totals.protein.rounded()), target: plan.protein)
-                MacroBar(label: "Carbs", value: Int(totals.carbs.rounded()), target: target.carbs)
-                MacroBar(label: "Fat", value: Int(totals.fat.rounded()), target: plan.fat)
-                if healthExtra > 0 {
-                    Label("Apple Health workouts: \(health.kcal) kcal, +\(healthExtra) added (\(percent)%)", systemImage: "heart.fill")
-                        .font(.caption2).foregroundStyle(Color.inkMuted)
-                }
-                if manual > 0, let s = settings.first {
-                    Button {
-                        s.hardDays = HardDay.toggled(s.hardDays, key: HardDay.key(day))
-                        try? context.save()
-                    } label: {
-                        Label(isHard ? "Hard training day: +\(manual) kcal" : "Hard training day?",
-                              systemImage: isHard ? "flame.fill" : "flame")
-                            .font(.caption.weight(.semibold))
-                    }
-                    .buttonStyle(.bordered).tint(isHard ? Color.gold : Color.inkMuted)
-                    .accessibilityIdentifier("hardDayToggle")
-                }
-                if plan.startAtMaintenance {
-                    Text(plan.easeInUntil.map { "Maintenance until \($0.formatted(.dateTime.day().month(.abbreviated))), then your goal targets" }
-                         ?? "Maintenance for your first two weeks")
-                        .font(.caption2).foregroundStyle(Color.inkMuted)
-                }
-            }
-        }
-        .card()
-        .accessibilityElement(children: .contain)
-        .task(id: "\(HardDay.key(day))-\(percent)-\(scenePhase == .active)") {
-            guard percent > 0, HealthService.isAvailable else { health = (0, 0); return }
-            health = await HealthService.workoutCalories(on: day)
-        }
-    }
-}
-
-struct MacroBar: View {
-    let label: String
-    let value: Int
-    let target: Int
-    var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            HStack {
-                Text(label).font(.caption.weight(.medium)).foregroundStyle(Color.ink)
-                Spacer()
-                Text("\(value) / \(target) g").font(.caption.monospacedDigit()).foregroundStyle(Color.inkMuted)
-            }
-            BrandProgress(value: Double(value) / Double(max(target, 1)))
-        }
-    }
-}
-
-/// Today's steps and last night's sleep from Apple Health, against the goals set at check-in. Read-only.
-/// Last night's sleep and the past week, from Apple Health. Read-only, on this phone.
 struct SleepCard: View {
     let goalHours: Double
     let healthOn: Bool
@@ -714,11 +547,9 @@ struct SleepCard: View {
     }
 }
 
-/// Four daily habits in one place: water (tap to log), protein, steps and sleep, each ticked when its goal is met.
+/// Daily habits in one place: water (tap to log), and steps and sleep from Apple Health, each ticked when its goal is met.
 struct HabitsCard: View {
     let settings: CheckInSettings
-    let proteinTarget: Int
-    let protein: Double
     let healthOn: Bool
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
@@ -729,15 +560,14 @@ struct HabitsCard: View {
     private var waterToday: Int { water.filter { Calendar.current.isDateInToday($0.date) }.reduce(0) { $0 + $1.ml } }
 
     var body: some View {
-        let goalsMet = [waterToday >= settings.waterGoalMl,
-                        proteinTarget > 0 && protein >= Double(proteinTarget) * 0.9,
-                        (steps ?? 0) >= settings.stepsGoal,
-                        (sleepHours ?? 0) >= settings.sleepGoalHours].filter { $0 }.count
+        let goals = [waterToday >= settings.waterGoalMl]
+            + (healthOn ? [(steps ?? 0) >= settings.stepsGoal, (sleepHours ?? 0) >= settings.sleepGoalHours] : [])
+        let goalsMet = goals.filter { $0 }.count
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("DAILY HABITS").font(.caption.weight(.semibold)).tracking(1.6).foregroundStyle(Color.gold)
                 Spacer()
-                Text("\(goalsMet) of 4 done").font(.caption.monospacedDigit()).foregroundStyle(Color.inkMuted)
+                Text("\(goalsMet) of \(goals.count) done").font(.caption.monospacedDigit()).foregroundStyle(Color.inkMuted)
             }
             VStack(alignment: .leading, spacing: 6) {
                 habitRow("Water", systemImage: "drop.fill", value: "\(NumberText.format(Double(waterToday) / 1000)) / \(NumberText.format(Double(settings.waterGoalMl) / 1000)) L",
@@ -754,8 +584,6 @@ struct HabitsCard: View {
                     }
                 }
             }
-            habitRow("Protein", systemImage: "fork.knife", value: "\(Int(protein.rounded())) / \(proteinTarget) g",
-                     share: proteinTarget > 0 ? protein / Double(proteinTarget) : 0)
             if healthOn {
                 habitRow("Steps", systemImage: "figure.walk", value: "\((steps ?? 0).formatted()) / \(settings.stepsGoal.formatted())",
                          share: Double(steps ?? 0) / Double(max(settings.stepsGoal, 1)))
@@ -780,7 +608,7 @@ struct HabitsCard: View {
     }
 
     private func habitRow(_ label: String, systemImage: String, value: String, share: Double) -> some View {
-        let done = share >= (label == "Protein" ? 0.9 : 1)
+        let done = share >= 1
         return VStack(alignment: .leading, spacing: 4) {
             HStack {
                 Image(systemName: done ? "checkmark.circle.fill" : systemImage)

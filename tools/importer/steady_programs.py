@@ -219,7 +219,7 @@ PROGRAMS.append({
         "Weeks 4 and 8 are lighter weeks: choose the Low-energy version (2 sets, same weights).",
         "Short on time while travelling: choose Express for the main lifts only.",
         "The shoulder block stays light all 12 weeks (3-4 reps in reserve).",
-        "Leaner comes mostly from steady easy runs, daily steps and food. Logging food is optional.",
+        "Leaner comes mostly from steady easy runs, daily steps and everyday eating, not from the lifting itself.",
     ],
     "author": "Written for the app owner (draft, to review)",
     "source": "Owner request in chat, December 2026",

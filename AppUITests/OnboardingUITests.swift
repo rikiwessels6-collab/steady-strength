@@ -40,7 +40,9 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(nextSession.waitForExistence(timeout: 10))
         XCTAssertTrue(nextSession.label.contains("Full Body A"), nextSession.label)
 
-        // Today keeps the workout, food and check-in. Habits and wellness tools are extra trackers: off for a new install.
+        // Today keeps the workout and check-in, with no food. Habits and wellness tools are extra trackers: off for a new install.
+        XCTAssertFalse(app.tabBars.buttons["Food"].exists)
+        XCTAssertFalse(app.buttons["todayLogFood"].exists)
         let habits = app.staticTexts.matching(NSPredicate(format: "label == %@", "DAILY HABITS")).firstMatch
         XCTAssertTrue(app.buttons["todayCheckIn"].exists)
         XCTAssertFalse(app.buttons["wellnessTools"].exists)

@@ -204,7 +204,6 @@ struct SettingsView: View {
                         } header: { Text("Reminders") } footer: {
                             Text("A reminder on your training days and your check-in day, and an alert when a rest timer ends so you can lock your phone between sets. They're set on this phone only.")
                         }
-                        if s.showFoodTracking { MealReminderSection(settings: s) }
                         Section("Security") {
                             Toggle("Lock with \(AppLock.biometryName)", isOn: Binding(get: { s.lockEnabled }, set: { s.lockEnabled = $0 }))
                                 .accessibilityIdentifier("lockToggle")
@@ -216,21 +215,11 @@ struct SettingsView: View {
                     }
                     if let s = settings.first {
                         Section {
-                            Toggle("Track food", isOn: Binding(get: { s.showFoodTracking }, set: { on in
-                                s.showFoodTracking = on
-                                try? context.save()
-                                Task { await MealReminderService.refresh(context) }
-                            }))
-                            .accessibilityIdentifier("foodTrackingToggle")
-                        } header: { Text("Food") } footer: {
-                            Text("Off hides the Food tab, the food card on Today and meal reminders. Your weights still go up from your training. Everything you logged, your saved meals and recipes stay on your phone and in your backups, and come back when you switch it on.")
-                        }
-                        Section {
                             Toggle("Show extra trackers", isOn: Binding(get: { s.showExtraTrackers == true },
                                                                         set: { s.showExtraTrackers = $0 }))
                                 .accessibilityIdentifier("extraTrackersToggle")
                         } header: { Text("Extra trackers") } footer: {
-                            Text("Daily habits (water, protein, steps and sleep ticks), fasting and supplements, on Progress. Turning this off only hides them: anything you logged stays on your phone and in your backups.")
+                            Text("Daily habits (water, steps and sleep ticks), fasting and supplements, on Progress. Turning this off only hides them: anything you logged stays on your phone and in your backups.")
                         }
                     }
                     if let c = checkInSettings.first {
@@ -247,21 +236,7 @@ struct SettingsView: View {
                                 LabeledContent("Sleep", value: "\(NumberText.format(c.sleepGoalHours)) h")
                             }
                         } header: { Text("Daily goals") } footer: {
-                            Text("Used on Progress. Steps and sleep come from Apple Health; protein comes from your food targets.")
-                        }
-                    }
-                    if let s = settings.first {
-                        Section {
-                            Stepper(value: Binding(get: { s.hardDayExtraKcal }, set: { s.hardDayExtraKcal = $0 }), in: 0...800, step: 50) {
-                                LabeledContent("Extra on hard days", value: s.hardDayExtraKcal == 0 ? "Off" : "\(s.hardDayExtraKcal) kcal")
-                            }
-                            .accessibilityIdentifier("hardDayExtra")
-                            Picker("Add back from Apple Health", selection: Binding(get: { s.healthAddBackPercent }, set: { s.healthAddBackPercent = $0 })) {
-                                Text("Off").tag(0); Text("25%").tag(25); Text("50%").tag(50); Text("75%").tag(75); Text("100%").tag(100)
-                            }
-                            .accessibilityIdentifier("healthAddBack")
-                        } header: { Text("Hard training days") } footer: {
-                            Text("Tap the flame on the food card to mark a day you train harder; that day's target rises by the extra above, all as carbs. Workouts and runs recorded in Apple Health (from your watch or other apps) can add back a share of their active calories instead. Watch estimates vary, so a share is safer than all of it. On a marked day the larger of the two is used, never both. Your weekly calorie suggestion still follows your weight trend.")
+                            Text("Used on Progress. Steps and sleep come from Apple Health.")
                         }
                     }
                     AutoBackupSection()
@@ -330,7 +305,7 @@ struct ConsentList: View {
     var body: some View {
         Form {
             Group { // themed rows
-                ForEach(DataType.allCases) { type in
+                ForEach(DataType.shown) { type in
                     Toggle(isOn: Binding(
                         get: { settings.consents[type.rawValue] != nil },
                         set: { on in settings.consents[type.rawValue] = on ? .now : nil })) {
@@ -355,12 +330,12 @@ struct PrivacyPolicyView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Group {
                     Text("Privacy policy").font(.title.bold())
-                    Text("Last updated: November 2026").foregroundStyle(.secondary)
-                    Text("Steady Strength is a personal training, nutrition and check-in app. This policy explains what it keeps and where.")
+                    Text("Last updated: December 2026").foregroundStyle(.secondary)
+                    Text("Steady Strength is a personal training and check-in app. This policy explains what it keeps and where.")
                     heading("What's stored, and where")
-                    Text("Your profile, training plan and history, food log, targets, check-ins, measurements and progress photos are stored only on your iPhone, in the app's own storage, encrypted by iOS. There is no Steady Strength account and no Steady Strength server.")
+                    Text("Your profile, training plan and history, check-ins, measurements and progress photos (and any food logged in earlier versions) are stored only on your iPhone, in the app's own storage, encrypted by iOS. There is no Steady Strength account and no Steady Strength server.")
                     heading("What leaves your phone")
-                    Text("• Barcode lookups send only the barcode number to Open Food Facts to find the product.\n• Demo video searches open YouTube in Safari; YouTube's own privacy policy applies there.\n• If you later turn on iCloud sync, your data is stored in your own iCloud account, encrypted by Apple.\n• If you connect Strava, the app reads your activities from Strava.\nNothing else is sent anywhere, and nothing is shared without you choosing to share it.")
+                    Text("• Demo video searches open YouTube in Safari; YouTube's own privacy policy applies there.\n• If you later turn on iCloud sync, your data is stored in your own iCloud account, encrypted by Apple.\n• If you connect Strava, the app reads your activities from Strava.\nNothing else is sent anywhere, and nothing is shared without you choosing to share it.")
                 }
                 Group {
                     heading("Apple Health")
@@ -474,58 +449,6 @@ struct AutoBackupSection: View {
         folder = AutoBackup.isOn ? (AutoBackup.folderName ?? "Unavailable") : nil
         lastAt = AutoBackup.lastAt
         problem = AutoBackup.lastError
-    }
-}
-
-/// Settings › Food reminders: a nudge at a set time for each chosen meal, only if nothing is logged in it yet.
-struct MealReminderSection: View {
-    @Bindable var settings: AppSettings
-    @Environment(\.modelContext) private var context
-    @State private var message: String?
-
-    var body: some View {
-        Section {
-            ForEach([MealSlot.breakfast, .lunch, .dinner]) { meal in
-                Toggle(meal.label, isOn: Binding(get: { settings.mealReminderMinutes[meal.rawValue] != nil },
-                                                 set: { setOn($0, meal) }))
-                    .accessibilityIdentifier("mealReminder-\(meal.rawValue)")
-                if let minutes = settings.mealReminderMinutes[meal.rawValue] {
-                    DatePicker("Remind at", selection: Binding(
-                        get: { Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: .now) ?? .now },
-                        set: { d in
-                            let c = Calendar.current.dateComponents([.hour, .minute], from: d)
-                            settings.mealReminderMinutes[meal.rawValue] = (c.hour ?? 0) * 60 + (c.minute ?? 0)
-                            refresh()
-                        }), displayedComponents: .hourAndMinute)
-                        .padding(.leading)
-                }
-            }
-            if let message { Text(message).font(.footnote).foregroundStyle(.secondary) }
-        } header: { Text("Food reminders") } footer: {
-            Text("A nudge at the time you pick, only on days that meal is still empty. Logging the meal cancels that day's nudge, and tapping one opens Add for that meal, where you can search or scan.")
-        }
-    }
-
-    private func setOn(_ on: Bool, _ meal: MealSlot) {
-        guard on else {
-            settings.mealReminderMinutes[meal.rawValue] = nil
-            refresh()
-            return
-        }
-        Task {
-            if await ReminderService.enable() {
-                message = nil
-                settings.mealReminderMinutes[meal.rawValue] = MealReminders.defaultTimes[meal] ?? 720
-                refresh()
-            } else {
-                message = "Notifications are off for Steady Strength. You can allow them in the iPhone Settings app."
-            }
-        }
-    }
-
-    private func refresh() {
-        try? context.save()
-        Task { await MealReminderService.refresh(context) }
     }
 }
 

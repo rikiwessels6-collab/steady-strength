@@ -23,7 +23,7 @@ public enum LastTime {
     }
 }
 
-/// Everything the weekly summary reads, already reduced to numbers.
+/// Everything the weekly summary reads, already reduced to numbers. Training, cardio and weight only: food logging was removed (Dec 2026).
 public struct WeekFacts: Equatable, Sendable {
     public var sessions = 0
     public var plannedSessions = 0
@@ -33,12 +33,6 @@ public struct WeekFacts: Equatable, Sendable {
     /// Cardio logged in the app this week.
     public var cardioMinutes = 0
     public var cardioSessions = 0
-    public var foodDays = 0
-    public var avgKcal: Double?
-    public var avgProtein: Double?
-    public var daysProteinHit = 0
-    public var kcalTarget: Int?
-    public var proteinTarget: Int?
     public var goal: Goal?
     /// Average check-in weight this week and the week before.
     public var weightThisWeek: Double?
@@ -47,9 +41,6 @@ public struct WeekFacts: Equatable, Sendable {
 }
 
 public enum WeekSummary {
-    /// A day counts as hitting protein at this share of the target.
-    public static let proteinHitShare = 0.9
-
     public static func headline(_ f: WeekFacts) -> String {
         if f.plannedSessions == 0 { return f.sessions == 1 ? "1 session this week" : "\(f.sessions) sessions this week" }
         if f.sessions >= f.plannedSessions { return "All \(f.plannedSessions) sessions done" }
@@ -77,24 +68,6 @@ public enum WeekSummary {
             out.append("New best on " + f.records.joined(separator: ", ") + ".")
         }
 
-        if let target = f.proteinTarget, let avg = f.avgProtein, f.foodDays > 0 {
-            let t = Double(target)
-            if avg >= t * proteinHitShare {
-                out.append("Protein averaged \(Int(avg.rounded())) g against a \(target) g target, on target for \(f.daysProteinHit) of \(f.foodDays) logged days.")
-            } else {
-                out.append("Protein averaged \(Int(avg.rounded())) g against a \(target) g target. A serve of protein at breakfast is the easiest gap to close.")
-            }
-        }
-
-        if let target = f.kcalTarget, let avg = f.avgKcal, f.foodDays > 0, target > 0 {
-            let diff = Int((avg - Double(target)).rounded())
-            if abs(Double(diff)) <= Double(target) * 0.05 {
-                out.append("Calories averaged \(Int(avg.rounded())), right on your \(target) target.")
-            } else {
-                out.append("Calories averaged \(Int(avg.rounded())), \(abs(diff)) \(diff > 0 ? "over" : "under") your \(target) target.")
-            }
-        }
-
         if let now = f.weightThisWeek, let before = f.weightPrevious {
             let change = now - before
             let size = String(format: "%.1f", abs(change))
@@ -103,7 +76,7 @@ public enum WeekSummary {
             switch f.goal {
             case .fatLoss?:
                 if change <= -0.15 { line += " That's the direction you're aiming for." }
-                else if change >= 0.15 { line += " One week is noisy; look at two or three weeks before changing your targets." }
+                else if change >= 0.15 { line += " One week is noisy; look at two or three weeks before reading much into it." }
             case .buildMuscle?:
                 if change >= 0.15 { line += " That fits building." }
                 else if change <= -0.15 { line += " If it keeps falling for a couple of weeks, you may need a little more food." }
@@ -114,11 +87,6 @@ public enum WeekSummary {
             out.append("No weight logged this week. A check-in gives next week's summary a trend to read.")
         }
 
-        if f.foodDays > 0 && f.foodDays < 4 {
-            out.append("Food was logged on \(f.foodDays) day\(f.foodDays == 1 ? "" : "s"). More days gives a clearer picture.")
-        } else if f.foodDays == 0 {
-            out.append("No food logged this week.")
-        }
         return out
     }
 }
